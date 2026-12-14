@@ -1,0 +1,1314 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Espaço Vithal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        /* Identidade: Aqua Splash — PANTONE 14-4812 (#85CED1), Cor do Ano Pantone 2027 */
+        --aqua:#85CED1; --aqua-ink:#0B2E33;
+        --bg:#E3F4F4; --surface:#FFFFFF; --surface2:#D2ECEC; --ink:#10333A; --muted:#40636A;
+        --line:#B7DEDE; --primary:#12626B; --primary-ink:#FFFFFF; --primary-soft:#C9ECEC;
+        --accent:#BC5A28; --accent-soft:#F7E4D5; --bad:#B3402E; --warn:#8A5F0E;
+        --shadow:0 1px 3px rgba(16,51,58,.09), 0 6px 18px rgba(16,51,58,.07);
+        --radius:14px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --aqua:#85CED1; --aqua-ink:#0B2E33;
+          --bg:#0A1B1E; --surface:#12272B; --surface2:#173237; --ink:#EAF6F6; --muted:#9FC4C7;
+          --line:#23454B; --primary:#85CED1; --primary-ink:#0B2226; --primary-soft:#173F45;
+          --accent:#E0956B; --accent-soft:#3A2A1F; --bad:#E08A76; --warn:#D9B45C;
+          --shadow:0 1px 3px rgba(0,0,0,.35), 0 6px 18px rgba(0,0,0,.25);
+        }
+      }
+      *{ box-sizing:border-box; }
+      [hidden]{ display:none !important; }
+      html{ -webkit-text-size-adjust:100%; }
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size:16px; line-height:1.55;
+      }
+      h1,h2,h3{ font-family:"Lora", Georgia, serif; line-height:1.25; margin:0 0 .5rem; }
+      h1{ font-size:1.7rem; font-weight:700; }
+      h2{ font-size:1.3rem; font-weight:600; }
+      h3{ font-size:1.08rem; font-weight:600; }
+      p{ margin:0 0 .8rem; }
+      button, [role="button"], select, summary, input:not([type="checkbox"],[type="radio"]){ min-height:2.25rem; }
+      button{ font:inherit; cursor:pointer; }
+      :focus-visible{ outline:3px solid var(--accent); outline-offset:2px; border-radius:6px; }
+      .muted{ color:var(--muted); }
+      .small{ font-size:.88rem; }
+
+      /* ---------- layout ---------- */
+      .app{ display:flex; min-height:100vh; }
+      .sidebar{
+        display:none; width:248px; flex:0 0 248px; padding:1.4rem 1rem 2rem;
+        background:var(--surface2);
+        border-right:1px solid var(--line); position:sticky; top:0; height:100vh; overflow:auto;
+      }
+      .sidebar .group-label{ font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:1.2rem .6rem .4rem; }
+      .sidebar .group-label:first-child{ margin-top:0; }
+      .navbtn{
+        display:flex; align-items:center; gap:.6rem; width:100%; text-align:left;
+        background:transparent; border:0; border-radius:10px; padding:.55rem .6rem; min-height:44px;
+        color:var(--ink); font-size:.98rem;
+      }
+      .navbtn svg{ flex:0 0 20px; }
+      .navbtn:hover{ background:var(--surface2); }
+      .navbtn.active{ background:var(--primary-soft); font-weight:700; color:var(--primary); }
+      @media (prefers-color-scheme: dark){ .navbtn.active{ color:var(--primary); } }
+      .side-credit{ margin-top:2rem; padding:0 .6rem; font-size:.82rem; color:var(--muted); }
+      main{ flex:1; min-width:0; }
+      .wrap{ max-width:780px; margin:0 auto; padding:1.2rem 1.1rem 6.5rem; }
+      @media (min-width:960px){
+        .sidebar{ display:block; }
+        .wrap{ padding:2rem 2rem 4rem; }
+        .bottomnav{ display:none !important; }
+      }
+      .topbar{ display:flex; justify-content:space-between; align-items:baseline; gap:1rem; margin-bottom:1rem; flex-wrap:wrap; }
+      .saved{ font-size:.82rem; color:var(--muted); display:flex; align-items:center; gap:.35rem; }
+      .saved .dot{ width:8px; height:8px; border-radius:50%; background:var(--primary); display:inline-block; }
+
+      .bottomnav{
+        position:fixed; left:0; right:0; bottom:0; z-index:40; display:flex;
+        background:var(--surface); border-top:1px solid var(--line);
+        padding-bottom:env(safe-area-inset-bottom);
+      }
+      .bottomnav button{
+        flex:1; background:transparent; border:0; color:var(--muted);
+        display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+        font-size:.72rem; font-weight:600; min-height:58px; padding:.3rem 0;
+      }
+      .bottomnav button.active{ color:var(--primary); }
+      .bottomnav button.sosb{ color:var(--bad); }
+
+      /* ---------- views ---------- */
+      .view{ display:none; }
+      .view.on{ display:block; }
+      .card{
+        background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+        padding:1.1rem 1.15rem; margin-bottom:1rem; box-shadow:var(--shadow);
+      }
+      .card h2, .card h3{ margin-top:0; }
+      .tag{ display:inline-block; font-size:.75rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--aqua-ink); background:var(--aqua); padding:.18rem .55rem; border-radius:999px; margin-bottom:.55rem; }
+      .btn{
+        display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+        background:var(--aqua); color:var(--aqua-ink); border:1px solid var(--aqua);
+        border-radius:11px; padding:.6rem 1.1rem; font-weight:700; min-height:46px; text-decoration:none;
+      }
+      .btn:hover{ filter:brightness(1.06); }
+      .btn.secondary{ background:transparent; color:var(--primary); }
+      .btn.ghost{ background:transparent; color:var(--ink); border-color:var(--line); }
+      .btn.danger{ background:transparent; color:var(--bad); border-color:var(--bad); }
+      .btn.block{ width:100%; }
+      .btnrow{ display:flex; gap:.6rem; flex-wrap:wrap; margin-top:.6rem; }
+      label.flabel{ display:block; font-weight:600; margin:.9rem 0 .35rem; }
+      label.flabel:first-of-type{ margin-top:0; }
+      input[type="text"], textarea, select{
+        width:100%; font:inherit; color:var(--ink); background:var(--bg);
+        border:1px solid var(--line); border-radius:10px; padding:.6rem .7rem;
+      }
+      textarea{ min-height:5.2rem; resize:vertical; }
+      input[type="range"]{ width:100%; accent-color:var(--primary); min-height:2.25rem; }
+      .rangeval{ font-weight:700; color:var(--primary); }
+
+      /* check-in scale */
+      .scale{ display:flex; gap:.45rem; margin:.3rem 0 .1rem; }
+      .scale button{
+        flex:1; min-height:52px; border-radius:11px; border:1px solid var(--line);
+        background:var(--bg); color:var(--ink); font-weight:700; font-size:1.05rem;
+        display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; padding:.3rem 0;
+      }
+      .scale button span{ font-size:.62rem; font-weight:600; color:var(--muted); line-height:1.15; text-align:center; }
+      .scale button.sel{ background:var(--aqua); border-color:var(--aqua); color:var(--aqua-ink); }
+      .scale button.sel span{ color:var(--aqua-ink); opacity:.8; }
+
+      /* lists */
+      .entry{ border-top:1px solid var(--line); padding:.8rem 0; }
+      .entry:first-of-type{ border-top:0; }
+      .entry .when{ font-size:.8rem; color:var(--muted); font-weight:600; }
+      .entry .del{ background:none; border:0; color:var(--bad); font-size:.85rem; font-weight:600; padding:.4rem .2rem; min-height:36px; }
+      .taskrow{
+        display:flex; align-items:center; gap:.7rem; width:100%; text-align:left;
+        background:var(--bg); border:1px solid var(--line); border-radius:11px;
+        padding:.6rem .7rem; margin:.4rem 0; min-height:48px; color:var(--ink);
+      }
+      .taskrow .box{
+        flex:0 0 26px; width:26px; height:26px; border-radius:8px; border:2px solid var(--primary);
+        display:flex; align-items:center; justify-content:center; color:transparent; font-weight:900;
+      }
+      .taskrow.done .box{ background:var(--primary); color:var(--primary-ink); }
+      .taskrow.done .ttext{ text-decoration:line-through; color:var(--muted); }
+      .taskrow .fear{ margin-left:auto; font-size:.8rem; color:var(--muted); white-space:nowrap; }
+
+      details.proto{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); margin-bottom:.8rem; box-shadow:var(--shadow); }
+      details.proto summary{ padding:1rem 1.15rem; font-family:"Lora",Georgia,serif; font-weight:600; font-size:1.05rem; cursor:pointer; min-height:52px; display:flex; align-items:center; }
+      details.proto .body{ padding:0 1.15rem 1.1rem; }
+      details.proto ol{ margin:.2rem 0 .6rem; padding-left:1.3rem; }
+      details.proto li{ margin-bottom:.45rem; }
+
+      /* breathing */
+      .breathstage{ text-align:center; padding:1rem 0 .4rem; }
+      .breathcircle{
+        width:180px; height:180px; margin:0 auto 1rem; border-radius:50%;
+        background:radial-gradient(circle at 35% 30%, #EAFBFB, var(--aqua) 55%, var(--primary));
+        display:flex; align-items:center; justify-content:center; color:var(--aqua-ink);
+        transform:scale(1); will-change:transform;
+      }
+      .breathcircle .inner{ text-align:center; }
+      .breathphase{ font-family:"Lora",Georgia,serif; font-size:1.25rem; font-weight:600; }
+      .breathcount{ font-size:2rem; font-weight:700; }
+      .patternrow{ display:grid; grid-template-columns:1fr; gap:.6rem; }
+      @media (min-width:560px){ .patternrow{ grid-template-columns:1fr 1fr; } }
+      .patternbtn{
+        text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+        padding:.9rem 1rem; min-height:64px; color:var(--ink); box-shadow:var(--shadow);
+      }
+      .patternbtn strong{ display:block; font-family:"Lora",Georgia,serif; font-size:1.02rem; }
+      .patternbtn.sel{ border-color:var(--primary); background:var(--primary-soft); }
+      .progressbar{ height:10px; background:var(--surface2); border-radius:99px; overflow:hidden; margin:.6rem 0; }
+      .progressbar > div{ height:100%; background:var(--primary); width:0%; transition:width .5s linear; }
+
+      /* mais grid */
+      .maisgrid{ display:grid; grid-template-columns:1fr 1fr; gap:.7rem; }
+      .maisgrid button{
+        background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+        padding:1rem .8rem; min-height:76px; color:var(--ink); text-align:left; box-shadow:var(--shadow);
+        display:flex; flex-direction:column; gap:.3rem; font-weight:600;
+      }
+      .maisgrid button .sub{ font-size:.8rem; color:var(--muted); font-weight:400; }
+
+      /* stats */
+      .stats{ display:grid; grid-template-columns:1fr 1fr; gap:.7rem; }
+      @media (min-width:640px){ .stats{ grid-template-columns:repeat(3,1fr); } }
+      .stat{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:.9rem 1rem; box-shadow:var(--shadow); }
+      .stat .num{ font-family:"Lora",Georgia,serif; font-size:1.7rem; font-weight:700; color:var(--primary); line-height:1.1; }
+      .stat .lab{ font-size:.85rem; color:var(--muted); }
+
+      .privacybox{
+        border:1.5px solid var(--primary); background:var(--primary-soft); border-radius:var(--radius);
+        padding:1rem 1.15rem; margin:1rem 0;
+      }
+      .privacybox strong{ display:block; margin-bottom:.3rem; }
+      .confirmbox{ border:1.5px solid var(--bad); border-radius:var(--radius); padding:1rem 1.15rem; margin-top:.8rem; background:var(--surface); }
+      .steps-num{ counter-reset:st; list-style:none; padding:0; margin:.4rem 0; }
+      .steps-num li{ position:relative; padding:.35rem 0 .35rem 2.4rem; }
+      .steps-num li::before{
+        counter-increment:st; content:counter(st); position:absolute; left:0; top:.3rem;
+        width:28px; height:28px; border-radius:50%; background:var(--aqua); color:var(--aqua-ink);
+        display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.9rem;
+      }
+      .crisis{ border:1.5px solid var(--accent); background:var(--accent-soft); border-radius:var(--radius); padding:1rem 1.15rem; }
+      .welcome-hero{ padding-top:1.6rem; }
+      .divider{ border:0; border-top:1px solid var(--line); margin:1.1rem 0; }
+      .chartwrap{ width:100%; overflow:hidden; }
+      .chartwrap svg{ width:100%; height:auto; display:block; }
+      @media (prefers-reduced-motion: reduce){
+        *{ transition:none !important; animation:none !important; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ============ BOAS-VINDAS (primeiro acesso) ============ -->
+    <section id="view-welcome" class="view">
+      <div class="wrap welcome-hero">
+        <span class="tag">Bem-vindo(a)</span>
+        <h1>Espaço Vithal</h1>
+        <p class="muted" style="font-family:'Lora',Georgia,serif; font-size:1.12rem; margin-top:-.2rem">Autoconhecimento, meditação e regulação emocional para o dia a dia.</p>
+        <p>Um cantinho diário para cuidar da mente: meditação guiada, registro de pensamentos com TCC, diário, técnicas de regulação emocional e um painel para acompanhar o seu progresso. Feito para ser usado por qualquer pessoa, no seu ritmo.</p>
+
+        <div class="card">
+          <h2>Como usar</h2>
+          <ol class="steps-num">
+            <li><strong>Hoje</strong> — comece o dia com a meditação e a pergunta de reflexão, e faça seu check-in emocional (leva menos de 1 minuto).</li>
+            <li><strong>Meditar</strong> — respirações guiadas com timer para acalmar o corpo e a mente.</li>
+            <li><strong>TCC e Técnicas</strong> — registre pensamentos, desafie distorções e monte experimentos, plano de ativação e escada de exposição.</li>
+            <li><strong>Diário</strong> — escreva livremente; suas páginas ficam guardadas aqui.</li>
+            <li><strong>Manejos e SOS</strong> — protocolos passo a passo para ansiedade, ruminação, insônia, procrastinação e momentos difíceis.</li>
+            <li><strong>Progresso</strong> — veja seu humor ao longo dos dias, sua sequência e seus minutos de meditação.</li>
+          </ol>
+        </div>
+
+        <div class="privacybox" role="note">
+          <strong>Sua privacidade, em resumo</strong>
+          Tudo o que você escreve fica salvo <strong>somente no seu aparelho.</strong> Nada é enviado para servidor: não há conta, nem login, nem rastreamento, nem coleta de dados. A autora não tem acesso ao que você registra. Detalhes na seção <em>Privacidade</em>, onde você também pode apagar tudo quando quiser.
+        </div>
+
+        <div class="card">
+          <label class="flabel" for="w-name">Como posso te chamar? <span class="muted">(opcional — fica só neste aparelho)</span></label>
+          <input type="text" id="w-name" placeholder="Seu nome ou apelido" autocomplete="off" maxlength="40" />
+          <div class="btnrow">
+            <button class="btn block" id="w-start" type="button">Começar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ APP ============ -->
+    <div class="app" id="app" hidden>
+      <aside class="sidebar" aria-label="Navegação principal">
+        <p class="group-label">Dia a dia</p>
+        <button class="navbtn" data-nav="hoje" type="button">Hoje</button>
+        <button class="navbtn" data-nav="meditar" type="button">Meditar</button>
+        <button class="navbtn" data-nav="diario" type="button">Diário</button>
+        <p class="group-label">Práticas</p>
+        <button class="navbtn" data-nav="tcc" type="button">TCC</button>
+        <button class="navbtn" data-nav="tecnicas" type="button">Técnicas</button>
+        <button class="navbtn" data-nav="manejos" type="button">Manejos</button>
+        <button class="navbtn" data-nav="sos" type="button">SOS</button>
+        <p class="group-label">Você</p>
+        <button class="navbtn" data-nav="progresso" type="button">Meu progresso</button>
+        <button class="navbtn" data-nav="como-usar" type="button">Como usar</button>
+        <button class="navbtn" data-nav="feedback" type="button">Feedback</button>
+        <button class="navbtn" data-nav="privacidade" type="button">Privacidade</button>
+        <p class="side-credit">Espaço Vithal<br />autoconhecimento, meditação e regulação emocional</p>
+      </aside>
+
+      <main>
+        <div class="wrap">
+          <div class="topbar">
+            <span class="muted" id="hdr-date"></span>
+            <span class="saved"><span class="dot"></span><span id="saved-text">Salvo automaticamente neste aparelho</span></span>
+          </div>
+
+          <!-- ===== HOJE ===== -->
+          <section id="view-hoje" class="view">
+            <h1 id="hoje-greeting">Olá</h1>
+            <p class="muted" id="hoje-sub"></p>
+
+            <div class="card">
+              <span class="tag">Meditação de hoje</span>
+              <h2 id="daily-meditation-title"></h2>
+              <p id="daily-meditation-text"></p>
+              <div class="btnrow">
+                <button class="btn" data-nav="meditar" type="button">Meditar agora</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="tag">Pergunta de reflexão</span>
+              <h2 id="daily-question" style="font-size:1.2rem"></h2>
+              <p class="muted small">Se quiser, leve a resposta para o Diário.</p>
+              <div class="btnrow">
+                <button class="btn secondary" data-nav="diario" type="button">Escrever no diário</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="tag">Check-in emocional</span>
+              <h2>Como você está agora?</h2>
+              <label class="flabel">Humor</label>
+              <div class="scale" id="ck-mood" role="group" aria-label="Humor de 1 a 5"></div>
+              <label class="flabel">Energia</label>
+              <div class="scale" id="ck-energy" role="group" aria-label="Energia de 1 a 5"></div>
+              <label class="flabel">Ansiedade</label>
+              <div class="scale" id="ck-anxiety" role="group" aria-label="Ansiedade de 1 a 5"></div>
+              <label class="flabel" for="ck-note">Quer anotar algo sobre este momento? <span class="muted">(opcional)</span></label>
+              <textarea id="ck-note" placeholder="O que está presente para você agora?"></textarea>
+              <p class="small muted" id="ck-status" style="margin-top:.6rem"></p>
+            </div>
+
+            <div class="card">
+              <span class="tag">Dica de TCC do dia</span>
+              <p id="daily-tip" style="margin-bottom:0"></p>
+            </div>
+
+            <button class="btn danger block" data-nav="sos" type="button" style="min-height:52px">Estou em um momento difícil — abrir o SOS</button>
+          </section>
+
+          <!-- ===== MEDITAR ===== -->
+          <section id="view-meditar" class="view">
+            <h1>Meditar</h1>
+            <p class="muted">Escolha uma respiração guiada ou uma meditação com timer. Ao encerrar, o tempo é somado ao seu progresso.</p>
+
+            <div class="patternrow" id="pattern-row">
+              <button class="patternbtn" data-pattern="box" type="button"><strong>Respiração em caixa</strong><span class="muted small">Inspire 4 · segure 4 · expire 4 · segure 4 — foco e calma</span></button>
+              <button class="patternbtn" data-pattern="478" type="button"><strong>Respiração 4-7-8</strong><span class="muted small">Inspire 4 · segure 7 · expire 8 — boa para ansiedade e sono</span></button>
+              <button class="patternbtn" data-pattern="coerente" type="button"><strong>Respiração coerente</strong><span class="muted small">Inspire 5 · expire 5 — equilíbrio do sistema nervoso</span></button>
+              <button class="patternbtn" data-pattern="livre" type="button"><strong>Meditação com timer</strong><span class="muted small">Silêncio com a meditação do dia como guia</span></button>
+            </div>
+
+            <div class="card" style="margin-top:1rem">
+              <div id="timer-setup">
+                <label class="flabel" for="med-minutes">Duração da meditação com timer</label>
+                <select id="med-minutes">
+                  <option value="3">3 minutos</option>
+                  <option value="5" selected>5 minutos</option>
+                  <option value="10">10 minutos</option>
+                  <option value="15">15 minutos</option>
+                  <option value="20">20 minutos</option>
+                </select>
+              </div>
+              <div class="breathstage">
+                <div class="breathcircle" id="breath-circle"><div class="inner">
+                  <div class="breathphase" id="breath-phase">Pronto?</div>
+                  <div class="breathcount" id="breath-count"></div>
+                </div></div>
+                <p class="muted" id="breath-elapsed">Tempo de prática: 0:00</p>
+                <div class="progressbar" id="med-progress-wrap" hidden><div id="med-progress"></div></div>
+                <div class="btnrow" style="justify-content:center">
+                  <button class="btn" id="breath-start" type="button">Iniciar</button>
+                  <button class="btn ghost" id="breath-stop" type="button" disabled>Encerrar e salvar</button>
+                </div>
+                <p class="small muted" id="breath-note"></p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===== TCC ===== -->
+          <section id="view-tcc" class="view">
+            <h1>TCC — Registro de pensamentos</h1>
+            <p class="muted">A Terapia Cognitivo-Comportamental ensina a observar o pensamento automático, testar suas evidências e construir uma leitura mais equilibrada da situação.</p>
+
+            <div class="card">
+              <h2>Novo registro</h2>
+              <label class="flabel" for="th-situation">Situação — o que aconteceu?</label>
+              <textarea id="th-situation" placeholder="Ex.: recebi uma mensagem curta do meu chefe"></textarea>
+              <label class="flabel" for="th-thought">Pensamento automático — o que passou pela sua cabeça?</label>
+              <textarea id="th-thought" placeholder="Ex.: “Ele está bravo comigo, vou ser demitida.”"></textarea>
+              <label class="flabel" for="th-emotion">Emoção principal</label>
+              <input type="text" id="th-emotion" placeholder="Ex.: ansiedade, tristeza, raiva, vergonha…" maxlength="40" />
+              <label class="flabel">Intensidade da emoção antes: <span class="rangeval" id="th-before-val">70</span>/100</label>
+              <input type="range" id="th-before" min="0" max="100" value="70" />
+              <label class="flabel" for="th-for">Evidências a favor desse pensamento</label>
+              <textarea id="th-for" placeholder="Fatos concretos que apoiam o pensamento"></textarea>
+              <label class="flabel" for="th-against">Evidências contra — e explicações alternativas</label>
+              <textarea id="th-against" placeholder="Fatos que não combinam com o pensamento; outras leituras possíveis"></textarea>
+              <label class="flabel" for="th-balanced">Pensamento equilibrado — uma versão mais justa e realista</label>
+              <textarea id="th-balanced" placeholder="Ex.: “A mensagem foi curta, mas ele costuma escrever assim quando está ocupado. Não há sinal concreto de problema.”"></textarea>
+              <label class="flabel">Intensidade da emoção depois: <span class="rangeval" id="th-after-val">40</span>/100</label>
+              <input type="range" id="th-after" min="0" max="100" value="40" />
+              <div class="btnrow">
+                <button class="btn" id="th-save" type="button">Salvar registro</button>
+              </div>
+              <p class="small muted" id="th-status"></p>
+            </div>
+
+            <div class="card">
+              <h2>Meus registros</h2>
+              <div id="th-list"><p class="muted">Nenhum registro ainda.</p></div>
+            </div>
+
+            <h2 style="margin:1.4rem 0 .6rem">Guia de distorções cognitivas</h2>
+            <p class="muted">Armadilhas comuns do pensamento. Toque em cada uma para ver exemplo e uma pergunta para desafiar.</p>
+            <div id="distortions"></div>
+          </section>
+
+          <!-- ===== TÉCNICAS ===== -->
+          <section id="view-tecnicas" class="view">
+            <h1>Técnicas de TCC</h1>
+            <p class="muted">Fichas práticas para transformar insight em ação — e medir o resultado.</p>
+
+            <div class="card">
+              <span class="tag">Experimento comportamental</span>
+              <h2>Teste sua crença na prática</h2>
+              <label class="flabel" for="ex-belief">Crença a testar</label>
+              <textarea id="ex-belief" placeholder="Ex.: “Se eu pedir ajuda, vão me achar incapaz.”"></textarea>
+              <label class="flabel" for="ex-prediction">Previsão — o que você acha que vai acontecer? (seja específico)</label>
+              <textarea id="ex-prediction" placeholder="Ex.: “Vão recusar ou reclamar.”"></textarea>
+              <label class="flabel" for="ex-plan">Plano do experimento — o que você vai fazer, quando e com quem?</label>
+              <textarea id="ex-plan" placeholder="Ex.: “Amanhã, peço à Ana para revisar meu relatório.”"></textarea>
+              <label class="flabel" for="ex-result">Resultado — o que aconteceu de fato?</label>
+              <textarea id="ex-result" placeholder="Preencha depois de fazer"></textarea>
+              <label class="flabel" for="ex-learning">Aprendizado — o que isso diz sobre a crença?</label>
+              <textarea id="ex-learning" placeholder="Preencha depois de fazer"></textarea>
+              <div class="btnrow"><button class="btn" id="ex-save" type="button">Salvar experimento</button></div>
+              <p class="small muted" id="ex-status"></p>
+              <hr class="divider" />
+              <div id="ex-list"><p class="muted">Nenhum experimento ainda.</p></div>
+            </div>
+
+            <div class="card">
+              <span class="tag">Ativação comportamental</span>
+              <h2>Plano de ação da semana</h2>
+              <p class="muted small">A motivação costuma vir depois da ação, não antes. Planeje passos pequenos e marque ao concluir.</p>
+              <label class="flabel" for="act-day">Dia</label>
+              <select id="act-day">
+                <option>Segunda</option><option>Terça</option><option>Quarta</option><option>Quinta</option>
+                <option>Sexta</option><option>Sábado</option><option>Domingo</option>
+              </select>
+              <label class="flabel" for="act-text">Atividade pequena e concreta</label>
+              <input type="text" id="act-text" placeholder="Ex.: caminhar 15 minutos depois do almoço" maxlength="120" />
+              <div class="btnrow"><button class="btn" id="act-add" type="button">Adicionar ao plano</button></div>
+              <hr class="divider" />
+              <div id="act-list"><p class="muted">Plano vazio por enquanto.</p></div>
+            </div>
+
+            <div class="card">
+              <span class="tag">Exposição gradual</span>
+              <h2>Escada de exposição</h2>
+              <p class="muted small">Liste situações temidas da menor para a maior. Suba um degrau de cada vez, repetindo até o medo cair pela metade.</p>
+              <label class="flabel" for="exp-text">Situação</label>
+              <input type="text" id="exp-text" placeholder="Ex.: entrar em uma loja e pedir informação" maxlength="120" />
+              <label class="flabel">Medo esperado: <span class="rangeval" id="exp-fear-val">5</span>/10</label>
+              <input type="range" id="exp-fear" min="0" max="10" value="5" />
+              <div class="btnrow"><button class="btn" id="exp-add" type="button">Adicionar degrau</button></div>
+              <hr class="divider" />
+              <div id="exp-list"><p class="muted">Nenhum degrau ainda.</p></div>
+            </div>
+          </section>
+
+          <!-- ===== DIÁRIO ===== -->
+          <section id="view-diario" class="view">
+            <h1>Diário</h1>
+            <p class="muted">Escreva livremente. Ninguém lê além de você — tudo fica neste aparelho.</p>
+            <div class="card">
+              <label class="flabel" for="di-title">Título <span class="muted">(opcional)</span></label>
+              <input type="text" id="di-title" placeholder="Ex.: Um dia de cada vez" maxlength="80" />
+              <label class="flabel" for="di-text">Sua página de hoje</label>
+              <textarea id="di-text" style="min-height:9rem" placeholder="Como foi o dia? O que você sentiu, pensou, viveu?"></textarea>
+              <div class="btnrow">
+                <button class="btn" id="di-save" type="button">Salvar página</button>
+                <button class="btn ghost" id="di-download" type="button">Baixar meu diário (.txt)</button>
+              </div>
+              <p class="small muted" id="di-status"></p>
+            </div>
+            <div class="card">
+              <h2>Páginas anteriores</h2>
+              <div id="di-list"><p class="muted">Nenhuma página ainda.</p></div>
+            </div>
+          </section>
+
+          <!-- ===== MANEJOS ===== -->
+          <section id="view-manejos" class="view">
+            <h1>Manejos</h1>
+            <p class="muted">Protocolos passo a passo para os momentos mais comuns. Escolha o que combina com o que você está vivendo agora.</p>
+            <div id="manejos-list"></div>
+          </section>
+
+          <!-- ===== SOS ===== -->
+          <section id="view-sos" class="view">
+            <h1>SOS — Regulação rápida</h1>
+            <p class="muted">Ferramentas curtas para atravessar um momento difícil. Vá devagar, um passo de cada vez.</p>
+
+            <div class="card">
+              <span class="tag">Aterramento 5-4-3-2-1</span>
+              <h2>Volte para o presente pelos sentidos</h2>
+              <p id="gr-step" style="font-size:1.1rem; min-height:3.2rem">Toque em “Começar” e observe o ambiente ao seu redor, sem pressa.</p>
+              <div class="btnrow">
+                <button class="btn" id="gr-next" type="button">Começar</button>
+                <button class="btn ghost" id="gr-reset" type="button">Recomeçar</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="tag">Corpo</span>
+              <h2>Três saídas rápidas</h2>
+              <ol class="steps-num">
+                <li><strong>Água fria:</strong> molhe o rosto e os pulsos com água fria por 30 segundos, ou segure gelo nas mãos. O frio ativa o reflexo de mergulho e baixa a frequência cardíaca.</li>
+                <li><strong>Expire mais longo:</strong> solte o ar pela boca bem devagar, como quem apaga uma vela ao longe, por 1 minuto. Expire sempre mais longo do que inspira.</li>
+                <li><strong>Nomeie:</strong> diga em voz alta (ou escreva) “estou sentindo ___ e isso vai passar”. Nomear a emoção reduz sua intensidade.</li>
+              </ol>
+              <div class="btnrow">
+                <button class="btn secondary" data-nav="meditar" type="button">Ir para a respiração guiada</button>
+                <button class="btn secondary" data-nav="manejos" type="button">Ver protocolos completos</button>
+              </div>
+            </div>
+
+            <div class="crisis">
+              <h2 style="font-size:1.1rem">Se for uma crise de verdade</h2>
+              <p style="margin-bottom:0">Este espaço não substitui acompanhamento profissional. Se você estiver em sofrimento intenso ou com pensamentos de se machucar, ligue para o <strong>CVV — Centro de Valorização da Vida: 188</strong> (gratuito, 24 horas, sigiloso) ou procure o serviço de urgência mais próximo (192 — SAMU).</p>
+            </div>
+          </section>
+
+          <!-- ===== PROGRESSO ===== -->
+          <section id="view-progresso" class="view">
+            <h1>Meu progresso</h1>
+            <p class="muted">Seu desempenho, medido a partir do que você registra aqui — só neste aparelho.</p>
+            <div class="stats" style="margin-bottom:1rem">
+              <div class="stat"><div class="num" id="pg-streak">0</div><div class="lab">dias seguidos praticando</div></div>
+              <div class="stat"><div class="num" id="pg-activedays">0</div><div class="lab">dias ativos no total</div></div>
+              <div class="stat"><div class="num" id="pg-checkins">0</div><div class="lab">check-ins emocionais</div></div>
+              <div class="stat"><div class="num" id="pg-medmin">0</div><div class="lab">minutos de meditação</div></div>
+              <div class="stat"><div class="num" id="pg-thoughts">0</div><div class="lab">registros de pensamentos</div></div>
+              <div class="stat"><div class="num" id="pg-diary">0</div><div class="lab">páginas no diário</div></div>
+            </div>
+            <div class="card">
+              <h2>Humor nos check-ins</h2>
+              <div class="chartwrap" id="pg-chart"></div>
+              <p class="small muted" id="pg-chart-note"></p>
+            </div>
+            <div class="card">
+              <h2>Sua semana</h2>
+              <p id="pg-week" style="margin-bottom:0"></p>
+            </div>
+          </section>
+
+          <!-- ===== COMO USAR ===== -->
+          <section id="view-como-usar" class="view">
+            <h1>Como usar este espaço</h1>
+            <div class="card">
+              <ol class="steps-num">
+                <li><strong>Hoje</strong> — meditação e pergunta do dia, dica de TCC e seu check-in emocional diário.</li>
+                <li><strong>Meditar</strong> — respirações guiadas (caixa, 4-7-8, coerente) e meditação com timer. O tempo praticado entra no seu progresso.</li>
+                <li><strong>TCC</strong> — registre um pensamento que te incomodou, examine as evidências e construa uma leitura equilibrada. Consulte o guia de distorções quando travar.</li>
+                <li><strong>Técnicas</strong> — experimentos comportamentais, plano de ativação da semana e escada de exposição, com marcação do que já foi feito.</li>
+                <li><strong>Diário</strong> — páginas livres, salvas por data, com opção de baixar tudo em arquivo de texto.</li>
+                <li><strong>Manejos</strong> — protocolos passo a passo para ansiedade e pânico, ruminação, insônia, procrastinação, baixa autoestima, tristeza e sobrecarga.</li>
+                <li><strong>SOS</strong> — aterramento 5-4-3-2-1 e saídas rápidas para momentos difíceis.</li>
+                <li><strong>Progresso</strong> — sequência de dias, minutos meditados e o gráfico do seu humor.</li>
+              </ol>
+              <p class="muted" style="margin-bottom:0">Tudo salva automaticamente neste aparelho enquanto você usa. Este espaço é um apoio de autoconhecimento e não substitui psicoterapia ou acompanhamento médico.</p>
+            </div>
+            <div class="privacybox">
+              <strong>Privacidade em uma frase</strong>
+              Seus registros ficam só no seu aparelho — sem conta, sem servidor, sem rastreamento. Veja a seção Privacidade para o texto completo e para apagar seus dados.
+            </div>
+            <div class="btnrow">
+              <button class="btn secondary" data-nav="privacidade" type="button">Abrir Privacidade</button>
+              <button class="btn secondary" data-nav="feedback" type="button">Enviar um feedback</button>
+            </div>
+          </section>
+
+          <!-- ===== FEEDBACK ===== -->
+          <section id="view-feedback" class="view">
+            <h1>Feedback</h1>
+            <p class="muted">Sua opinião ajuda a melhorar este espaço. O feedback é <strong>opcional</strong>: ele fica salvo só como rascunho neste aparelho e <strong>só sai daqui se você tocar em enviar</strong> — aí o aplicativo de e-mail do seu aparelho abre com o texto pronto, e é você quem envia, do seu próprio e-mail.</p>
+            <div class="card">
+              <label class="flabel">Como está sendo sua experiência?</label>
+              <div class="scale" id="fb-rating" role="group" aria-label="Nota de 1 a 5"></div>
+              <label class="flabel" for="fb-text">O que está funcionando? O que poderia melhorar?</label>
+              <textarea id="fb-text" placeholder="Conte aqui, com suas palavras"></textarea>
+              <div class="btnrow">
+                <button class="btn" id="fb-mail" type="button">Enviar pelo meu e-mail</button>
+                <button class="btn ghost" id="fb-copy" type="button">Copiar o texto</button>
+              </div>
+              <p class="small muted" id="fb-status"></p>
+            </div>
+          </section>
+
+          <!-- ===== PRIVACIDADE ===== -->
+          <section id="view-privacidade" class="view">
+            <h1>Privacidade</h1>
+            <div class="card">
+              <h2>Onde ficam os seus dados</h2>
+              <p>Tudo o que você escreve neste espaço — check-ins, diário, registros de pensamentos, técnicas e progresso — fica salvo <strong>somente no armazenamento local do navegador, no seu próprio aparelho</strong>.</p>
+              <p><strong>Não há servidor</strong> recebendo suas informações. Não há conta, nem login, nem senha. Não há rastreamento, nem coleta de dados, nem estatísticas de uso. A autora deste espaço <strong>não tem acesso</strong> ao que você registra: ela não vê seus textos, seu humor, nem sabe que você usa o app.</p>
+              <h2 style="margin-top:1.2rem">E o feedback?</h2>
+              <p>O feedback é opcional e fica como rascunho neste aparelho. Ele só sai do aparelho se <strong>você</strong> tocar em “Enviar pelo meu e-mail”: nesse momento, o aplicativo de e-mail do seu aparelho abre com o texto pronto e o envio é feito por você, do seu próprio e-mail. Se não tocar, nada é enviado.</p>
+              <h2 style="margin-top:1.2rem">Suas escolhas</h2>
+              <p>Você pode baixar uma cópia de tudo o que registrou, ou apagar todos os seus dados deste aparelho, a qualquer momento:</p>
+              <div class="btnrow">
+                <button class="btn secondary" id="pv-export" type="button">Baixar uma cópia dos meus dados</button>
+                <button class="btn danger" id="pv-erase" type="button">Apagar todos os meus dados deste aparelho</button>
+              </div>
+              <div class="confirmbox" id="pv-confirm" hidden>
+                <h3 style="color:var(--bad)">Apagar tudo?</h3>
+                <p>Isso apaga <strong>todos</strong> os seus registros deste aparelho: check-ins, diário, pensamentos, técnicas, meditações e progresso. Não há como desfazer.</p>
+                <div class="btnrow">
+                  <button class="btn danger" id="pv-erase-yes" type="button" style="background:var(--bad); color:#fff; border-color:var(--bad)">Sim, apagar tudo</button>
+                  <button class="btn ghost" id="pv-erase-no" type="button">Cancelar</button>
+                </div>
+              </div>
+              <p class="small muted" id="pv-status" style="margin-top:.7rem"></p>
+              <hr class="divider" />
+              <p class="small muted" style="margin-bottom:0">Observação honesta: como os dados moram no navegador, limpar o histórico/dados de navegação do aparelho ou usar janela anônima também os apaga. Para guardar um registro duradouro, baixe a cópia dos seus dados de tempos em tempos.</p>
+            </div>
+          </section>
+
+          <!-- ===== MAIS ===== -->
+          <section id="view-mais" class="view">
+            <h1>Mais</h1>
+            <div class="maisgrid">
+              <button data-nav="tecnicas" type="button">Técnicas<span class="sub">Experimentos, ativação e exposição</span></button>
+              <button data-nav="manejos" type="button">Manejos<span class="sub">Protocolos passo a passo</span></button>
+              <button data-nav="sos" type="button">SOS<span class="sub">Regulação rápida para momentos difíceis</span></button>
+              <button data-nav="progresso" type="button">Meu progresso<span class="sub">Sequência, meditação e humor</span></button>
+              <button data-nav="como-usar" type="button">Como usar<span class="sub">Instruções de cada área</span></button>
+              <button data-nav="feedback" type="button">Feedback<span class="sub">Opcional, enviado por você</span></button>
+              <button data-nav="privacidade" type="button">Privacidade<span class="sub">Seus dados, suas regras</span></button>
+              <button data-nav="hoje" type="button">Voltar ao Hoje<span class="sub">Meditação, reflexão e check-in</span></button>
+            </div>
+            <p class="small muted" style="margin-top:1.2rem">Espaço Vithal — autoconhecimento, meditação e regulação emocional</p>
+          </section>
+
+        </div>
+      </main>
+    </div>
+
+    <!-- bottom nav (mobile) -->
+    <nav class="bottomnav" id="bottomnav" hidden aria-label="Navegação">
+      <button data-nav="hoje" type="button">Hoje</button>
+      <button data-nav="meditar" type="button">Meditar</button>
+      <button data-nav="tcc" type="button">TCC</button>
+      <button data-nav="diario" type="button">Diário</button>
+      <button data-nav="sos" type="button" class="sosb">SOS</button>
+      <button data-nav="mais" type="button">Mais</button>
+    </nav>
+
+    <script>
+    "use strict";
+    /* ================= dados de conteúdo ================= */
+    var MEDITATIONS = [
+      {t:"Respiração consciente", x:"Sente-se confortavelmente, com os pés apoiados no chão. Feche os olhos ou suavize o olhar. Observe o ar entrando e saindo pelas narinas, sem tentar mudar nada. Quando a mente vagar — e ela vai vagar — note com gentileza e volte para a respiração. Você não está esvaziando a mente; está treinando o retorno."},
+      {t:"Varredura corporal", x:"Deite-se ou sente-se com apoio. Leve a atenção para o topo da cabeça e desça devagar: testa, olhos, mandíbula, ombros, braços, mãos, peito, barriga, pernas, pés. Em cada parte, apenas perceba a sensação que existe — calor, peso, formigamento, nada. Não é preciso relaxar à força; perceber já é o exercício."},
+      {t:"Âncora no presente", x:"Escolha um som ao seu redor e escute-o até o fim. Depois outro. Sons chegam e vão sem esforço seu. Quando um pensamento aparecer, trate-o como mais um som: ouça, deixe passar e volte a escutar o ambiente. Você é quem escuta, não o barulho."},
+      {t:"Bondade amorosa", x:"Coloque uma mão sobre o peito. Traga à mente alguém que te faz bem e repita por dentro, devagar: “que você esteja bem, que você esteja em paz”. Depois direcione as mesmas frases a você: “que eu esteja bem, que eu esteja em paz”. Se resistir, tudo bem — a intenção conta mais que o sentimento."},
+      {t:"Pensamentos como nuvens", x:"Imagine-se deitado(a) em um campo, olhando o céu. Cada pensamento que surge é uma nuvem: observe sua forma, deixe-a atravessar e sair do campo de visão. Não é preciso empurrar nuvens nem segui-las. Entre uma e outra, há sempre um pedaço de céu aberto."},
+      {t:"Meditação da montanha", x:"Sentado(a) com a coluna firme, imagine-se uma montanha: a base larga na terra, o pico tocando o céu. O clima muda ao redor — sol, chuva, vento — e a montanha continua montanha. Respire como quem permanece: o que acontece em volta não precisa arrancar você do seu lugar."},
+      {t:"Gratidão pelo corpo", x:"Percorra o corpo agradecendo em silêncio: aos pés, que te levam; às mãos, que fazem; aos olhos, que veem; ao coração, que não parou nem por um dia. Não é sobre o corpo ser perfeito — é sobre ele ter te carregado até aqui, todos os dias."},
+      {t:"Sons e silêncio", x:"Feche os olhos e conte quantos sons diferentes consegue perceber, dos mais próximos aos mais distantes. Repare também nos intervalos de silêncio entre eles. Pensamentos vão tentar comentar os sons; quando perceber, volte a apenas escutar."},
+      {t:"Atenção aos sentidos", x:"Olhe ao redor e nomeie mentalmente cinco coisas que vê, com cor e forma. Toque algo próximo e descreva a textura. Sinta o cheiro do ambiente. Essa meditação ancora no corpo quando a cabeça está acelerada demais para a respiração sozinha."},
+      {t:"Coração tranquilo", x:"Respire imaginando que o ar entra e sai pelo centro do peito. A cada expiração, solte um pouco os ombros e a mandíbula. Se vier uma emoção, não brigue com ela: dê espaço, como quem abre uma janela. Emoções são visitas; a casa é sua."},
+      {t:"Tudo passa", x:"Observe uma sensação do corpo — qualquer uma — e perceba como ela muda de intensidade a cada poucos segundos. Nada fica igual: nem o incômodo, nem o alívio. Lembrar disso no meio de um dia difícil não resolve o problema, mas devolve perspectiva."},
+      {t:"Presença no gole", x:"Pegue sua xícara de café, chá ou água. Sinta o calor nas mãos, o cheiro, o primeiro gole com atenção total: temperatura, sabor, o caminho até a garganta. Cinco goles conscientes valem mais que uma manhã inteira no piloto automático."},
+      {t:"Respiração em três tempos", x:"Inspire contando até 3, imaginando o ar enchendo a barriga; depois o peito; depois o alto do peito. Expire soltando na ordem inversa, devagar. Repita por alguns minutos. Esse encher e esvaziar completo acalma porque ocupa a mente com uma tarefa só."},
+      {t:"Descanso sem fazer nada", x:"Sente-se e, por alguns minutos, não faça absolutamente nada: não medite “direito”, não corrija a postura, não avalie. Apenas exista, respirando. Se surgir culpa por “perder tempo”, observe a culpa como quem observa a chuva pela janela. Descansar também é prática."}
+    ];
+    var QUESTIONS = [
+      "O que eu preciso ouvir de mim hoje?",
+      "Qual foi um momento pequeno e bom dos últimos dias?",
+      "O que estou evitando olhar — e por quê?",
+      "Se eu fosse minha melhor amiga, o que me diria agora?",
+      "O que meu corpo está tentando me dizer?",
+      "Qual pensamento se repete quando estou cansada(o)? Ele é verdade?",
+      "O que eu faria hoje se não tivesse medo?",
+      "Do que posso abrir mão nesta semana?",
+      "Quem eu quero ser daqui a um ano — e qual passo pequeno aponta para lá?",
+      "O que eu já superei e às vezes esqueço?",
+      "Onde estou gastando energia que não me devolve nada?",
+      "O que significa “cuidar de mim” nesta fase da vida?",
+      "Qual limite eu preciso colocar — e com quem?",
+      "Pelo que sou grata hoje, especificamente?"
+    ];
+    var TIPS = [
+      "Pensamentos não são fatos: são hipóteses. Pergunte: “que evidências eu tenho?”",
+      "Nomeie a emoção com precisão — “estou frustrada” acalma mais do que “estou mal”.",
+      "Adie a ruminação com hora marcada: “penso nisso às 18h, por 10 minutos”. Fora do horário, anote e solte.",
+      "Ativação comportamental: a ação vem antes da motivação, não o contrário. Comece pequeno.",
+      "Quantifique a emoção de 0 a 10. O que se mede, se percebe subindo e descendo — nada fica no pico para sempre.",
+      "Troque “eu tenho que” por “eu escolho” ou “eu prefiro” e observe o efeito no corpo.",
+      "Pergunta do advogado: se você defendesse o outro lado dessa história, o que diria?",
+      "Compare três cenários — o pior, o melhor e o mais provável — antes de concluir qualquer coisa.",
+      "Comportamentos de segurança (checar mil vezes, evitar, pedir garantias) mantêm a ansiedade viva. Solte um de cada vez.",
+      "Mantenha um diário de evidências: anote o que desmente sua crença mais dura sobre você.",
+      "Divida a tarefa até caber em 5 minutos. Começo pequeno vence bloqueio grande.",
+      "Sono é tratamento: horário fixo para acordar regula humor e ansiedade mais do que parece.",
+      "Autocompaixão não é desculpa: é o tom de voz que permite continuar tentando.",
+      "Depois de um erro, pergunte “o que eu aprendo?” antes de “por que eu sou assim?”."
+    ];
+    var DISTORTIONS = [
+      {n:"Leitura mental", d:"Concluir que você sabe o que o outro pensa — geralmente algo negativo sobre você — sem nenhuma prova.", e:"“Ela não respondeu minha mensagem. Está me ignorando de propósito.”", q:"Que outras explicações existem para esse comportamento?"},
+      {n:"Catastrofização", d:"Saltar direto para o pior desfecho possível, como se ele fosse o mais provável.", e:"“Se eu errar na apresentação, minha carreira acabou.”", q:"Qual é o desfecho mais provável, olhando minha experiência real?"},
+      {n:"Tudo ou nada", d:"Ver as coisas em extremos: sucesso total ou fracasso completo, sem meio-termo.", e:"“Comi um doce, estraguei a dieta inteira.”", q:"Onde fica o meio-termo realista dessa situação?"},
+      {n:"Generalização", d:"Transformar um episódio em regra eterna, com palavras como “sempre” e “nunca”.", e:"“Errei de novo. Eu nunca faço nada direito.”", q:"Esse “sempre” resiste a três contraexemplos da minha vida?"},
+      {n:"Filtro mental", d:"Fixar em um detalhe negativo e desqualificar tudo o que foi positivo.", e:"Receber nove elogios e um comentário morno — e passar o dia pensando só no comentário.", q:"Se eu contasse o dia inteiro para alguém, o que mais entraria na história?"},
+      {n:"Rotulação", d:"Colar um rótulo global em si ou no outro a partir de um comportamento.", e:"“Esqueci o compromisso. Sou um desastre.”", q:"Qual é o comportamento específico — sem o rótulo?"},
+      {n:"Personalização", d:"Assumir culpa por coisas que não dependem de você.", e:"“Meu filho está quieto hoje. Devo ter feito algo errado.”", q:"Que fatores fora do meu controle também explicam isso?"},
+      {n:"Imperativos (“deveria”)", d:"Regras rígidas sobre si e os outros que geram culpa e ressentimento quando quebradas.", e:"“Eu deveria dar conta de tudo sem pedir ajuda.”", q:"Essa regra é realista para qualquer ser humano — ou só para mim?"},
+      {n:"Raciocínio emocional", d:"Tratar o sentimento como prova: “se eu sinto, é verdade”.", e:"“Estou me sentindo um fardo, então sou um fardo.”", q:"Sentir algo o torna um fato? Que evidências existem fora do sentimento?"},
+      {n:"Adivinhação", d:"Prever o futuro negativamente e tratar a previsão como certeza.", e:"“Nem adianta tentar, já sei que vai dar errado.”", q:"Quantas das minhas previsões sombrias realmente se confirmaram?"}
+    ];
+    var MANEJOS = [
+      {n:"Ansiedade e pânico", intro:"Para ondas de ansiedade e crises de pânico. O pico de um ataque de pânico costuma durar poucos minutos — o objetivo é atravessar, não vencer.", steps:[
+        "Lembre-se do roteiro: “isso é adrenalina, é desconfortável, mas não é perigoso — e passa”.",
+        "Solte o ar primeiro: expire longo pela boca, como quem apaga uma vela ao longe, antes de inspirar de novo.",
+        "Faça o aterramento 5-4-3-2-1 (na área SOS): 5 coisas que vê, 4 que toca, 3 que ouve, 2 cheiros, 1 sabor.",
+        "Use o frio: água gelada no rosto e nos pulsos, ou gelo nas mãos, por 30 segundos.",
+        "Não fuja do lugar se for seguro ficar: sair correndo ensina ao cérebro que havia perigo. Fique e deixe a onda descer.",
+        "Quando baixar, registre no TCC o que você pensou no auge — é esse pensamento que alimenta a próxima crise."
+      ]},
+      {n:"Ruminação", intro:"Para quando a mente fica repassando a mesma cena ou preocupação em looping.", steps:[
+        "Perceba e nomeie: “estou ruminando”. Só rotular já cria distância.",
+        "Adie com hora marcada: “vou pensar nisso às 18h, por 10 minutos”. Anote o tema no Diário e feche a aba mental.",
+        "Desça para o corpo: caminhe, tome banho, lave louça com atenção total às sensações. Ruminação mora na cabeça; o antídoto mora no corpo.",
+        "Pergunte: “isso é um problema para resolver ou um medo para soltar?” Se for problema, defina UM próximo passo concreto. Se for medo, volte ao passo 2.",
+        "Corte o combustível: ruminação piora com cansaço, fome e madrugada. Cuide do básico antes de concluir qualquer coisa."
+      ]},
+      {n:"Insônia", intro:"Para noites em que o sono não vem — sem brigar com a cama.", steps:[
+        "Levante após ~20 minutos acordado(a): vá para outro cômodo, luz baixa, atividade monótona (ler algo sem graça). Volte quando o sono pesar.",
+        "Esvazie a cabeça no papel: liste preocupações e pendências no Diário antes de deitar — a mente solta o que está registrado.",
+        "Respiração 4-7-8 por alguns ciclos (área Meditar), soltando os ombros a cada expiração.",
+        "Nada de relógio: virar o despertador tira da noite a matemática da ansiedade (“só faltam 3 horas…”).",
+        "De dia: luz do sol pela manhã, cochilos de no máximo 30 minutos, e horário fixo para acordar — inclusive no fim de semana."
+      ]},
+      {n:"Procrastinação", intro:"Para tarefas que você adia e depois se culpa por adiar.", steps:[
+        "Descubra o tamanho real: qual é o primeiro passo físico da tarefa? Não “fazer o relatório”, mas “abrir o documento”.",
+        "Regra dos 5 minutos: comprometa-se só com 5. Começar quebra a inércia; continuar costuma vir de brinde.",
+        "Pergunte o que você está evitando sentir: tédio, medo de errar, vergonha? Nomear o sentimento desinfla a tarefa.",
+        "Monte o ambiente: celular em outro cômodo, aba única aberta, timer visível de 25 minutos.",
+        "Feche o dia com crédito, não com dívida: registre o que foi feito no Diário antes de listar o que falta."
+      ]},
+      {n:"Baixa autoestima", intro:"Para dias em que a voz interna vira sua pior crítica.", steps:[
+        "Capture a frase cruel do dia e escreva-a no Registro de pensamentos (área TCC) — por escrito, ela perde metade da força.",
+        "Responda como responderia a uma amiga: você diria isso a alguém que ama? Então escreva a resposta que daria a ela.",
+        "Diário de evidências: anote 3 coisas concretas — feitos, gestos, feedbacks — que desmentem a frase de hoje.",
+        "Troque a comparação: você está comparando seus bastidores com o palco dos outros. Volte para a sua régua: você, há um ano.",
+        "Faça uma coisa pequena e bem-feita. Competência percebida se constrói com provas, não com afirmações."
+      ]},
+      {n:"Tristeza e desânimo", intro:"Para dias pesados, sem energia e sem vontade — ativação comportamental em doses mínimas.", steps:[
+        "Reduza a régua: hoje, “bom” pode ser tomar banho, comer direito e ver a luz do dia por 10 minutos.",
+        "Mexa o corpo antes de esperar a vontade: uma volta no quarteirão já muda a química do cérebro.",
+        "Agende um prazer pequeno e um dever pequeno, nessa ordem — e cumpra os dois como quem toma remédio.",
+        "Procure uma pessoa segura, nem que seja por mensagem. Isolamento é sintoma, não solução.",
+        "Se a tristeza durar mais de duas semanas, quase todos os dias, procure um profissional de saúde mental. Isso é cuidado, não fraqueza."
+      ]},
+      {n:"Sobrecarga", intro:"Para quando tudo é urgente, tudo é seu e a cabeça não desliga.", steps:[
+        "Despeje tudo no papel: liste cada pendência, sem organizar. A mente gasta energia segurando o que o papel pode segurar.",
+        "Classifique em três montes: “só eu posso fazer”, “posso pedir/delegar”, “pode esperar ou morrer”. Ataque um item do primeiro monte.",
+        "Diga um “não” ou um “depois” hoje. Limite dito em voz alta protege mais que limite só pensado.",
+        "Feche os ciclos abertos pequenos: responda a mensagem de 1 minuto, guarde o objeto fora do lugar. Microfechamentos acalmam.",
+        "Encerre o dia com um ritual de desligamento: revise o plano de amanhã na área Técnicas e declare o expediente interno encerrado."
+      ]}
+    ];
+    var GROUNDING = [
+      "Olhe ao redor e nomeie 5 coisas que você VÊ. Repare em cores e formas.",
+      "Agora, toque e nomeie 4 coisas que você pode SENTIR com as mãos ou o corpo.",
+      "Pare e escute: nomeie 3 sons que você consegue OUVIR neste momento.",
+      "Perceba o ar: nomeie 2 CHEIROS presentes no ambiente.",
+      "Por fim, note 1 SABOR na sua boca — ou tome um gole de algo e sinta o gosto.",
+      "Você voltou. Respire fundo uma vez e perceba onde está: aqui, agora, em segurança."
+    ];
+
+    /* ================= estado ================= */
+    var KEY = "espaco-dvgs-v1";
+    var storeOK = true;
+    try { localStorage.setItem("__t", "1"); localStorage.removeItem("__t"); } catch (e) { storeOK = false; }
+    function blankState(){
+      return { welcomed:false, name:"", checkins:{}, meditations:[], thoughts:[], experiments:[],
+               activation:[], exposure:[], diary:[], feedback:{rating:0, text:""} };
+    }
+    var S = blankState();
+    if (storeOK) {
+      try { var raw = localStorage.getItem(KEY); if (raw) { var parsed = JSON.parse(raw); if (parsed && typeof parsed === "object") S = Object.assign(blankState(), parsed); } } catch (e) {}
+    }
+    function save(){
+      if (storeOK) { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+      var el = document.getElementById("saved-text");
+      if (el) el.textContent = storeOK ? "Salvo automaticamente neste aparelho" : "Navegador não permitiu salvar — anotações valem só nesta sessão";
+    }
+    function $(id){ return document.getElementById(id); }
+    function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+    function dkey(d){ return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+    function todayKey(){ return dkey(new Date()); }
+    function fmtDate(k){ var p = k.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
+    function dayIndex(arr){ var now = new Date(); var start = new Date(now.getFullYear(), 0, 0); return Math.floor((now - start) / 86400000) % arr.length; }
+    function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+    /* ================= navegação ================= */
+    var MAIN_VIEWS = ["hoje", "meditar", "tcc", "diario"];
+    var current = "hoje";
+    function go(view){
+      current = view;
+      var views = document.querySelectorAll(".view");
+      for (var i = 0; i < views.length; i++) views[i].classList.toggle("on", views[i].id === "view-" + view);
+      var navs = document.querySelectorAll("[data-nav]");
+      for (var j = 0; j < navs.length; j++) {
+        var v = navs[j].getAttribute("data-nav");
+        var active = (v === view) || (MAIN_VIEWS.indexOf(view) === -1 && view !== "sos" && v === "mais" && navs[j].closest(".bottomnav"));
+        navs[j].classList.toggle("active", !!active);
+      }
+      if (view === "progresso") renderProgress();
+      window.scrollTo(0, 0);
+    }
+    document.addEventListener("click", function(e){
+      var t = e.target.closest("[data-nav]");
+      if (t) { stopBreath(false); go(t.getAttribute("data-nav")); }
+    });
+
+    /* ================= boas-vindas ================= */
+    function enterApp(){
+      $("view-welcome").classList.remove("on");
+      $("app").hidden = false;
+      $("bottomnav").hidden = false;
+      renderHoje(); renderThoughts(); renderExperiments(); renderActivation(); renderExposure(); renderDiary(); buildScales();
+      go("hoje");
+    }
+    $("w-start").addEventListener("click", function(){
+      S.name = $("w-name").value.trim();
+      S.welcomed = true;
+      save();
+      enterApp();
+    });
+
+    /* ================= Hoje + check-in ================= */
+    var MOOD_LABELS = ["", "Muito mal", "Mal", "Regular", "Bem", "Muito bem"];
+    var ENERGY_LABELS = ["", "Sem energia", "Baixa", "Média", "Boa", "Total"];
+    var ANX_LABELS = ["", "Nada", "Um pouco", "Moderada", "Alta", "Muito alta"];
+    function buildScale(containerId, labels, currentVal, onPick){
+      var c = $(containerId); c.innerHTML = "";
+      for (var v = 1; v <= 5; v++) {
+        (function(val){
+          var b = document.createElement("button");
+          b.type = "button";
+          b.innerHTML = val + "<span>" + esc(labels[val]) + "</span>";
+          if (val === currentVal) b.classList.add("sel");
+          b.setAttribute("aria-pressed", val === currentVal ? "true" : "false");
+          b.addEventListener("click", function(){ onPick(val); });
+          c.appendChild(b);
+        })(v);
+      }
+    }
+    function todayCheckin(){
+      var k = todayKey();
+      if (!S.checkins[k]) S.checkins[k] = { mood: 0, energy: 0, anxiety: 0, note: "" };
+      return S.checkins[k];
+    }
+    function renderCheckin(){
+      var ck = todayCheckin();
+      buildScale("ck-mood", MOOD_LABELS, ck.mood, function(v){ ck.mood = v; save(); renderCheckin(); });
+      buildScale("ck-energy", ENERGY_LABELS, ck.energy, function(v){ ck.energy = v; save(); renderCheckin(); });
+      buildScale("ck-anxiety", ANX_LABELS, ck.anxiety, function(v){ ck.anxiety = v; save(); renderCheckin(); });
+      var note = $("ck-note");
+      if (document.activeElement !== note) note.value = ck.note || "";
+      var done = ck.mood || ck.energy || ck.anxiety;
+      $("ck-status").textContent = done ? "Check-in de hoje salvo neste aparelho. Você pode ajustar quando quiser — ele atualiza sozinho." : "Toque nas escalas para registrar. Salva automaticamente.";
+    }
+    $("ck-note").addEventListener("input", function(){
+      todayCheckin().note = this.value; save(); renderCheckinStatusOnly();
+    });
+    function renderCheckinStatusOnly(){
+      var ck = todayCheckin();
+      if (ck.mood || ck.energy || ck.anxiety || ck.note) $("ck-status").textContent = "Check-in de hoje salvo neste aparelho.";
+    }
+    function renderHoje(){
+      var now = new Date();
+      var dias = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
+      var meses = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+      var dataTxt = dias[now.getDay()] + ", " + now.getDate() + " de " + meses[now.getMonth()];
+      $("hdr-date").textContent = dataTxt.charAt(0).toUpperCase() + dataTxt.slice(1);
+      var h = now.getHours();
+      var saud = h < 12 ? "Bom dia" : (h < 18 ? "Boa tarde" : "Boa noite");
+      $("hoje-greeting").textContent = saud + (S.name ? ", " + S.name : "");
+      $("hoje-sub").textContent = dataTxt.charAt(0).toUpperCase() + dataTxt.slice(1) + " — sua prática de hoje:";
+      var m = MEDITATIONS[dayIndex(MEDITATIONS)];
+      $("daily-meditation-title").textContent = m.t;
+      $("daily-meditation-text").textContent = m.x;
+      $("daily-question").textContent = QUESTIONS[dayIndex(QUESTIONS)];
+      $("daily-tip").textContent = TIPS[dayIndex(TIPS)];
+      renderCheckin();
+    }
+</script>
+
+    <script>
+    "use strict";
+    /* ================= Meditar: respiração e timer ================= */
+    var PATTERNS = {
+      box:      { name: "Respiração em caixa", phases: [["Inspire", 4, 1.18], ["Segure", 4, 1.18], ["Expire", 4, 1.0], ["Segure", 4, 1.0]] },
+      "478":    { name: "Respiração 4-7-8", phases: [["Inspire", 4, 1.18], ["Segure", 7, 1.18], ["Expire pela boca", 8, 1.0]] },
+      coerente: { name: "Respiração coerente", phases: [["Inspire", 5, 1.18], ["Expire", 5, 1.0]] },
+      livre:    { name: "Meditação com timer", phases: [] }
+    };
+    var breath = { pattern: "box", running: false, phaseIdx: 0, phaseLeft: 0, elapsed: 0, total: 0, timer: null, audio: null };
+    function fmtTime(s){ return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+    function chime(){
+      try {
+        if (!breath.audio) breath.audio = new (window.AudioContext || window.webkitAudioContext)();
+        var ctx = breath.audio, t = ctx.currentTime;
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "sine"; o.frequency.value = 528;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.18, t + 0.05);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 1.8);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(t); o.stop(t + 1.9);
+      } catch (e) {}
+    }
+    function selectPattern(p){
+      stopBreath(false);
+      breath.pattern = p;
+      var btns = document.querySelectorAll("#pattern-row .patternbtn");
+      for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("sel", btns[i].getAttribute("data-pattern") === p);
+      $("timer-setup").style.display = (p === "livre") ? "block" : "none";
+      $("med-progress-wrap").hidden = (p !== "livre");
+      $("breath-phase").textContent = PATTERNS[p].name;
+      $("breath-count").textContent = "";
+      $("breath-note").textContent = (p === "livre") ? "Guia de hoje: “" + MEDITATIONS[dayIndex(MEDITATIONS)].t + "” — leia na página Hoje e pratique em silêncio." : "";
+      $("breath-circle").style.transform = "scale(1)";
+    }
+    var patternBtns = document.querySelectorAll("#pattern-row .patternbtn");
+    for (var pi = 0; pi < patternBtns.length; pi++) {
+      patternBtns[pi].addEventListener("click", function(){ selectPattern(this.getAttribute("data-pattern")); });
+    }
+    function setPhase(){
+      var pat = PATTERNS[breath.pattern];
+      var ph = pat.phases[breath.phaseIdx];
+      breath.phaseLeft = ph[1];
+      $("breath-phase").textContent = ph[0];
+      $("breath-count").textContent = ph[1];
+      var circle = $("breath-circle");
+      circle.style.transition = "transform " + ph[1] + "s linear";
+      circle.style.transform = "scale(" + ph[2] + ")";
+    }
+    function tick(){
+      breath.elapsed++;
+      $("breath-elapsed").textContent = "Tempo de prática: " + fmtTime(breath.elapsed);
+      if (breath.pattern === "livre") {
+        var left = breath.total - breath.elapsed;
+        $("breath-phase").textContent = "Medite";
+        $("breath-count").textContent = fmtTime(Math.max(0, left));
+        $("med-progress").style.width = Math.min(100, (breath.elapsed / breath.total) * 100) + "%";
+        if (left <= 0) { finishBreath(true); }
+        return;
+      }
+      breath.phaseLeft--;
+      if (breath.phaseLeft <= 0) {
+        breath.phaseIdx = (breath.phaseIdx + 1) % PATTERNS[breath.pattern].phases.length;
+        setPhase();
+      } else {
+        $("breath-count").textContent = breath.phaseLeft;
+      }
+    }
+    function startBreath(){
+      if (breath.running) { /* pausa */
+        clearInterval(breath.timer); breath.running = false;
+        $("breath-start").textContent = "Continuar";
+        return;
+      }
+      if (breath.pattern === "livre" && breath.elapsed === 0) {
+        breath.total = parseInt($("med-minutes").value, 10) * 60;
+      }
+      breath.running = true;
+      $("breath-start").textContent = "Pausar";
+      $("breath-stop").disabled = false;
+      if (breath.pattern !== "livre" && breath.elapsed === 0) setPhase();
+      if (breath.pattern === "livre" && breath.elapsed === 0) { $("breath-phase").textContent = "Medite"; $("breath-count").textContent = fmtTime(breath.total); }
+      breath.timer = setInterval(tick, 1000);
+    }
+    function stopBreath(logIt){
+      if (breath.timer) clearInterval(breath.timer);
+      breath.timer = null; breath.running = false;
+      $("breath-start").textContent = "Iniciar";
+      $("breath-stop").disabled = true;
+      $("breath-circle").style.transition = "transform .6s ease";
+      $("breath-circle").style.transform = "scale(1)";
+      if (logIt && breath.elapsed >= 30) {
+        var mins = Math.max(1, Math.round(breath.elapsed / 60));
+        S.meditations.push({ date: todayKey(), minutes: mins, type: PATTERNS[breath.pattern].name });
+        save();
+        $("breath-note").textContent = "Prática salva: " + mins + " min de " + PATTERNS[breath.pattern].name + ". Veja em Meu progresso.";
+      }
+      breath.elapsed = 0; breath.phaseIdx = 0; breath.phaseLeft = 0;
+      $("breath-elapsed").textContent = "Tempo de prática: 0:00";
+      $("breath-count").textContent = "";
+      $("med-progress").style.width = "0%";
+    }
+    function finishBreath(completed){
+      chime();
+      var wasElapsed = breath.elapsed;
+      stopBreath(false);
+      if (completed && wasElapsed >= 30) {
+        var mins = Math.max(1, Math.round(wasElapsed / 60));
+        S.meditations.push({ date: todayKey(), minutes: mins, type: PATTERNS[breath.pattern].name });
+        save();
+        $("breath-phase").textContent = "Prática concluída";
+        $("breath-note").textContent = "Muito bem: " + mins + " min registrados no seu progresso.";
+      }
+    }
+    $("breath-start").addEventListener("click", startBreath);
+    $("breath-stop").addEventListener("click", function(){ stopBreath(true); $("breath-phase").textContent = PATTERNS[breath.pattern].name; });
+
+    /* ================= TCC: registros e distorções ================= */
+    function bindRange(id, out){
+      $(id).addEventListener("input", function(){ $(out).textContent = this.value; });
+    }
+    bindRange("th-before", "th-before-val"); bindRange("th-after", "th-after-val"); bindRange("exp-fear", "exp-fear-val");
+    $("th-save").addEventListener("click", function(){
+      var sit = $("th-situation").value.trim(), th = $("th-thought").value.trim();
+      if (!sit && !th) { $("th-status").textContent = "Preencha ao menos a situação ou o pensamento automático."; return; }
+      S.thoughts.unshift({ id: uid(), date: todayKey(), situation: sit, thought: th, emotion: $("th-emotion").value.trim(),
+        before: parseInt($("th-before").value, 10), pfor: $("th-for").value.trim(), against: $("th-against").value.trim(),
+        balanced: $("th-balanced").value.trim(), after: parseInt($("th-after").value, 10) });
+      save();
+      ["th-situation","th-thought","th-emotion","th-for","th-against","th-balanced"].forEach(function(id){ $(id).value = ""; });
+      $("th-status").textContent = "Registro salvo neste aparelho.";
+      renderThoughts();
+    });
+    function renderThoughts(){
+      var c = $("th-list");
+      if (!S.thoughts.length) { c.innerHTML = "<p class='muted'>Nenhum registro ainda.</p>"; return; }
+      c.innerHTML = "";
+      S.thoughts.forEach(function(r){
+        var d = document.createElement("div"); d.className = "entry";
+        var drop = (typeof r.before === "number" && typeof r.after === "number") ? " · emoção " + r.before + " → " + r.after + "/100" : "";
+        d.innerHTML = "<div class='when'>" + fmtDate(r.date) + esc(drop) + "</div>" +
+          (r.situation ? "<p><strong>Situação:</strong> " + esc(r.situation) + "</p>" : "") +
+          (r.thought ? "<p><strong>Pensamento:</strong> " + esc(r.thought) + "</p>" : "") +
+          (r.emotion ? "<p><strong>Emoção:</strong> " + esc(r.emotion) + "</p>" : "") +
+          (r.balanced ? "<p><strong>Leitura equilibrada:</strong> " + esc(r.balanced) + "</p>" : "") +
+          "<button class='del' type='button'>Excluir registro</button>";
+        d.querySelector(".del").addEventListener("click", function(){
+          S.thoughts = S.thoughts.filter(function(x){ return x.id !== r.id; }); save(); renderThoughts();
+        });
+        c.appendChild(d);
+      });
+    }
+    (function renderDistortions(){
+      var c = $("distortions");
+      DISTORTIONS.forEach(function(d){
+        var det = document.createElement("details"); det.className = "proto";
+        det.innerHTML = "<summary>" + esc(d.n) + "</summary><div class='body'><p>" + esc(d.d) + "</p><p><strong>Exemplo:</strong> " + esc(d.e) + "</p><p style='margin-bottom:0'><strong>Pergunta para desafiar:</strong> " + esc(d.q) + "</p></div>";
+        c.appendChild(det);
+      });
+    })();
+
+    /* ================= Técnicas ================= */
+    $("ex-save").addEventListener("click", function(){
+      var belief = $("ex-belief").value.trim();
+      if (!belief) { $("ex-status").textContent = "Escreva ao menos a crença que você quer testar."; return; }
+      S.experiments.unshift({ id: uid(), date: todayKey(), belief: belief, prediction: $("ex-prediction").value.trim(),
+        plan: $("ex-plan").value.trim(), result: $("ex-result").value.trim(), learning: $("ex-learning").value.trim() });
+      save();
+      ["ex-belief","ex-prediction","ex-plan","ex-result","ex-learning"].forEach(function(id){ $(id).value = ""; });
+      $("ex-status").textContent = "Experimento salvo neste aparelho.";
+      renderExperiments();
+    });
+    function renderExperiments(){
+      var c = $("ex-list");
+      if (!S.experiments.length) { c.innerHTML = "<p class='muted'>Nenhum experimento ainda.</p>"; return; }
+      c.innerHTML = "";
+      S.experiments.forEach(function(r){
+        var d = document.createElement("div"); d.className = "entry";
+        d.innerHTML = "<div class='when'>" + fmtDate(r.date) + "</div>" +
+          "<p><strong>Crença:</strong> " + esc(r.belief) + "</p>" +
+          (r.prediction ? "<p><strong>Previsão:</strong> " + esc(r.prediction) + "</p>" : "") +
+          (r.plan ? "<p><strong>Plano:</strong> " + esc(r.plan) + "</p>" : "") +
+          (r.result ? "<p><strong>Resultado:</strong> " + esc(r.result) + "</p>" : "") +
+          (r.learning ? "<p><strong>Aprendizado:</strong> " + esc(r.learning) + "</p>" : "") +
+          "<button class='del' type='button'>Excluir experimento</button>";
+        d.querySelector(".del").addEventListener("click", function(){
+          S.experiments = S.experiments.filter(function(x){ return x.id !== r.id; }); save(); renderExperiments();
+        });
+        c.appendChild(d);
+      });
+    }
+    $("act-add").addEventListener("click", function(){
+      var txt = $("act-text").value.trim();
+      if (!txt) return;
+      S.activation.push({ id: uid(), day: $("act-day").value, text: txt, done: false });
+      $("act-text").value = "";
+      save(); renderActivation();
+    });
+    function renderActivation(){
+      var c = $("act-list");
+      if (!S.activation.length) { c.innerHTML = "<p class='muted'>Plano vazio por enquanto.</p>"; return; }
+      c.innerHTML = "";
+      var order = ["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"];
+      var items = S.activation.slice().sort(function(a, b){ return order.indexOf(a.day) - order.indexOf(b.day); });
+      items.forEach(function(r){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "taskrow" + (r.done ? " done" : "");
+        b.innerHTML = "<span class='box'>✓</span><span class='ttext'><strong>" + esc(r.day) + ":</strong> " + esc(r.text) + "</span>";
+        b.setAttribute("aria-pressed", r.done ? "true" : "false");
+        b.addEventListener("click", function(){ r.done = !r.done; save(); renderActivation(); });
+        c.appendChild(b);
+      });
+      var done = S.activation.filter(function(x){ return x.done; }).length;
+      var p = document.createElement("p"); p.className = "small muted";
+      p.textContent = done + " de " + S.activation.length + " atividades concluídas. Toque em uma atividade para marcar ou desmarcar.";
+      c.appendChild(p);
+    }
+    $("exp-add").addEventListener("click", function(){
+      var txt = $("exp-text").value.trim();
+      if (!txt) return;
+      S.exposure.push({ id: uid(), text: txt, fear: parseInt($("exp-fear").value, 10), done: false });
+      $("exp-text").value = "";
+      save(); renderExposure();
+    });
+    function renderExposure(){
+      var c = $("exp-list");
+      if (!S.exposure.length) { c.innerHTML = "<p class='muted'>Nenhum degrau ainda.</p>"; return; }
+      c.innerHTML = "";
+      var items = S.exposure.slice().sort(function(a, b){ return a.fear - b.fear; });
+      items.forEach(function(r, idx){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "taskrow" + (r.done ? " done" : "");
+        b.innerHTML = "<span class='box'>✓</span><span class='ttext'><strong>Degrau " + (idx + 1) + ":</strong> " + esc(r.text) + "</span><span class='fear'>medo " + r.fear + "/10</span>";
+        b.setAttribute("aria-pressed", r.done ? "true" : "false");
+        b.addEventListener("click", function(){ r.done = !r.done; save(); renderExposure(); });
+        c.appendChild(b);
+      });
+    }
+
+    /* ================= Diário ================= */
+    $("di-save").addEventListener("click", function(){
+      var txt = $("di-text").value.trim();
+      if (!txt) { $("di-status").textContent = "Escreva algo antes de salvar a página."; return; }
+      S.diary.unshift({ id: uid(), date: todayKey(), title: $("di-title").value.trim(), text: txt });
+      $("di-title").value = ""; $("di-text").value = "";
+      save(); $("di-status").textContent = "Página salva neste aparelho.";
+      renderDiary();
+    });
+    function renderDiary(){
+      var c = $("di-list");
+      if (!S.diary.length) { c.innerHTML = "<p class='muted'>Nenhuma página ainda.</p>"; return; }
+      c.innerHTML = "";
+      S.diary.forEach(function(r){
+        var d = document.createElement("div"); d.className = "entry";
+        d.innerHTML = "<div class='when'>" + fmtDate(r.date) + (r.title ? " · " + esc(r.title) : "") + "</div><p style='white-space:pre-wrap'>" + esc(r.text) + "</p><button class='del' type='button'>Excluir página</button>";
+        d.querySelector(".del").addEventListener("click", function(){
+          S.diary = S.diary.filter(function(x){ return x.id !== r.id; }); save(); renderDiary();
+        });
+        c.appendChild(d);
+      });
+    }
+    function downloadFile(name, content, type){
+      var blob = new Blob([content], { type: type || "text/plain;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+    }
+    $("di-download").addEventListener("click", function(){
+      if (!S.diary.length) { $("di-status").textContent = "Ainda não há páginas para baixar."; return; }
+      var out = "Meu diário — Espaço Vithal\n";
+      S.diary.slice().reverse().forEach(function(r){
+        out += "\n========================================\n" + fmtDate(r.date) + (r.title ? " — " + r.title : "") + "\n\n" + r.text + "\n";
+      });
+      downloadFile("meu-diario.txt", out);
+      $("di-status").textContent = "Arquivo do diário baixado.";
+    });
+
+    /* ================= Manejos ================= */
+    (function renderManejos(){
+      var c = $("manejos-list");
+      MANEJOS.forEach(function(m){
+        var det = document.createElement("details"); det.className = "proto";
+        var lis = m.steps.map(function(s){ return "<li>" + esc(s) + "</li>"; }).join("");
+        det.innerHTML = "<summary>" + esc(m.n) + "</summary><div class='body'><p class='muted'>" + esc(m.intro) + "</p><ol>" + lis + "</ol></div>";
+        c.appendChild(det);
+      });
+    })();
+
+    /* ================= SOS: aterramento ================= */
+    var grIdx = -1;
+    function resetGrounding(){
+      grIdx = -1;
+      $("gr-step").textContent = "Toque em “Começar” e observe o ambiente ao seu redor, sem pressa.";
+      $("gr-next").textContent = "Começar";
+    }
+    $("gr-next").addEventListener("click", function(){
+      if (grIdx >= GROUNDING.length - 1) { resetGrounding(); return; }
+      grIdx++;
+      $("gr-step").textContent = GROUNDING[grIdx];
+      this.textContent = (grIdx >= GROUNDING.length - 1) ? "Recomeçar" : "Próximo passo";
+    });
+    $("gr-reset").addEventListener("click", resetGrounding);
+
+    /* ================= Progresso ================= */
+    function activeDates(){
+      var set = {};
+      Object.keys(S.checkins).forEach(function(k){ var c = S.checkins[k]; if (c.mood || c.energy || c.anxiety || c.note) set[k] = true; });
+      S.meditations.forEach(function(m){ set[m.date] = true; });
+      S.diary.forEach(function(d){ set[d.date] = true; });
+      S.thoughts.forEach(function(t){ set[t.date] = true; });
+      S.experiments.forEach(function(x){ set[x.date] = true; });
+      return set;
+    }
+    function streakOf(set){
+      var n = 0, d = new Date();
+      if (!set[dkey(d)]) d.setDate(d.getDate() - 1);
+      while (set[dkey(d)]) { n++; d.setDate(d.getDate() - 1); }
+      return n;
+    }
+    function moodChart(){
+      var pts = Object.keys(S.checkins).filter(function(k){ return S.checkins[k].mood > 0; }).sort().slice(-14)
+        .map(function(k){ return { k: k, v: S.checkins[k].mood }; });
+      var wrap = $("pg-chart"), note = $("pg-chart-note");
+      if (pts.length < 2) {
+        wrap.innerHTML = "";
+        note.textContent = pts.length === 1 ? "Você tem 1 check-in com humor registrado. Com 2 ou mais, o gráfico da sua evolução aparece aqui." : "Faça check-ins na página Hoje para ver aqui a linha do seu humor ao longo dos dias.";
+        return;
+      }
+      note.textContent = "Escala de 1 (muito mal) a 5 (muito bem), nos seus últimos " + pts.length + " check-ins.";
+      var W = 640, H = 240, L = 36, R = 12, T = 14, B = 34;
+      var iw = W - L - R, ih = H - T - B;
+      function X(i){ return L + (pts.length === 1 ? iw / 2 : (i / (pts.length - 1)) * iw); }
+      function Y(v){ return T + (1 - (v - 1) / 4) * ih; }
+      var s = "<svg viewBox='0 0 " + W + " " + H + "' role='img' aria-label='Gráfico de linha do humor nos check-ins'>";
+      for (var g = 1; g <= 5; g++) {
+        s += "<line x1='" + L + "' y1='" + Y(g) + "' x2='" + (W - R) + "' y2='" + Y(g) + "' stroke='var(--line)' stroke-width='1'/>";
+        s += "<text x='" + (L - 8) + "' y='" + (Y(g) + 4) + "' text-anchor='end' font-size='12' fill='var(--muted)'>" + g + "</text>";
+      }
+      var path = pts.map(function(p, i){ return (i === 0 ? "M" : "L") + X(i).toFixed(1) + " " + Y(p.v).toFixed(1); }).join(" ");
+      s += "<path d='" + path + "' fill='none' stroke='var(--primary)' stroke-width='2.5' stroke-linejoin='round'/>";
+      pts.forEach(function(p, i){
+        s += "<circle cx='" + X(i) + "' cy='" + Y(p.v) + "' r='4.5' fill='var(--primary)'/>";
+        var p2 = p.k.split("-");
+        s += "<text x='" + X(i) + "' y='" + (H - 12) + "' text-anchor='middle' font-size='11' fill='var(--muted)'>" + p2[2] + "/" + p2[1] + "</text>";
+        s += "<text x='" + X(i) + "' y='" + (Y(p.v) - 10) + "' text-anchor='middle' font-size='12' font-weight='700' fill='var(--ink)'>" + p.v + "</text>";
+      });
+      s += "</svg>";
+      wrap.innerHTML = s;
+    }
+    function renderProgress(){
+      var set = activeDates();
+      $("pg-streak").textContent = streakOf(set);
+      $("pg-activedays").textContent = Object.keys(set).length;
+      $("pg-checkins").textContent = Object.keys(S.checkins).filter(function(k){ var c = S.checkins[k]; return c.mood || c.energy || c.anxiety; }).length;
+      $("pg-medmin").textContent = S.meditations.reduce(function(a, m){ return a + (m.minutes || 0); }, 0);
+      $("pg-thoughts").textContent = S.thoughts.length;
+      $("pg-diary").textContent = S.diary.length;
+      moodChart();
+      var weekAgo = new Date(); weekAgo.setDate(weekAgo.getDate() - 6);
+      var wk = dkey(weekAgo);
+      var medW = S.meditations.filter(function(m){ return m.date >= wk; });
+      var medMinW = medW.reduce(function(a, m){ return a + (m.minutes || 0); }, 0);
+      var ckW = Object.keys(S.checkins).filter(function(k){ return k >= wk && (S.checkins[k].mood || S.checkins[k].energy || S.checkins[k].anxiety); }).length;
+      var actW = S.activation.filter(function(a){ return a.done; }).length;
+      $("pg-week").textContent = "Nos últimos 7 dias: " + medW.length + " prática(s) de meditação (" + medMinW + " min), " + ckW + " check-in(s) e, no plano da semana, " + actW + " de " + S.activation.length + " atividades concluídas. Constância pequena e repetida vale mais que intensidade rara.";
+    }
+
+    /* ================= Feedback ================= */
+    function buildScales(){
+      buildScale("fb-rating", ["", "Ruim", "Fraca", "Boa", "Muito boa", "Excelente"], S.feedback.rating || 0, function(v){
+        S.feedback.rating = v; save(); buildScales();
+      });
+      var t = $("fb-text");
+      if (document.activeElement !== t) t.value = S.feedback.text || "";
+    }
+    $("fb-text").addEventListener("input", function(){ S.feedback.text = this.value; save(); });
+    function feedbackText(){
+      var r = S.feedback.rating ? "Experiência: " + S.feedback.rating + "/5\n\n" : "";
+      return r + (S.feedback.text || "");
+    }
+    $("fb-mail").addEventListener("click", function(){
+      if (!feedbackText().trim()) { $("fb-status").textContent = "Escreva algo ou dê uma nota antes de enviar."; return; }
+      var href = "mailto:?subject=" + encodeURIComponent("Feedback — Espaço Vithal") + "&body=" + encodeURIComponent(feedbackText());
+      var a = document.createElement("a");
+      a.href = href;
+      document.body.appendChild(a); a.click(); a.remove();
+      $("fb-status").textContent = "Abrimos seu aplicativo de e-mail com o texto pronto. É você quem envia, do seu próprio e-mail — nada saiu daqui sem o seu toque.";
+    });
+    $("fb-copy").addEventListener("click", function(){
+      var txt = feedbackText();
+      if (!txt.trim()) { $("fb-status").textContent = "Escreva algo ou dê uma nota antes de copiar."; return; }
+      function done(){ $("fb-status").textContent = "Feedback copiado. Cole onde quiser — ele só sai deste aparelho porque você decidiu."; }
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, function(){ $("fb-text").select(); document.execCommand("copy"); done(); }); }
+      else { $("fb-text").select(); document.execCommand("copy"); done(); }
+    });
+
+    /* ================= Privacidade ================= */
+    $("pv-export").addEventListener("click", function(){
+      downloadFile("meus-dados-espaco-vithal.json", JSON.stringify(S, null, 2), "application/json;charset=utf-8");
+      $("pv-status").textContent = "Cópia dos seus dados baixada (arquivo .json). Guarde onde quiser.";
+    });
+    $("pv-erase").addEventListener("click", function(){ $("pv-confirm").hidden = false; });
+    $("pv-erase-no").addEventListener("click", function(){ $("pv-confirm").hidden = true; });
+    $("pv-erase-yes").addEventListener("click", function(){
+      if (storeOK) { try { localStorage.removeItem(KEY); } catch (e) {} }
+      S = blankState();
+      stopBreath(false);
+      $("pv-confirm").hidden = true;
+      $("app").hidden = true; $("bottomnav").hidden = true;
+      $("w-name").value = "";
+      var w = $("view-welcome"); w.classList.add("on");
+      window.scrollTo(0, 0);
+    });
+
+    /* ================= início ================= */
+    selectPattern("box");
+    if (S.welcomed) { enterApp(); }
+    else { $("view-welcome").classList.add("on"); }
+    </script>
+  </body>
+</html>
