@@ -1,0 +1,25 @@
+{
+  "name": "Espaço Vithal",
+  "short_name": "Vithal",
+  "description": "Autoconhecimento, meditação e regulação emocional para o dia a dia.",
+  "lang": "pt-BR",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#85CED1",
+  "theme_color": "#85CED1",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
