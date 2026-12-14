@@ -116,7 +116,16 @@
       .btn.ghost{ background:transparent; color:var(--ink); border-color:var(--line); }
       .btn.danger{ background:transparent; color:var(--bad); border-color:var(--bad); }
       .btn.block{ width:100%; }
+      .btn.whatsapp{ background:#128C7E; color:#FFFFFF; border-color:#128C7E; }
+      .btn.whatsapp:hover{ filter:brightness(1.08); }
+      .btn.whatsapp svg{ flex:0 0 20px; }
       .btnrow{ display:flex; gap:.6rem; flex-wrap:wrap; margin-top:.6rem; }
+      .typerow{ display:flex; gap:.45rem; margin:.3rem 0 .1rem; flex-wrap:wrap; }
+      .typerow button{
+        flex:1 1 6.5rem; min-height:46px; border-radius:11px; border:1px solid var(--line);
+        background:var(--bg); color:var(--ink); font-weight:700; padding:.45rem .6rem;
+      }
+      .typerow button.sel{ background:var(--aqua); border-color:var(--aqua); color:var(--aqua-ink); }
       label.flabel{ display:block; font-weight:600; margin:.9rem 0 .35rem; }
       label.flabel:first-of-type{ margin-top:0; }
       input[type="text"], textarea, select{
@@ -579,15 +588,27 @@
           <!-- ===== FEEDBACK ===== -->
           <section id="view-feedback" class="view">
             <h1>Feedback</h1>
-            <p class="muted">Sua opinião ajuda a melhorar este espaço. O feedback é <strong>opcional</strong> e fica <strong>salvo aqui mesmo, no aplicativo, neste aparelho</strong> — sem e-mail, sem conta e sem sair daqui. Você pode reler quando quiser, copiar o texto ou apagar.</p>
+            <p class="muted">Sua opinião ajuda a melhorar este espaço. O feedback é <strong>opcional</strong>: você pode <strong>salvar aqui mesmo, no aplicativo, neste aparelho</strong> — sem e-mail e sem conta — para reler, copiar ou apagar quando quiser. Se preferir que ele chegue à autora, toque em <strong>“Enviar pra autora no WhatsApp”</strong>: abre o seu WhatsApp com a mensagem já pronta, você só aperta enviar e ela vai <strong>direto pra autora</strong>. Nesse envio, o número dela fica visível pra você, e o seu número fica visível pra ela, como em qualquer conversa de WhatsApp.</p>
             <div class="card">
               <label class="flabel">Como está sendo sua experiência?</label>
               <div class="scale" id="fb-rating" role="group" aria-label="Nota de 1 a 5"></div>
+              <label class="flabel">Tipo de feedback</label>
+              <div class="typerow" id="fb-type" role="group" aria-label="Tipo de feedback">
+                <button type="button" data-fb-type="Dúvida" aria-pressed="false">Dúvida</button>
+                <button type="button" data-fb-type="Sugestão" aria-pressed="true" class="sel">Sugestão</button>
+                <button type="button" data-fb-type="Reclamação" aria-pressed="false">Reclamação</button>
+              </div>
               <label class="flabel" for="fb-text">O que está funcionando? O que poderia melhorar?</label>
               <textarea id="fb-text" placeholder="Conte aqui, com suas palavras"></textarea>
               <div class="btnrow">
                 <button class="btn" id="fb-save" type="button">Salvar no aplicativo</button>
                 <button class="btn ghost" id="fb-copy" type="button">Copiar o texto</button>
+              </div>
+              <div class="btnrow">
+                <a class="btn whatsapp block" id="fb-whatsapp" href="#" target="_blank" rel="noopener">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
+                  Enviar pra autora no WhatsApp
+                </a>
               </div>
               <p class="small muted" id="fb-status"></p>
               <hr class="divider" />
@@ -604,7 +625,7 @@
               <p>Tudo o que você escreve neste espaço — check-ins, diário, registros de pensamentos, técnicas e progresso — fica salvo <strong>somente no armazenamento local do navegador, no seu próprio aparelho</strong>.</p>
               <p><strong>Não há servidor</strong> recebendo suas informações. Não há conta, nem login, nem senha. Não há rastreamento, nem coleta de dados, nem estatísticas de uso. A autora deste espaço <strong>não tem acesso</strong> ao que você registra: ela não vê seus textos, seu humor, nem sabe que você usa o app.</p>
               <h2 style="margin-top:1.2rem">Seu histórico fica aqui</h2>
-              <p>Todo o seu histórico — check-ins, diário, registros, técnicas, meditações e também o feedback — fica <strong>no próprio aplicativo, neste aparelho</strong>, de forma simples. Nada pede seu e-mail, nada é enviado para ninguém e você pode reler tudo aqui dentro quando quiser.</p>
+              <p>Todo o seu histórico — check-ins, diário, registros, técnicas, meditações e também o feedback salvo — fica <strong>no próprio aplicativo, neste aparelho</strong>, de forma simples. Nada pede seu e-mail e nada é enviado automaticamente: a única exceção é o botão de WhatsApp na tela de Feedback, que só envia a mensagem que você escreveu se você tocar nele e confirmar o envio no seu WhatsApp. Você pode reler tudo aqui dentro quando quiser.</p>
               <h2 style="margin-top:1.2rem">Suas escolhas</h2>
               <p>Se quiser guardar uma cópia fora do aplicativo, baixe seu histórico em documento legível — <strong>PDF</strong> ou <strong>documento do Word</strong> (abre também no Google Docs). Você também pode apagar todos os seus dados deste aparelho, a qualquer momento:</p>
               <div class="btnrow">
@@ -786,7 +807,7 @@
     try { localStorage.setItem("__t", "1"); localStorage.removeItem("__t"); } catch (e) { storeOK = false; }
     function blankState(){
       return { welcomed:false, name:"", checkins:{}, meditations:[], thoughts:[], experiments:[],
-               activation:[], exposure:[], diary:[], feedback:{rating:0, text:""}, feedbacks:[] };
+               activation:[], exposure:[], diary:[], feedback:{rating:0, text:"", type:"Sugestão"}, feedbacks:[] };
     }
     var S = blankState();
     if (storeOK) {
@@ -1235,6 +1256,7 @@
         })));
         var fbItems = (S.feedbacks || []).slice().reverse().map(function(r){
           var paras = [];
+          if (r.type) paras.push("Tipo: " + r.type);
           if (r.rating) paras.push("Experiência: " + r.rating + "/5");
           if (r.text) paras.push(r.text);
           return { sub: fmtDate(r.date), paras: paras };
@@ -1468,16 +1490,32 @@
     }
 
     /* ================= Feedback ================= */
+    var FB_TYPES = ["Dúvida", "Sugestão", "Reclamação"];
+    function feedbackType(){
+      return FB_TYPES.indexOf(S.feedback.type) >= 0 ? S.feedback.type : "Sugestão";
+    }
     function buildScales(){
       buildScale("fb-rating", ["", "Ruim", "Fraca", "Boa", "Muito boa", "Excelente"], S.feedback.rating || 0, function(v){
         S.feedback.rating = v; save(); buildScales();
       });
+      var type = feedbackType();
+      Array.prototype.forEach.call(document.querySelectorAll("#fb-type [data-fb-type]"), function(b){
+        var sel = b.getAttribute("data-fb-type") === type;
+        b.classList.toggle("sel", sel);
+        b.setAttribute("aria-pressed", sel ? "true" : "false");
+      });
       var t = $("fb-text");
       if (document.activeElement !== t) t.value = S.feedback.text || "";
     }
+    Array.prototype.forEach.call(document.querySelectorAll("#fb-type [data-fb-type]"), function(b){
+      b.addEventListener("click", function(){
+        S.feedback.type = b.getAttribute("data-fb-type"); save(); buildScales();
+      });
+    });
     $("fb-text").addEventListener("input", function(){ S.feedback.text = this.value; save(); });
     function feedbackText(){
-      var r = S.feedback.rating ? "Experiência: " + S.feedback.rating + "/5\n\n" : "";
+      var r = "Feedback (" + feedbackType() + ")\n" +
+        (S.feedback.rating ? "Experiência: " + S.feedback.rating + "/5\n" : "") + "\n";
       return r + (S.feedback.text || "");
     }
     function renderFeedbacks(){
@@ -1488,7 +1526,7 @@
       c.innerHTML = "";
       list.forEach(function(r){
         var d = document.createElement("div"); d.className = "entry";
-        d.innerHTML = "<div class='when'>" + fmtDate(r.date) + (r.rating ? " · experiência " + r.rating + "/5" : "") + "</div>" +
+        d.innerHTML = "<div class='when'>" + fmtDate(r.date) + (r.type ? " · " + esc(r.type) : "") + (r.rating ? " · experiência " + r.rating + "/5" : "") + "</div>" +
           (r.text ? "<p style='white-space:pre-wrap'>" + esc(r.text) + "</p>" : "") +
           "<button class='del' type='button'>Excluir feedback</button>";
         d.querySelector(".del").addEventListener("click", function(){
@@ -1498,19 +1536,32 @@
       });
     }
     $("fb-save").addEventListener("click", function(){
-      if (!feedbackText().trim()) { $("fb-status").textContent = "Escreva algo ou dê uma nota antes de salvar."; return; }
+      if (!S.feedback.rating && !(S.feedback.text || "").trim()) { $("fb-status").textContent = "Escreva algo ou dê uma nota antes de salvar."; return; }
       if (!S.feedbacks) S.feedbacks = [];
-      S.feedbacks.unshift({ id: uid(), date: todayKey(), rating: S.feedback.rating || 0, text: (S.feedback.text || "").trim() });
-      S.feedback = { rating: 0, text: "" };
+      S.feedbacks.unshift({ id: uid(), date: todayKey(), type: feedbackType(), rating: S.feedback.rating || 0, text: (S.feedback.text || "").trim() });
+      S.feedback = { rating: 0, text: "", type: "Sugestão" };
       save(); buildScales(); renderFeedbacks();
       $("fb-status").textContent = "Feedback salvo aqui no aplicativo, neste aparelho. Obrigado(a) por contar — ele fica no seu histórico, sem e-mail e sem sair daqui.";
     });
     $("fb-copy").addEventListener("click", function(){
       var txt = feedbackText();
-      if (!txt.trim()) { $("fb-status").textContent = "Escreva algo ou dê uma nota antes de copiar."; return; }
+      if (!S.feedback.rating && !(S.feedback.text || "").trim()) { $("fb-status").textContent = "Escreva algo ou dê uma nota antes de copiar."; return; }
       function done(){ $("fb-status").textContent = "Feedback copiado. Cole onde quiser."; }
       if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, function(){ $("fb-text").select(); document.execCommand("copy"); done(); }); }
       else { $("fb-text").select(); document.execCommand("copy"); done(); }
+    });
+    $("fb-whatsapp").addEventListener("click", function(ev){
+      var text = ($("fb-text").value || "").trim();
+      if (!text) {
+        ev.preventDefault();
+        $("fb-status").textContent = "Escreva seu feedback antes de enviar pelo WhatsApp.";
+        $("fb-text").focus();
+        return;
+      }
+      var msg = "🌿 Feedback Espaço Vithal (" + feedbackType() + "): " + text;
+      if (S.feedback.rating) msg += "\nExperiência: " + S.feedback.rating + "/5";
+      this.href = "https://wa.me/5516994410453?text=" + encodeURIComponent(msg);
+      $("fb-status").textContent = "Abrindo o WhatsApp com a mensagem pronta — é só apertar enviar por lá. Seu texto continua aqui, e você também pode salvá-lo no aplicativo.";
     });
 
     /* ================= Privacidade ================= */
