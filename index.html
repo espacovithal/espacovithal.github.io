@@ -475,7 +475,7 @@
               <textarea id="di-text" style="min-height:9rem" placeholder="Como foi o dia? O que você sentiu, pensou, viveu?"></textarea>
               <div class="btnrow">
                 <button class="btn" id="di-save" type="button">Salvar página</button>
-                <button class="btn ghost" id="di-download" type="button">Baixar meu diário (.txt)</button>
+                <button class="btn ghost" id="di-download" type="button">Baixar meu diário (PDF)</button>
               </div>
               <p class="small muted" id="di-status"></p>
             </div>
@@ -559,7 +559,7 @@
                 <li><strong>Meditar</strong> — respirações guiadas (caixa, 4-7-8, coerente) e meditação com timer. O tempo praticado entra no seu progresso.</li>
                 <li><strong>TCC</strong> — registre um pensamento que te incomodou, examine as evidências e construa uma leitura equilibrada. Consulte o guia de distorções quando travar.</li>
                 <li><strong>Técnicas</strong> — experimentos comportamentais, plano de ativação da semana e escada de exposição, com marcação do que já foi feito.</li>
-                <li><strong>Diário</strong> — páginas livres, salvas por data, com opção de baixar tudo em arquivo de texto.</li>
+                <li><strong>Diário</strong> — páginas livres, salvas por data, com opção de baixar tudo em PDF. Seu histórico completo pode ser baixado em PDF ou documento do Word, na seção Privacidade.</li>
                 <li><strong>Manejos</strong> — protocolos passo a passo para ansiedade e pânico, ruminação, insônia, procrastinação, baixa autoestima, tristeza e sobrecarga.</li>
                 <li><strong>SOS</strong> — aterramento 5-4-3-2-1 e saídas rápidas para momentos difíceis.</li>
                 <li><strong>Progresso</strong> — sequência de dias, minutos meditados e o gráfico do seu humor.</li>
@@ -572,24 +572,27 @@
             </div>
             <div class="btnrow">
               <button class="btn secondary" data-nav="privacidade" type="button">Abrir Privacidade</button>
-              <button class="btn secondary" data-nav="feedback" type="button">Enviar um feedback</button>
+              <button class="btn secondary" data-nav="feedback" type="button">Deixar um feedback</button>
             </div>
           </section>
 
           <!-- ===== FEEDBACK ===== -->
           <section id="view-feedback" class="view">
             <h1>Feedback</h1>
-            <p class="muted">Sua opinião ajuda a melhorar este espaço. O feedback é <strong>opcional</strong>: ele fica salvo só como rascunho neste aparelho e <strong>só sai daqui se você tocar em enviar</strong> — aí o aplicativo de e-mail do seu aparelho abre com o texto pronto, e é você quem envia, do seu próprio e-mail.</p>
+            <p class="muted">Sua opinião ajuda a melhorar este espaço. O feedback é <strong>opcional</strong> e fica <strong>salvo aqui mesmo, no aplicativo, neste aparelho</strong> — sem e-mail, sem conta e sem sair daqui. Você pode reler quando quiser, copiar o texto ou apagar.</p>
             <div class="card">
               <label class="flabel">Como está sendo sua experiência?</label>
               <div class="scale" id="fb-rating" role="group" aria-label="Nota de 1 a 5"></div>
               <label class="flabel" for="fb-text">O que está funcionando? O que poderia melhorar?</label>
               <textarea id="fb-text" placeholder="Conte aqui, com suas palavras"></textarea>
               <div class="btnrow">
-                <button class="btn" id="fb-mail" type="button">Enviar pelo meu e-mail</button>
+                <button class="btn" id="fb-save" type="button">Salvar no aplicativo</button>
                 <button class="btn ghost" id="fb-copy" type="button">Copiar o texto</button>
               </div>
               <p class="small muted" id="fb-status"></p>
+              <hr class="divider" />
+              <h2>Feedbacks salvos neste aparelho</h2>
+              <div id="fb-list"><p class="muted">Nenhum feedback salvo ainda.</p></div>
             </div>
           </section>
 
@@ -600,12 +603,13 @@
               <h2>Onde ficam os seus dados</h2>
               <p>Tudo o que você escreve neste espaço — check-ins, diário, registros de pensamentos, técnicas e progresso — fica salvo <strong>somente no armazenamento local do navegador, no seu próprio aparelho</strong>.</p>
               <p><strong>Não há servidor</strong> recebendo suas informações. Não há conta, nem login, nem senha. Não há rastreamento, nem coleta de dados, nem estatísticas de uso. A autora deste espaço <strong>não tem acesso</strong> ao que você registra: ela não vê seus textos, seu humor, nem sabe que você usa o app.</p>
-              <h2 style="margin-top:1.2rem">E o feedback?</h2>
-              <p>O feedback é opcional e fica como rascunho neste aparelho. Ele só sai do aparelho se <strong>você</strong> tocar em “Enviar pelo meu e-mail”: nesse momento, o aplicativo de e-mail do seu aparelho abre com o texto pronto e o envio é feito por você, do seu próprio e-mail. Se não tocar, nada é enviado.</p>
+              <h2 style="margin-top:1.2rem">Seu histórico fica aqui</h2>
+              <p>Todo o seu histórico — check-ins, diário, registros, técnicas, meditações e também o feedback — fica <strong>no próprio aplicativo, neste aparelho</strong>, de forma simples. Nada pede seu e-mail, nada é enviado para ninguém e você pode reler tudo aqui dentro quando quiser.</p>
               <h2 style="margin-top:1.2rem">Suas escolhas</h2>
-              <p>Você pode baixar uma cópia de tudo o que registrou, ou apagar todos os seus dados deste aparelho, a qualquer momento:</p>
+              <p>Se quiser guardar uma cópia fora do aplicativo, baixe seu histórico em documento legível — <strong>PDF</strong> ou <strong>documento do Word</strong> (abre também no Google Docs). Você também pode apagar todos os seus dados deste aparelho, a qualquer momento:</p>
               <div class="btnrow">
-                <button class="btn secondary" id="pv-export" type="button">Baixar uma cópia dos meus dados</button>
+                <button class="btn secondary" id="pv-export-pdf" type="button">Baixar meu histórico em PDF</button>
+                <button class="btn secondary" id="pv-export-doc" type="button">Baixar em documento do Word</button>
                 <button class="btn danger" id="pv-erase" type="button">Apagar todos os meus dados deste aparelho</button>
               </div>
               <div class="confirmbox" id="pv-confirm" hidden>
@@ -618,7 +622,7 @@
               </div>
               <p class="small muted" id="pv-status" style="margin-top:.7rem"></p>
               <hr class="divider" />
-              <p class="small muted" style="margin-bottom:0">Observação honesta: como os dados moram no navegador, limpar o histórico/dados de navegação do aparelho ou usar janela anônima também os apaga. Para guardar um registro duradouro, baixe a cópia dos seus dados de tempos em tempos.</p>
+              <p class="small muted" style="margin-bottom:0">Observação honesta: como os dados moram no navegador, limpar o histórico/dados de navegação do aparelho ou usar janela anônima também os apaga. Para guardar um registro duradouro, baixe seu histórico em PDF ou Word de tempos em tempos.</p>
             </div>
           </section>
 
@@ -631,7 +635,7 @@
               <button data-nav="sos" type="button">SOS<span class="sub">Regulação rápida para momentos difíceis</span></button>
               <button data-nav="progresso" type="button">Meu progresso<span class="sub">Sequência, meditação e humor</span></button>
               <button data-nav="como-usar" type="button">Como usar<span class="sub">Instruções de cada área</span></button>
-              <button data-nav="feedback" type="button">Feedback<span class="sub">Opcional, enviado por você</span></button>
+              <button data-nav="feedback" type="button">Feedback<span class="sub">Sua opinião, salva aqui no app</span></button>
               <button data-nav="privacidade" type="button">Privacidade<span class="sub">Seus dados, suas regras</span></button>
               <button data-nav="hoje" type="button">Voltar ao Hoje<span class="sub">Meditação, reflexão e check-in</span></button>
             </div>
@@ -782,7 +786,7 @@
     try { localStorage.setItem("__t", "1"); localStorage.removeItem("__t"); } catch (e) { storeOK = false; }
     function blankState(){
       return { welcomed:false, name:"", checkins:{}, meditations:[], thoughts:[], experiments:[],
-               activation:[], exposure:[], diary:[], feedback:{rating:0, text:""} };
+               activation:[], exposure:[], diary:[], feedback:{rating:0, text:""}, feedbacks:[] };
     }
     var S = blankState();
     if (storeOK) {
@@ -827,7 +831,7 @@
       $("view-welcome").classList.remove("on");
       $("app").hidden = false;
       $("bottomnav").hidden = false;
-      renderHoje(); renderThoughts(); renderExperiments(); renderActivation(); renderExposure(); renderDiary(); buildScales();
+      renderHoje(); renderThoughts(); renderExperiments(); renderActivation(); renderExposure(); renderDiary(); buildScales(); renderFeedbacks();
       go("hoje");
     }
     $("w-start").addEventListener("click", function(){
@@ -1158,21 +1162,219 @@
         c.appendChild(d);
       });
     }
-    function downloadFile(name, content, type){
-      var blob = new Blob([content], { type: type || "text/plain;charset=utf-8" });
+    /* ================= baixar histórico: PDF e Word ================= */
+    function downloadBlob(name, blob){
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob); a.download = name;
       document.body.appendChild(a); a.click();
       setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
     }
+    function docTitle(onlyDiary){ return onlyDiary ? "Meu diário — Espaço Vithal" : "Meu histórico — Espaço Vithal"; }
+    function docSubtitle(){
+      return (S.name ? "De " + S.name + " · " : "") + "Gerado em " + fmtDate(todayKey()) + " a partir do aplicativo Espaço Vithal.";
+    }
+    function section(title, items){
+      return { title: title, items: items.length ? items : [{ sub: "", paras: ["Nenhum registro ainda."] }] };
+    }
+    function docModel(onlyDiary){
+      var secs = [];
+      if (!onlyDiary) {
+        var medMin = S.meditations.reduce(function(a, m){ return a + (m.minutes || 0); }, 0);
+        var ckCount = Object.keys(S.checkins).filter(function(k){ var c = S.checkins[k]; return c.mood || c.energy || c.anxiety || c.note; }).length;
+        secs.push(section("Resumo", [{ sub: "", paras: [
+          ckCount + " check-in(s) emocional(is) · " + medMin + " minuto(s) de meditação · " +
+          S.diary.length + " página(s) de diário · " + S.thoughts.length + " registro(s) de pensamentos · " +
+          S.experiments.length + " experimento(s) comportamental(is)."
+        ] }]));
+        var ckItems = Object.keys(S.checkins).sort().filter(function(k){
+          var c = S.checkins[k]; return c.mood || c.energy || c.anxiety || c.note;
+        }).map(function(k){
+          var c = S.checkins[k], parts = [];
+          if (c.mood) parts.push("Humor: " + c.mood + "/5 (" + MOOD_LABELS[c.mood] + ")");
+          if (c.energy) parts.push("Energia: " + c.energy + "/5 (" + ENERGY_LABELS[c.energy] + ")");
+          if (c.anxiety) parts.push("Ansiedade: " + c.anxiety + "/5 (" + ANX_LABELS[c.anxiety] + ")");
+          var paras = [];
+          if (parts.length) paras.push(parts.join(" · "));
+          if (c.note) paras.push(c.note);
+          return { sub: fmtDate(k), paras: paras };
+        });
+        secs.push(section("Check-ins emocionais", ckItems));
+      }
+      var diaryItems = S.diary.slice().reverse().map(function(r){
+        return { sub: fmtDate(r.date) + (r.title ? " — " + r.title : ""), paras: [r.text] };
+      });
+      secs.push(section("Diário", diaryItems));
+      if (!onlyDiary) {
+        secs.push(section("Registros de pensamentos (TCC)", S.thoughts.slice().reverse().map(function(r){
+          var paras = [];
+          if (r.situation) paras.push("Situação: " + r.situation);
+          if (r.thought) paras.push("Pensamento automático: " + r.thought);
+          if (r.emotion) paras.push("Emoção: " + r.emotion + " (" + r.before + " → " + r.after + "/100)");
+          if (r.pfor) paras.push("Evidências a favor: " + r.pfor);
+          if (r.against) paras.push("Evidências contra: " + r.against);
+          if (r.balanced) paras.push("Pensamento equilibrado: " + r.balanced);
+          return { sub: fmtDate(r.date), paras: paras };
+        })));
+        secs.push(section("Experimentos comportamentais", S.experiments.slice().reverse().map(function(r){
+          var paras = ["Crença: " + r.belief];
+          if (r.prediction) paras.push("Previsão: " + r.prediction);
+          if (r.plan) paras.push("Plano: " + r.plan);
+          if (r.result) paras.push("Resultado: " + r.result);
+          if (r.learning) paras.push("Aprendizado: " + r.learning);
+          return { sub: fmtDate(r.date), paras: paras };
+        })));
+        var order = ["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"];
+        secs.push(section("Plano de ativação da semana", S.activation.slice()
+          .sort(function(a, b){ return order.indexOf(a.day) - order.indexOf(b.day); })
+          .map(function(r){ return { sub: "", paras: [(r.done ? "[feito] " : "[a fazer] ") + r.day + ": " + r.text] }; })));
+        secs.push(section("Escada de exposição", S.exposure.slice()
+          .sort(function(a, b){ return a.fear - b.fear; })
+          .map(function(r, i){ return { sub: "", paras: [(r.done ? "[feito] " : "[a fazer] ") + "Degrau " + (i + 1) + ": " + r.text + " — medo " + r.fear + "/10"] }; })));
+        secs.push(section("Meditações", S.meditations.map(function(m){
+          return { sub: fmtDate(m.date), paras: [(m.minutes || 0) + " min — " + (m.type || "Meditação")] };
+        })));
+        var fbItems = (S.feedbacks || []).slice().reverse().map(function(r){
+          var paras = [];
+          if (r.rating) paras.push("Experiência: " + r.rating + "/5");
+          if (r.text) paras.push(r.text);
+          return { sub: fmtDate(r.date), paras: paras };
+        });
+        if (S.feedback && (S.feedback.rating || (S.feedback.text || "").trim())) {
+          var draft = [];
+          if (S.feedback.rating) draft.push("Experiência: " + S.feedback.rating + "/5");
+          if ((S.feedback.text || "").trim()) draft.push(S.feedback.text.trim());
+          fbItems.push({ sub: "Rascunho atual", paras: draft });
+        }
+        secs.push(section("Feedbacks", fbItems));
+      }
+      return secs;
+    }
+
+    /* doc-export:start — renderizadores puros (Word e PDF), testáveis fora da página */
+    function wordHtml(title, subtitle, secs){
+      var h = "<!doctype html><html lang=\"pt-BR\"><head><meta charset=\"utf-8\"><title>" + esc(title) + "</title>" +
+        "<style>body{font-family:Georgia,'Times New Roman',serif;color:#10333A;line-height:1.55;margin:48px}" +
+        "h1{color:#12626B;font-size:24pt;margin:0 0 4px}.sub2{color:#40636A;margin:0 0 24px}" +
+        "h2{color:#12626B;font-size:15pt;border-bottom:1px solid #B7DEDE;padding-bottom:4px;margin:28px 0 10px}" +
+        "h3{font-size:11.5pt;margin:16px 0 4px}p{margin:0 0 8px;white-space:pre-wrap}</style></head><body>" +
+        "<h1>" + esc(title) + "</h1><p class=\"sub2\">" + esc(subtitle) + "</p>";
+      secs.forEach(function(sec){
+        h += "<h2>" + esc(sec.title) + "</h2>";
+        sec.items.forEach(function(it){
+          if (it.sub) h += "<h3>" + esc(it.sub) + "</h3>";
+          it.paras.forEach(function(par){ h += "<p>" + esc(par) + "</p>"; });
+        });
+      });
+      return h + "</body></html>";
+    }
+    function pdfWrap(text, maxChars){
+      var lines = [];
+      String(text == null ? "" : text).split("\n").forEach(function(raw){
+        var words = raw.split(/\s+/).filter(Boolean);
+        if (!words.length) { lines.push(""); return; }
+        var cur = "";
+        words.forEach(function(w){
+          while (w.length > maxChars) {
+            if (cur) { lines.push(cur); cur = ""; }
+            lines.push(w.slice(0, maxChars)); w = w.slice(maxChars);
+          }
+          if (!cur) cur = w;
+          else if ((cur + " " + w).length <= maxChars) cur += " " + w;
+          else { lines.push(cur); cur = w; }
+        });
+        if (cur) lines.push(cur);
+      });
+      return lines;
+    }
+    function pdfLines(title, subtitle, secs){
+      var out = [{ t: title, size: 20, bold: true, teal: true, space: 0 }];
+      pdfWrap(subtitle, 92).forEach(function(l){ out.push({ t: l, size: 10, space: 2 }); });
+      secs.forEach(function(sec){
+        out.push({ t: sec.title, size: 14, bold: true, teal: true, space: 18 });
+        sec.items.forEach(function(it){
+          if (it.sub) pdfWrap(it.sub, 80).forEach(function(l, i){ out.push({ t: l, size: 11, bold: true, space: i === 0 ? 10 : 0 }); });
+          it.paras.forEach(function(par){
+            pdfWrap(par, 88).forEach(function(l, i){ out.push({ t: l, size: 11, space: i === 0 && !it.sub ? 6 : 0 }); });
+          });
+        });
+      });
+      return out;
+    }
+    function pdfEscape(text){
+      var map = { "—": "-", "–": "-", "“": "\"", "”": "\"", "‘": "'", "’": "'", "•": "-", "…": "...", "✓": "x", "→": "->" };
+      var out = "";
+      String(text).split("").forEach(function(ch){
+        if (map[ch]) ch = map[ch];
+        var code = ch.charCodeAt(0);
+        if (ch === "\\" || ch === "(" || ch === ")") out += "\\" + ch;
+        else if (code < 32) out += " ";
+        else if (code < 128) out += ch;
+        else if (code <= 255) out += "\\" + ("00" + code.toString(8)).slice(-3);
+        else out += "?";
+      });
+      return out;
+    }
+    function buildPdf(lines){
+      var pages = [[]], y = 794;
+      lines.forEach(function(l){
+        var need = (l.space || 0) + l.size * 1.35;
+        if (y - need < 56) { pages.push([]); y = 794; l = { t: l.t, size: l.size, bold: l.bold, teal: l.teal, space: 0 }; need = l.size * 1.35; }
+        y -= (l.space || 0);
+        var baseline = y - l.size;
+        pages[pages.length - 1].push({ t: l.t, size: l.size, bold: l.bold, teal: l.teal, y: baseline });
+        y = baseline - l.size * 0.35;
+      });
+      var objs = [];
+      objs[1] = "<< /Type /Catalog /Pages 2 0 R >>";
+      var kids = pages.map(function(_, i){ return (5 + i * 2) + " 0 R"; }).join(" ");
+      objs[2] = "<< /Type /Pages /Kids [" + kids + "] /Count " + pages.length + " >>";
+      objs[3] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
+      objs[4] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
+      pages.forEach(function(pageLines, i){
+        var content = "BT\n";
+        pageLines.forEach(function(l){
+          if (l.t) {
+            content += (l.bold ? "/F2 " : "/F1 ") + l.size + " Tf " +
+              (l.teal ? "0.07 0.38 0.42" : "0.06 0.20 0.23") + " rg 1 0 0 1 48 " + l.y.toFixed(1) +
+              " Tm (" + pdfEscape(l.t) + ") Tj\n";
+          }
+        });
+        var footer = "Espaco Vithal - pagina " + (i + 1) + " de " + pages.length;
+        content += "/F1 9 Tf 0.45 0.55 0.57 rg 1 0 0 1 48 36 Tm (" + footer + ") Tj\nET";
+        objs[5 + i * 2] = "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents " + (6 + i * 2) + " 0 R >>";
+        objs[6 + i * 2] = "<< /Length " + content.length + " >>\nstream\n" + content + "\nendstream";
+      });
+      var pdf = "%PDF-1.4\n", offsets = [];
+      for (var n = 1; n < objs.length; n++) {
+        offsets[n] = pdf.length;
+        pdf += n + " 0 obj\n" + objs[n] + "\nendobj\n";
+      }
+      var xrefAt = pdf.length;
+      pdf += "xref\n0 " + objs.length + "\n0000000000 65535 f \n";
+      for (var m = 1; m < objs.length; m++) pdf += ("0000000000" + offsets[m]).slice(-10) + " 00000 n \n";
+      pdf += "trailer\n<< /Size " + objs.length + " /Root 1 0 R >>\nstartxref\n" + xrefAt + "\n%%EOF";
+      var bytes = new Uint8Array(pdf.length);
+      for (var b = 0; b < pdf.length; b++) bytes[b] = pdf.charCodeAt(b) & 255;
+      return bytes;
+    }
+    /* doc-export:end */
+
+    function downloadPdf(onlyDiary){
+      var title = docTitle(onlyDiary);
+      var bytes = buildPdf(pdfLines(title, docSubtitle(), docModel(onlyDiary)));
+      downloadBlob(onlyDiary ? "meu-diario-espaco-vithal.pdf" : "meu-historico-espaco-vithal.pdf",
+        new Blob([bytes], { type: "application/pdf" }));
+    }
+    function downloadWord(){
+      var title = docTitle(false);
+      var html = "\ufeff" + wordHtml(title, docSubtitle(), docModel(false));
+      downloadBlob("meu-historico-espaco-vithal.doc",
+        new Blob([html], { type: "application/msword;charset=utf-8" }));
+    }
     $("di-download").addEventListener("click", function(){
       if (!S.diary.length) { $("di-status").textContent = "Ainda não há páginas para baixar."; return; }
-      var out = "Meu diário — Espaço Vithal\n";
-      S.diary.slice().reverse().forEach(function(r){
-        out += "\n========================================\n" + fmtDate(r.date) + (r.title ? " — " + r.title : "") + "\n\n" + r.text + "\n";
-      });
-      downloadFile("meu-diario.txt", out);
-      $("di-status").textContent = "Arquivo do diário baixado.";
+      downloadPdf(true);
+      $("di-status").textContent = "Diário baixado em PDF — abre em qualquer aparelho.";
     });
 
     /* ================= Manejos ================= */
@@ -1278,26 +1480,47 @@
       var r = S.feedback.rating ? "Experiência: " + S.feedback.rating + "/5\n\n" : "";
       return r + (S.feedback.text || "");
     }
-    $("fb-mail").addEventListener("click", function(){
-      if (!feedbackText().trim()) { $("fb-status").textContent = "Escreva algo ou dê uma nota antes de enviar."; return; }
-      var href = "mailto:?subject=" + encodeURIComponent("Feedback — Espaço Vithal") + "&body=" + encodeURIComponent(feedbackText());
-      var a = document.createElement("a");
-      a.href = href;
-      document.body.appendChild(a); a.click(); a.remove();
-      $("fb-status").textContent = "Abrimos seu aplicativo de e-mail com o texto pronto. É você quem envia, do seu próprio e-mail — nada saiu daqui sem o seu toque.";
+    function renderFeedbacks(){
+      var c = $("fb-list");
+      if (!c) return;
+      var list = S.feedbacks || [];
+      if (!list.length) { c.innerHTML = "<p class='muted'>Nenhum feedback salvo ainda.</p>"; return; }
+      c.innerHTML = "";
+      list.forEach(function(r){
+        var d = document.createElement("div"); d.className = "entry";
+        d.innerHTML = "<div class='when'>" + fmtDate(r.date) + (r.rating ? " · experiência " + r.rating + "/5" : "") + "</div>" +
+          (r.text ? "<p style='white-space:pre-wrap'>" + esc(r.text) + "</p>" : "") +
+          "<button class='del' type='button'>Excluir feedback</button>";
+        d.querySelector(".del").addEventListener("click", function(){
+          S.feedbacks = S.feedbacks.filter(function(x){ return x.id !== r.id; }); save(); renderFeedbacks();
+        });
+        c.appendChild(d);
+      });
+    }
+    $("fb-save").addEventListener("click", function(){
+      if (!feedbackText().trim()) { $("fb-status").textContent = "Escreva algo ou dê uma nota antes de salvar."; return; }
+      if (!S.feedbacks) S.feedbacks = [];
+      S.feedbacks.unshift({ id: uid(), date: todayKey(), rating: S.feedback.rating || 0, text: (S.feedback.text || "").trim() });
+      S.feedback = { rating: 0, text: "" };
+      save(); buildScales(); renderFeedbacks();
+      $("fb-status").textContent = "Feedback salvo aqui no aplicativo, neste aparelho. Obrigado(a) por contar — ele fica no seu histórico, sem e-mail e sem sair daqui.";
     });
     $("fb-copy").addEventListener("click", function(){
       var txt = feedbackText();
       if (!txt.trim()) { $("fb-status").textContent = "Escreva algo ou dê uma nota antes de copiar."; return; }
-      function done(){ $("fb-status").textContent = "Feedback copiado. Cole onde quiser — ele só sai deste aparelho porque você decidiu."; }
+      function done(){ $("fb-status").textContent = "Feedback copiado. Cole onde quiser."; }
       if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, function(){ $("fb-text").select(); document.execCommand("copy"); done(); }); }
       else { $("fb-text").select(); document.execCommand("copy"); done(); }
     });
 
     /* ================= Privacidade ================= */
-    $("pv-export").addEventListener("click", function(){
-      downloadFile("meus-dados-espaco-vithal.json", JSON.stringify(S, null, 2), "application/json;charset=utf-8");
-      $("pv-status").textContent = "Cópia dos seus dados baixada (arquivo .json). Guarde onde quiser.";
+    $("pv-export-pdf").addEventListener("click", function(){
+      downloadPdf(false);
+      $("pv-status").textContent = "Histórico baixado em PDF — documento legível, que abre em qualquer aparelho. Guarde onde quiser.";
+    });
+    $("pv-export-doc").addEventListener("click", function(){
+      downloadWord();
+      $("pv-status").textContent = "Histórico baixado em documento do Word — abre no Word e no Google Docs. Guarde onde quiser.";
     });
     $("pv-erase").addEventListener("click", function(){ $("pv-confirm").hidden = false; });
     $("pv-erase-no").addEventListener("click", function(){ $("pv-confirm").hidden = true; });
