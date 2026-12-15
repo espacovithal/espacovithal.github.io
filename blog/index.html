@@ -126,9 +126,10 @@ article .refs p{font-size:14.5px;color:var(--dim);word-break:break-word}
 <form id="newsForm">
 <label>Seu nome (opcional)<input id="nName" type="text" autocomplete="name" placeholder="Como posso te chamar?"></label>
 <label>Seu e-mail<input id="nEmail" type="email" required autocomplete="email" placeholder="voce@exemplo.com"></label>
-<button class="btn btn-whats" type="submit" style="justify-content:center">🌿 Quero receber as novidades</button>
-<p class="note" style="margin:0">Como este blog é uma página simples, sem servidor, ao tocar no botão abrimos o <strong>WhatsApp da autora</strong> com uma mensagem pronta contendo seu e-mail — é só enviar para confirmar a inscrição. Seu e-mail será usado só para a newsletter, e você pode pedir para sair a qualquer momento respondendo qualquer edição.</p>
-<p class="note hidden" id="newsOk" role="status">Abrimos o WhatsApp com sua mensagem pronta — é só tocar em enviar para confirmar. Seja bem-vinda(o)! 🌿</p>
+<button class="btn" id="newsBtn" type="submit" style="justify-content:center;background:var(--accent);color:var(--on-accent)">🌿 Quero receber as novidades</button>
+<p class="note" style="margin:0">Ao tocar no botão, sua inscrição chega direto no <strong>e-mail da autora</strong> — você continua aqui na página, sem abrir nenhum outro aplicativo. Seu e-mail será usado só para a newsletter, sem spam, e você pode pedir para sair a qualquer momento respondendo qualquer edição.</p>
+<p class="note hidden" id="newsOk" role="status">Inscrição recebida! Seja bem-vinda(o) ao Espaço Vithal — as novidades vão chegar no seu e-mail, no seu ritmo. 🌿</p>
+<p class="note hidden" id="newsErr" role="alert">Ops, não conseguimos enviar sua inscrição agora. Confira seu e-mail e tente de novo em instantes — ou, se preferir, entre na comunidade no WhatsApp e peça por lá. 💬</p>
 </form>
 </div>
 </section>
@@ -216,7 +217,28 @@ document.getElementById("newsForm").addEventListener("submit",function(e){
  e.preventDefault();
  var email=document.getElementById("nEmail").value.trim();
  var name=document.getElementById("nName").value.trim();
- var msg="🌿 Quero receber a newsletter do Espaço Vithal."+(name?" Meu nome: "+name+".":"")+" Meu e-mail: "+email;
- window.open("https://wa.me/5516994410453?text="+encodeURIComponent(msg),"_blank");
- document.getElementById("newsOk").classList.remove("hidden")});
+ var btn=document.getElementById("newsBtn");
+ var ok=document.getElementById("newsOk"),err=document.getElementById("newsErr");
+ ok.classList.add("hidden");err.classList.add("hidden");
+ btn.disabled=true;btn.textContent="Enviando…";
+ fetch("https://formsubmit.co/ajax/espacovithal1@gmail.com",{
+  method:"POST",
+  headers:{"Content-Type":"application/json","Accept":"application/json"},
+  body:JSON.stringify({
+   nome:name||"(não informado)",
+   email:email,
+   _subject:"Nova inscrição — Newsletter Espaço Vithal",
+   _template:"table",
+   _captcha:"false"
+  })})
+ .then(function(r){return r.json().then(function(data){return{ok:r.ok,data:data}})})
+ .then(function(res){
+  if(res.ok&&(res.data.success===true||res.data.success==="true")){
+   ok.classList.remove("hidden");
+   document.getElementById("newsForm").reset();
+  }else{
+   err.classList.remove("hidden");
+  }})
+ .catch(function(){err.classList.remove("hidden")})
+ .then(function(){btn.disabled=false;btn.textContent="🌿 Quero receber as novidades"})});
 </script></body></html>
