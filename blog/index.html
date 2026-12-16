@@ -7,6 +7,9 @@
     <meta property="og:description" content="E se a sua mente tivesse um cantinho pra respirar todos os dias? Estudos, autores e referências por trás de cada técnica do Espaço Vithal." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://espacovithal.github.io/blog/" />
+    <meta property="og:image" content="https://espacovithal.github.io/logo.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://espacovithal.github.io/logo.svg" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"Blog Espaço Vithal","url":"https://espacovithal.github.io/blog/","inLanguage":"pt-BR","description":"Biblioteca de estudos sobre autoconhecimento, meditação, TCC e regulação emocional.","author":{"@type":"Organization","name":"Espaço Vithal","url":"https://espacovithal.github.io","sameAs":["https://www.instagram.com/espacovithal","https://www.youtube.com/@espacovithal.oficial"]}}</script>
 <meta name="description" content="O Espaço Vithal nasceu de uma pergunta simples: e se a sua mente tivesse um cantinho pra respirar todos os dias? Estudos sobre TCC, meditação, regulação emocional e mais, com autores e referências.">
 <style>
@@ -141,6 +144,9 @@ article .refs p{font-size:14.5px;color:var(--dim);word-break:break-word}
 .share-opt .glyph{font-weight:800;color:var(--accent);min-width:16px;text-align:center}
 .share-opt.whats .glyph{color:var(--whats)}
 .share-msg{margin:10px 0 0!important;color:var(--accent)!important;font-weight:700;min-height:20px}
+.share-imgwrap{margin:0 0 14px}
+.share-imgwrap img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--border)}
+.share-imgwrap p{margin:8px 0 0;font-size:13.5px}
 .share-box{background:linear-gradient(150deg,var(--soft),var(--surface));border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-top:34px}
 .share-box h2{margin:0 0 6px;font-size:23px}
 .share-box>p{color:var(--dim);margin:0 0 6px;font-size:16px}
@@ -390,12 +396,105 @@ function postShare(post){
  return {title:post.title+" — Blog Espaço Vithal",
   text:"Li no Blog Espaço Vithal e lembrei de você 🌿\n\n"+post.title+"\n"+post.excerpt,
   shortText:post.title+" — Blog Espaço Vithal 🌿",
+  imgTitle:post.title,imgCat:post.category,
   url:BLOG_URL+"#"+post.slug};}
 function blogShare(){
  return {title:"Blog Espaço Vithal — Biblioteca de estudos",
   text:"Conheça o Blog Espaço Vithal 🌿 Estudos sobre meditação, TCC, regulação emocional e mais, em linguagem acolhedora, com autores e referências.",
   shortText:"Blog Espaço Vithal — um cantinho pra sua mente respirar 🌿",
+  imgTitle:"E se a sua mente tivesse um cantinho pra respirar todos os dias?",
+  imgCat:"Blog · Biblioteca de estudos",
   url:BLOG_URL};}
+
+/* Imagem que acompanha o compartilhamento: cartão PNG 1200×630
+   desenhado na própria página (lótus Aqua Splash com dourado,
+   categoria e título da matéria). */
+function wrapShareTitle(ctx,text,maxWidth,maxLines){
+ var words=text.split(/\s+/),lines=[],line="";
+ words.forEach(function(w){
+  var test=line?line+" "+w:w;
+  if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=w;}
+  else line=test;});
+ if(line)lines.push(line);
+ if(lines.length>maxLines){
+  lines=lines.slice(0,maxLines);
+  var last=lines[maxLines-1];
+  while(last&&ctx.measureText(last+"…").width>maxWidth)
+   last=last.replace(/\s*\S+$/,"");
+  lines[maxLines-1]=last+"…";}
+ return lines;}
+function drawShareCanvas(opts){
+ var c=document.createElement("canvas");c.width=1200;c.height=630;
+ var x=c.getContext("2d");
+ var bg=x.createLinearGradient(0,0,1200,630);
+ bg.addColorStop(0,"#0b2e30");bg.addColorStop(.55,"#14484b");bg.addColorStop(1,"#1f6b6e");
+ x.fillStyle=bg;x.fillRect(0,0,1200,630);
+ function glow(cx,cy,r,color){
+  var g=x.createRadialGradient(cx,cy,0,cx,cy,r);
+  g.addColorStop(0,color);g.addColorStop(1,"rgba(0,0,0,0)");
+  x.fillStyle=g;x.fillRect(cx-r,cy-r,r*2,r*2);}
+ glow(180,60,420,"rgba(133,206,209,.40)");
+ glow(1060,120,380,"rgba(192,90,120,.30)");
+ glow(600,700,560,"rgba(133,206,209,.35)");
+ x.textAlign="center";x.textBaseline="middle";
+ /* mandala dourada ao redor do lótus */
+ x.save();x.translate(600,202);
+ x.strokeStyle="rgba(201,162,39,.85)";x.lineWidth=2.5;
+ x.setLineDash([2,10]);x.lineCap="round";
+ x.beginPath();x.arc(0,0,148,0,Math.PI*2);x.stroke();
+ x.setLineDash([]);x.strokeStyle="rgba(201,162,39,.45)";x.lineWidth=1.6;
+ x.beginPath();x.arc(0,0,132,0,Math.PI*2);x.stroke();
+ for(var i=0;i<24;i++){
+  var a=i*Math.PI/12;
+  x.fillStyle=i%2?"rgba(133,206,209,.8)":"rgba(201,162,39,.9)";
+  x.beginPath();x.arc(Math.cos(a)*140,Math.sin(a)*140,3,0,Math.PI*2);x.fill();}
+ x.restore();
+ /* lótus (mesmos traços do topo da página) */
+ var petals=[
+  ["M60 8 C70 24 70 42 60 56 C50 42 50 24 60 8Z","rgba(232,162,180,.92)"],
+  ["M28 22 C44 28 54 40 57 56 C42 54 30 42 28 22Z","rgba(255,255,255,.75)"],
+  ["M92 22 C76 28 66 40 63 56 C78 54 90 42 92 22Z","rgba(255,255,255,.75)"],
+  ["M10 46 C28 44 44 50 56 62 C40 68 20 62 10 46Z","rgba(133,206,209,.65)"],
+  ["M110 46 C92 44 76 50 64 62 C80 68 100 62 110 46Z","rgba(133,206,209,.65)"]];
+ x.save();x.translate(600,202);x.scale(2.7,2.7);x.translate(-60,-40);
+ x.lineWidth=1.1;x.strokeStyle="rgba(255,255,255,.9)";x.lineJoin="round";
+ petals.forEach(function(p){
+  var path=new Path2D(p[0]);x.fillStyle=p[1];x.fill(path);x.stroke(path);});
+ x.strokeStyle="#c9a227";x.lineWidth=1.6;x.lineCap="round";
+ x.stroke(new Path2D("M22 74 C40 82 80 82 98 74"));
+ x.restore();
+ /* textos */
+ x.fillStyle="#85ced1";
+ x.font="700 27px system-ui, sans-serif";
+ x.fillText("E S P A Ç O   V I T H A L   ·   B L O G",600,58);
+ if(opts.imgCat){
+  x.fillStyle="#e8c766";
+  x.font="700 25px system-ui, sans-serif";
+  x.fillText(opts.imgCat.toUpperCase(),600,392);}
+ var title=opts.imgTitle||opts.title;
+ var size=title.length<=58?56:(title.length<=92?48:42);
+ x.font="500 "+size+"px Georgia, 'Times New Roman', serif";
+ var lines=wrapShareTitle(x,title,1000,3);
+ var lh=size*1.18,startY=452-(lines.length-1)*lh/2;
+ x.fillStyle="#ffffff";
+ lines.forEach(function(l,i){x.fillText(l,600,startY+i*lh);});
+ x.fillStyle="rgba(217,240,240,.92)";
+ x.font="400 25px system-ui, sans-serif";
+ x.fillText("espacovithal.github.io/blog",600,588);
+ return c;}
+function shareImage(opts){
+ /* Síncrono de propósito: preserva o gesto do toque para o
+    navigator.share e reaproveita a imagem já gerada. */
+ if(opts._imgFile)return opts._imgFile;
+ var data=drawShareCanvas(opts).toDataURL("image/png");
+ opts._imgData=data;
+ var bin=atob(data.split(",")[1]),bytes=new Uint8Array(bin.length);
+ for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ var name="espaco-vithal-"+(opts.imgTitle||opts.title).toLowerCase()
+  .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+  .replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,48)+".png";
+ opts._imgFile=new File([bytes],name,{type:"image/png"});
+ return opts._imgFile;}
 function copyShareLink(url,msgEl,btn){
  function done(){msgEl.textContent="✓ Link copiado! Agora é só colar onde quiser.";
   if(btn){var old=btn.innerHTML;btn.innerHTML='<span class="glyph">✓</span>Link copiado';
@@ -423,7 +522,9 @@ function shareBlock(el,opts,label,heading,intro){
   (canNative?'<button type="button" class="share-more" aria-expanded="false" aria-controls="'+id+'">WhatsApp, Facebook e mais</button>':'')+
   '</div>'+
   '<div class="share-panel hidden" id="'+id+'">'+
-  '<p>Compartilhar onde você quiser'+(canNative?' — no celular, o botão “'+esc(label||"Compartilhar")+'” abre o Instagram e os outros aplicativos do seu aparelho':'')+':</p>'+
+  '<div class="share-imgwrap hidden"><img class="share-img" alt="Imagem do Espaço Vithal que acompanha este compartilhamento">'+
+  '<p>🖼️ Esta imagem vai junto no compartilhamento do celular'+(canNative?'':' — baixe para postar onde quiser')+'.</p></div>'+
+  '<p>Compartilhar onde você quiser'+(canNative?' — no celular, o botão “'+esc(label||"Compartilhar")+'” abre o Instagram e os outros aplicativos do seu aparelho, já com a imagem':'')+':</p>'+
   '<div class="share-opts">'+
   '<a class="share-opt whats" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(full)+'"><span class="glyph">💬</span>WhatsApp</a>'+
   '<a class="share-opt" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(opts.url)+'"><span class="glyph">f</span>Facebook</a>'+
@@ -431,13 +532,21 @@ function shareBlock(el,opts,label,heading,intro){
   '<a class="share-opt" target="_blank" rel="noopener" href="https://t.me/share/url?url='+encodeURIComponent(opts.url)+'&text='+encodeURIComponent(opts.shortText||opts.title)+'"><span class="glyph">✈</span>Telegram</a>'+
   '<a class="share-opt" href="mailto:?subject='+encodeURIComponent(opts.title)+'&body='+encodeURIComponent(full)+'"><span class="glyph">✉</span>E-mail</a>'+
   '<button type="button" class="share-opt share-copy"><span class="glyph">🔗</span>Copiar link</button>'+
+  '<button type="button" class="share-opt share-download"><span class="glyph">🖼️</span>Baixar imagem</button>'+
   '</div><p class="share-msg" role="status" aria-live="polite"></p></div></div>';
  var panel=el.querySelector(".share-panel");
  var mainBtn=el.querySelector(".share-main");
  var moreBtn=el.querySelector(".share-more");
  var msg=el.querySelector(".share-msg");
+ function ensurePreview(){
+  var wrap=panel.querySelector(".share-imgwrap");
+  if(!wrap.classList.contains("hidden"))return;
+  try{shareImage(opts);
+   panel.querySelector(".share-img").src=opts._imgData;
+   wrap.classList.remove("hidden");}catch(e){}}
  function setOpen(open){
-  if(open){[].forEach.call(document.querySelectorAll(".share-panel"),function(x){
+  if(open){ensurePreview();
+   [].forEach.call(document.querySelectorAll(".share-panel"),function(x){
     if(x!==panel)x.classList.add("hidden");});
    [].forEach.call(document.querySelectorAll(".share-main,.share-more"),function(x){
     if(x!==mainBtn&&x!==moreBtn)x.setAttribute("aria-expanded","false");});}
@@ -446,14 +555,35 @@ function shareBlock(el,opts,label,heading,intro){
   if(moreBtn)moreBtn.setAttribute("aria-expanded",open?"true":"false");}
  function toggle(){setOpen(panel.classList.contains("hidden"));}
  mainBtn.onclick=function(){
-  if(canNative){
-   navigator.share({title:opts.title,text:opts.text,url:opts.url}).then(function(){
-    msg.textContent="";},function(err){
-    if(err&&err.name!=="AbortError")setOpen(true);});
-  }else toggle();};
+  if(!canNative){toggle();return;}
+  function shareTextOnly(){
+   return navigator.share({title:opts.title,text:opts.text,url:opts.url});}
+  function onErr(err){
+   if(err&&err.name==="AbortError")return;
+   shareTextOnly().then(function(){msg.textContent="";},function(err2){
+    if(!err2||err2.name!=="AbortError")setOpen(true);});}
+  /* Com imagem quando o aparelho aceita arquivo; o link vai também
+     no texto, porque alguns aplicativos ignoram o campo url
+     quando há arquivo anexado. Sem suporte, texto + link. */
+  var file=null;
+  try{file=shareImage(opts);}catch(e){}
+  if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+   navigator.share({title:opts.title,
+    text:opts.text+"\n\n"+opts.url,url:opts.url,files:[file]})
+    .then(function(){msg.textContent="";},onErr);
+  }else{
+   shareTextOnly().then(function(){msg.textContent="";},function(err){
+    if(!err||err.name!=="AbortError")setOpen(true);});}};
  if(moreBtn)moreBtn.onclick=toggle;
  el.querySelector(".share-copy").onclick=function(){
   copyShareLink(opts.url,msg,this);};
+ el.querySelector(".share-download").onclick=function(){
+  try{var f=shareImage(opts);
+   var a=document.createElement("a");
+   a.href=opts._imgData;a.download=f.name;
+   document.body.appendChild(a);a.click();document.body.removeChild(a);
+   msg.textContent="✓ Imagem baixada! Poste junto com o link onde quiser.";
+  }catch(e){msg.textContent="Não consegui gerar a imagem agora — o link continua funcionando.";}};
  el.addEventListener("keydown",function(e){
   if(e.key==="Escape")setOpen(false);});}
 
@@ -476,16 +606,19 @@ shareBlock(document.getElementById("shareMural"),
  {title:"Mural dos Sonhos 2027 — Espaço Vithal",
   text:"Vem montar seu Mural dos Sonhos 2027 comigo 🌿 No Blog Espaço Vithal você junta imagens e palavras do que quer realizar, gera a imagem do mural e pode imprimir pra deixar à vista.",
   shortText:"Monte seu Mural dos Sonhos 2027 no Espaço Vithal 🌿",
+  imgTitle:"Mural dos Sonhos 2027",imgCat:"Virada de ano",
   url:BLOG_URL+"#virada"},"Compartilhar o convite");
 shareBlock(document.getElementById("shareEncerrar"),
  {title:"Encerramentos — fechar 2026 leve | Espaço Vithal",
   text:"Antes de virar o ano, que tal encerrar o que ficou pendente? 🌿 No Blog Espaço Vithal tem um espaço guiado para concluir pendências e preparar uma conversa difícil, pra entrar em 2027 mais leve.",
   shortText:"Feche 2026 leve: encerramentos guiados no Espaço Vithal 🌿",
+  imgTitle:"Encerramentos: fechar 2026 leve",imgCat:"Virada de ano",
   url:BLOG_URL+"#virada"},"Compartilhar o convite");
 shareBlock(document.getElementById("shareBiblioteca"),
  {title:"Biblioteca de estudos — Blog Espaço Vithal",
   text:"Biblioteca de estudos do Espaço Vithal 🌿 Uma técnica por artigo: teoria, história, autores, resultados e limites da evidência, com referências.",
   shortText:"Biblioteca de estudos do Espaço Vithal 🌿",
+  imgTitle:"Biblioteca de estudos",imgCat:"Blog Espaço Vithal",
   url:BLOG_URL+"#biblioteca"},"Compartilhar a biblioteca");
 shareBlock(document.getElementById("shareRedes"),blogShare(),"Compartilhar o blog");
 var cats=["Todas"].concat(studies.map(function(p){return p.category}));
