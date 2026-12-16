@@ -39,7 +39,13 @@
       [hidden]{ display:none !important; }
       html{ -webkit-text-size-adjust:100%; }
       body{
-        margin:0; background:var(--bg); color:var(--ink);
+        margin:0; color:var(--ink);
+        background:
+          radial-gradient(560px 340px at 12% -60px, rgba(133,206,209,.38), rgba(133,206,209,0) 70%),
+          radial-gradient(640px 380px at 105% 12%, rgba(133,206,209,.26), rgba(133,206,209,0) 70%),
+          radial-gradient(520px 420px at 50% 115%, rgba(188,90,40,.10), rgba(188,90,40,0) 70%),
+          var(--bg);
+        background-attachment:fixed;
         font-family:"Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
         font-size:16px; line-height:1.55;
       }
@@ -87,15 +93,17 @@
       .bottomnav{
         position:fixed; left:0; right:0; bottom:0; z-index:40; display:flex;
         background:var(--surface); border-top:1px solid var(--line);
-        padding-bottom:env(safe-area-inset-bottom);
+        padding:.35rem .3rem max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
       }
       .bottomnav button{
-        flex:1; background:transparent; border:0; color:var(--muted);
+        flex:1; background:transparent; border:0; color:var(--muted); border-radius:12px;
         display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
-        font-size:.72rem; font-weight:600; min-height:58px; padding:.3rem 0;
+        font-size:.72rem; font-weight:600; min-height:56px; padding:.3rem 0;
       }
-      .bottomnav button.active{ color:var(--primary); }
+      .bottomnav button svg{ width:22px; height:22px; }
+      .bottomnav button.active{ color:var(--primary); background:var(--primary-soft); }
       .bottomnav button.sosb{ color:var(--bad); }
+      .bottomnav button.sosb.active{ background:var(--accent-soft); }
 
       /* ---------- views ---------- */
       .view{ display:none; }
@@ -182,11 +190,10 @@
       .breathcircle .inner{ text-align:center; }
       .breathphase{ font-family:"Lora",Georgia,serif; font-size:1.25rem; font-weight:600; }
       .breathcount{ font-size:2rem; font-weight:700; }
-      .patternrow{ display:grid; grid-template-columns:1fr; gap:.6rem; }
-      @media (min-width:560px){ .patternrow{ grid-template-columns:1fr 1fr; } }
+      .patternrow{ display:grid; grid-template-columns:1fr 1fr; gap:.6rem; }
       .patternbtn{
         text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
-        padding:.9rem 1rem; min-height:64px; color:var(--ink); box-shadow:var(--shadow);
+        padding:.75rem .85rem; min-height:64px; color:var(--ink); box-shadow:var(--shadow);
       }
       .patternbtn strong{ display:block; font-family:"Lora",Georgia,serif; font-size:1.02rem; }
       .patternbtn.sel{ border-color:var(--primary); background:var(--primary-soft); }
@@ -195,12 +202,12 @@
 
       /* mais grid */
       .maisgrid{ display:grid; grid-template-columns:1fr 1fr; gap:.7rem; }
-      .maisgrid button{
+      .maisgrid button, .maisgrid a{
         background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
         padding:1rem .8rem; min-height:76px; color:var(--ink); text-align:left; box-shadow:var(--shadow);
         display:flex; flex-direction:column; gap:.3rem; font-weight:600;
       }
-      .maisgrid button .sub{ font-size:.8rem; color:var(--muted); font-weight:400; }
+      .maisgrid button .sub, .maisgrid a .sub{ font-size:.8rem; color:var(--muted); font-weight:400; }
 
       /* stats */
       .stats{ display:grid; grid-template-columns:1fr 1fr; gap:.7rem; }
@@ -227,45 +234,327 @@
       .divider{ border:0; border-top:1px solid var(--line); margin:1.1rem 0; }
       .chartwrap{ width:100%; overflow:hidden; }
       .chartwrap svg{ width:100%; height:auto; display:block; }
+      /* ---------- boas-vindas / hero ---------- */
+      .view.on{ animation:viewIn .28s ease both; }
+      @keyframes viewIn{ from{ opacity:0; transform:translateY(8px);} to{ opacity:1; transform:none;} }
+      .hero{
+        text-align:center; border:1px solid var(--line); border-radius:22px; box-shadow:var(--shadow);
+        padding:1.5rem 1.2rem 1.3rem; margin-bottom:1rem; background:var(--surface);
+        background-image:radial-gradient(420px 220px at 50% -40px, rgba(133,206,209,.45), rgba(133,206,209,0) 72%);
+      }
+      .hero h1{ font-size:2.15rem; margin:.35rem 0 .15rem; }
+      .hero .sub{ font-family:"Lora",Georgia,serif; font-size:1.14rem; color:var(--muted); margin-bottom:.7rem; }
+      .lotus-medal{
+        width:92px; height:92px; margin:0 auto; border-radius:50%; display:flex; align-items:center; justify-content:center;
+        background:radial-gradient(circle at 35% 28%, #F2FEFE, var(--aqua) 58%, var(--primary));
+        box-shadow:0 8px 22px rgba(18,98,107,.28), inset 0 0 0 3px rgba(255,255,255,.55);
+      }
+      .lotus-medal svg{ width:64px; height:64px; }
+      .hero .namebox{ text-align:left; max-width:420px; margin:.4rem auto 0; }
+      .btn.big{ min-height:56px; font-size:1.08rem; border-radius:14px; padding:.8rem 1.4rem; box-shadow:0 6px 16px rgba(18,98,107,.25); }
+      .btn:active, .chip:active, .patternbtn:active, .tile:active, .scale button:active{ transform:scale(.975); }
+      .btn, .chip, .patternbtn, .tile, .scale button{ transition:transform .12s ease, filter .15s ease, background .15s ease; }
+      .btn[disabled]{ opacity:.45; cursor:default; box-shadow:none; }
+      .welcome-cta{
+        position:fixed; left:0; right:0; bottom:0; z-index:45; background:var(--surface);
+        border-top:1px solid var(--line); padding:.7rem 1rem max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        transform:translateY(110%); transition:transform .25s ease;
+      }
+      .welcome-cta.show{ transform:none; }
+      .welcome-cta .inner{ max-width:780px; margin:0 auto; }
+      @media (min-width:960px){ .welcome-cta{ display:none; } }
+
+      /* ---------- chips tocáveis ---------- */
+      .chiprow{ display:flex; flex-wrap:wrap; gap:.45rem; margin:.35rem 0 .2rem; }
+      .chip{
+        border:1.5px solid var(--line); background:var(--bg); color:var(--ink); border-radius:999px;
+        padding:.42rem .85rem; min-height:42px; font-weight:600; font-size:.93rem;
+      }
+      .chip.sel{ background:var(--aqua); border-color:var(--primary); color:var(--aqua-ink); box-shadow:0 3px 10px rgba(18,98,107,.25); }
+      .chip.small{ min-height:38px; padding:.3rem .7rem; font-size:.87rem; }
+
+      /* ---------- hoje: atalhos e sequência ---------- */
+      .statrow{ display:flex; flex-wrap:wrap; gap:.5rem; margin:.2rem 0 1rem; }
+      .statchip{
+        display:inline-flex; align-items:center; gap:.45rem; background:var(--surface); border:1px solid var(--line);
+        border-radius:999px; padding:.42rem .85rem; font-weight:700; font-size:.92rem; box-shadow:var(--shadow);
+      }
+      .statchip svg{ width:18px; height:18px; color:var(--accent); }
+      .statchip .muted{ font-weight:500; }
+      .tiles{ display:grid; grid-template-columns:1fr 1fr; gap:.7rem; margin-bottom:1rem; }
+      @media (min-width:640px){ .tiles{ grid-template-columns:repeat(4,1fr); } }
+      .tile{
+        background:var(--surface); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow);
+        padding:1rem .8rem; min-height:104px; color:var(--ink); text-align:left;
+        display:flex; flex-direction:column; gap:.45rem; font-weight:700; font-size:.98rem;
+      }
+      .tile .tic{
+        width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+        background:var(--primary-soft); color:var(--primary);
+      }
+      .tile .tic svg{ width:23px; height:23px; }
+      .tile .sub{ font-size:.8rem; color:var(--muted); font-weight:400; }
+      .tile.sos-tile .tic{ background:var(--accent-soft); color:var(--bad); }
+
+      /* ---------- instalar na tela inicial ---------- */
+      .install-card{ border:1.5px dashed var(--primary); }
+      .install-card details{ margin-top:.3rem; }
+      .install-card summary{ cursor:pointer; font-weight:700; color:var(--primary); min-height:44px; display:flex; align-items:center; }
+      .install-card .dismiss{ float:right; background:none; border:0; color:var(--muted); font-size:1.15rem; min-height:40px; min-width:40px; }
+
+      /* ---------- meditar ---------- */
+      .ringwrap{ position:relative; width:min(238px,70vw); aspect-ratio:1; margin:.4rem auto .2rem; }
+      .ringwrap > svg.ring{ position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg); }
+      .ringwrap .track{ fill:none; stroke:var(--surface2); stroke-width:9; }
+      .ringwrap .prog{ fill:none; stroke:var(--primary); stroke-width:9; stroke-linecap:round; transition:stroke-dashoffset .3s linear; }
+      .ringwrap .breathcircle{ position:absolute; inset:17%; width:auto; height:auto; margin:0; box-shadow:inset 0 0 0 3px rgba(255,255,255,.5), 0 10px 26px rgba(18,98,107,.25); }
+      .done-panel{
+        margin-top:1.1rem; border:1.5px solid var(--primary); background:var(--primary-soft);
+        border-radius:18px; padding:1.2rem 1.1rem; text-align:center; animation:viewIn .35s ease both;
+      }
+      .done-panel .lotus-medal{ width:74px; height:74px; }
+      .done-panel .lotus-medal svg{ width:52px; height:52px; }
+      .done-panel .scale{ max-width:440px; margin:.4rem auto; }
+      .patternbtn.sel{ box-shadow:0 0 0 2px var(--primary), var(--shadow); }
+
+      /* ---------- TCC guiado ---------- */
+      .wiz-head{ display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+      .wiz-bar{ height:10px; background:var(--surface2); border-radius:99px; overflow:hidden; margin:.55rem 0 .35rem; }
+      .wiz-bar > div{ height:100%; background:linear-gradient(90deg, var(--aqua), var(--primary)); width:20%; transition:width .35s ease; border-radius:99px; }
+      .wiz-dots{ display:flex; gap:.4rem; margin:.45rem 0 .2rem; }
+      .wiz-dots span{ width:11px; height:11px; border-radius:50% 50% 50% 4px; background:var(--surface2); border:1px solid var(--line); transform:rotate(45deg); }
+      .wiz-dots span.on{ background:var(--aqua); border-color:var(--primary); }
+      .wiz-step{ animation:viewIn .28s ease both; }
+      .wiz-step h3{ font-size:1.22rem; margin:.5rem 0 .25rem; }
+      .wiz-nav{ display:flex; gap:.6rem; margin-top:1.1rem; flex-wrap:wrap; }
+      .wiz-nav .btn{ flex:1 1 9rem; }
+      .meter{ height:12px; background:var(--surface2); border-radius:99px; overflow:hidden; margin:.3rem 0 .2rem; }
+      .meter > div{ height:100%; width:0%; border-radius:99px; background:var(--aqua); transition:width .2s ease, background .2s ease; }
+      .delta-badge{
+        display:inline-block; margin-top:.7rem; background:var(--primary-soft); color:var(--primary);
+        border:1px solid var(--line); border-radius:999px; padding:.4rem .9rem; font-weight:700;
+      }
+      @media (prefers-color-scheme: dark){ .delta-badge{ color:var(--aqua); } }
+      .summary-box{ background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:.9rem 1rem; }
+      .summary-box p{ margin-bottom:.45rem; }
+      .entry .badge{
+        display:inline-block; background:var(--primary-soft); color:var(--primary); border-radius:999px;
+        padding:.12rem .6rem; font-size:.8rem; font-weight:700; margin:.15rem .3rem .15rem 0;
+      }
+      @media (prefers-color-scheme: dark){ .entry .badge{ color:var(--aqua); } }
+
+      /* ---------- progresso: semana ---------- */
+      .weekdots{ display:flex; gap:.55rem; flex-wrap:wrap; margin:.6rem 0 .2rem; }
+      .weekdots .wd{ display:flex; flex-direction:column; align-items:center; gap:.25rem; font-size:.75rem; color:var(--muted); font-weight:700; }
+      .weekdots .dot2{
+        width:34px; height:34px; border-radius:50%; border:2px solid var(--line); background:var(--bg);
+        display:flex; align-items:center; justify-content:center; color:transparent; font-weight:900;
+      }
+      .weekdots .wd.on .dot2{ background:var(--aqua); border-color:var(--primary); color:var(--aqua-ink); }
+      .weekdots .wd.today .dot2{ box-shadow:0 0 0 3px var(--primary-soft); }
+
+      /* ---------- toast ---------- */
+      .toast{
+        position:fixed; left:50%; transform:translate(-50%, 16px); z-index:60; opacity:0; pointer-events:none;
+        bottom:calc(84px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        background:var(--aqua-ink); color:#EAFBFB; border-radius:999px; padding:.65rem 1.15rem; font-weight:700;
+        box-shadow:0 10px 26px rgba(11,46,51,.35); transition:opacity .25s ease, transform .25s ease;
+        max-width:min(92vw, 480px); text-align:center;
+      }
+      .toast.show{ opacity:1; transform:translate(-50%, 0); }
+      @media (min-width:960px){ .toast{ bottom:28px; } }
+      .scale button.sel{ box-shadow:0 4px 12px rgba(18,98,107,.28); }
+
+      /* ---------- fim de ano: destaque sazonal ---------- */
+      .season-card{
+        position:relative; overflow:hidden; border:1.5px solid var(--primary); border-radius:22px;
+        padding:1.25rem 1.2rem 1.15rem; margin-bottom:1rem; box-shadow:var(--shadow); color:var(--aqua-ink);
+        background:
+          radial-gradient(340px 200px at 92% -30px, rgba(255,255,255,.75), rgba(255,255,255,0) 70%),
+          radial-gradient(300px 220px at -40px 115%, rgba(188,90,40,.28), rgba(188,90,40,0) 70%),
+          linear-gradient(135deg, #C9ECEC 0%, var(--aqua) 58%, #5FB8BC 100%);
+      }
+      .season-card h2{ font-size:1.45rem; margin:.35rem 0 .3rem; }
+      .season-card p{ margin-bottom:.8rem; }
+      .season-card .tag{ background:rgba(255,255,255,.85); }
+      .season-card .lotus-bg{ position:absolute; right:-18px; bottom:-26px; width:150px; height:150px; opacity:.35; pointer-events:none; }
+      .season-actions{ display:flex; gap:.6rem; flex-wrap:wrap; position:relative; }
+      .season-actions .btn{ background:#0B2E33; color:#EAFBFB; border-color:#0B2E33; }
+      .season-actions .btn.secondary{ background:rgba(255,255,255,.88); color:var(--aqua-ink); border-color:rgba(255,255,255,.88); }
+      .season-progress{ font-weight:700; font-size:.92rem; margin:.7rem 0 0; position:relative; }
+
+      /* ---------- mural dos sonhos ---------- */
+      .swatchrow{ display:flex; gap:.55rem; flex-wrap:wrap; margin:.35rem 0 .2rem; }
+      .swatch{
+        display:inline-flex; align-items:center; gap:.5rem; border:1.5px solid var(--line); background:var(--bg);
+        color:var(--ink); border-radius:999px; padding:.35rem .85rem .35rem .4rem; min-height:44px; font-weight:700; font-size:.92rem;
+      }
+      .swatch .dot3{ width:26px; height:26px; border-radius:50%; border:1px solid rgba(11,46,51,.25); }
+      .swatch.sel{ border-color:var(--primary); box-shadow:0 0 0 2px var(--primary-soft); }
+      .dream-board{
+        position:relative; overflow:hidden; border-radius:22px; border:1px solid var(--line); box-shadow:var(--shadow);
+        padding:1.4rem 1.15rem 1.2rem; margin-bottom:1rem; color:var(--aqua-ink);
+        background:
+          radial-gradient(420px 240px at 88% -40px, rgba(255,255,255,.8), rgba(255,255,255,0) 72%),
+          radial-gradient(380px 300px at -60px 108%, rgba(188,90,40,.22), rgba(188,90,40,0) 70%),
+          radial-gradient(300px 220px at 55% 118%, rgba(255,255,255,.55), rgba(255,255,255,0) 70%),
+          linear-gradient(160deg, #DFF5F5 0%, var(--aqua) 62%, #63BCC0 100%);
+      }
+      .dream-board.theme-amanhecer{
+        background:
+          radial-gradient(420px 240px at 88% -40px, rgba(255,255,255,.85), rgba(255,255,255,0) 72%),
+          radial-gradient(380px 300px at -60px 108%, rgba(133,206,209,.5), rgba(133,206,209,0) 70%),
+          linear-gradient(160deg, #FDEBD7 0%, #F4C48D 55%, #E0956B 100%);
+      }
+      .dream-board.theme-noite{ color:#EAFBFB;
+        background:
+          radial-gradient(420px 240px at 88% -40px, rgba(133,206,209,.45), rgba(133,206,209,0) 72%),
+          radial-gradient(380px 300px at -60px 108%, rgba(188,90,40,.30), rgba(188,90,40,0) 70%),
+          linear-gradient(160deg, #17454D 0%, #0B2E33 65%, #071E22 100%);
+      }
+      .dream-board .board-head{ text-align:center; position:relative; margin-bottom:1rem; }
+      .dream-board .board-head .lotus-mini{ width:54px; height:54px; margin:0 auto .2rem; display:block; }
+      .dream-board .board-title{ font-family:"Lora",Georgia,serif; font-size:1.9rem; font-weight:700; line-height:1.15; margin:0; overflow-wrap:anywhere; }
+      .dream-board .board-word{ font-family:"Lora",Georgia,serif; font-style:italic; font-size:1.08rem; margin:.3rem 0 0; opacity:.92; }
+      .dream-grid{ display:grid; grid-template-columns:1fr 1fr; gap:.75rem; position:relative; }
+      @media (min-width:640px){ .dream-grid{ grid-template-columns:repeat(3,1fr); } }
+      .dream-card{
+        background:rgba(255,255,255,.94); border-radius:16px; overflow:hidden; box-shadow:0 6px 16px rgba(11,46,51,.18);
+        display:flex; flex-direction:column; color:var(--aqua-ink); animation:viewIn .3s ease both;
+      }
+      .dream-card .ph{ aspect-ratio:4/3.4; width:100%; object-fit:cover; display:block; background:var(--surface2); }
+      .dream-card .txtbody{
+        aspect-ratio:4/3.4; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+        padding:.9rem .8rem; gap:.4rem;
+      }
+      .dream-card .cat{ font-size:.68rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; opacity:.75; }
+      .dream-card .dreamtxt{ font-family:"Lora",Georgia,serif; font-weight:600; font-size:1.06rem; line-height:1.35; overflow-wrap:anywhere; }
+      .dream-card .txtinput{
+        width:100%; border:0; background:transparent; resize:none; text-align:center; color:inherit;
+        font-family:"Lora",Georgia,serif; font-weight:600; font-size:1.06rem; line-height:1.35; padding:0; min-height:4.2rem;
+      }
+      .dream-card .cap{
+        width:100%; border:0; background:transparent; color:var(--aqua-ink); font:inherit; font-size:.92rem; font-weight:600;
+        text-align:center; padding:.5rem .55rem .15rem; min-height:40px;
+      }
+      .dream-card .cap::placeholder{ color:#7FA3A8; font-weight:400; }
+      .dream-tools{ display:flex; justify-content:center; gap:.15rem; padding:.1rem .3rem .45rem; }
+      .dream-tools button{
+        background:transparent; border:0; color:var(--muted); min-width:40px; min-height:40px; border-radius:10px; font-size:1rem; font-weight:700;
+      }
+      .dream-tools button:hover{ background:var(--primary-soft); color:var(--primary); }
+      .dream-tools button.rm:hover{ background:var(--accent-soft); color:var(--bad); }
+      .dream-empty{
+        grid-column:1/-1; text-align:center; border:2px dashed rgba(11,46,51,.35); border-radius:16px;
+        padding:1.6rem 1rem; background:rgba(255,255,255,.35);
+      }
+      .theme-noite .dream-empty{ border-color:rgba(234,251,251,.45); background:rgba(255,255,255,.08); }
+      .dream-empty p{ margin:0 auto; max-width:26rem; }
+      .board-foot{ text-align:center; margin:1rem 0 0; font-size:.85rem; font-weight:700; letter-spacing:.05em; opacity:.85; position:relative; }
+      .gen-panel{ border:1.5px solid var(--primary); background:var(--primary-soft); border-radius:18px; padding:1.15rem; margin-bottom:1rem; }
+      .gen-panel h2{ margin-top:0; }
+      .gen-preview{ width:100%; max-width:430px; display:block; margin:.8rem auto; border-radius:14px; box-shadow:var(--shadow); border:1px solid var(--line); }
+
+      /* ---------- encerramentos ---------- */
+      .pending-item{ background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:.8rem .9rem; margin:.55rem 0; }
+      .pending-item.done{ opacity:.72; }
+      .pending-item.done .ptext{ text-decoration:line-through; }
+      .pending-item.now{ border-color:var(--accent); box-shadow:0 0 0 2px var(--accent-soft); }
+      .pending-item .ptext{ font-weight:600; overflow-wrap:anywhere; }
+      .pending-item .pmeta{ font-size:.8rem; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:.05em; }
+      .pending-actions{ display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.55rem; }
+      .pending-actions button{
+        border:1.5px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px;
+        padding:.32rem .75rem; min-height:40px; font-weight:700; font-size:.87rem;
+      }
+      .pending-actions button.sel{ background:var(--aqua); border-color:var(--primary); color:var(--aqua-ink); }
+      .pending-actions button.finish{ background:var(--primary); border-color:var(--primary); color:var(--primary-ink); }
+      .pending-actions button.rm{ color:var(--bad); }
+      .script-box{ background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:1rem 1.1rem; }
+      .script-box p{ font-family:"Lora",Georgia,serif; font-size:1.08rem; }
+      .ritual-check{
+        display:flex; align-items:flex-start; gap:.7rem; width:100%; text-align:left; background:var(--bg);
+        border:1px solid var(--line); border-radius:12px; padding:.7rem .8rem; margin:.45rem 0; min-height:52px; color:var(--ink);
+      }
+      .ritual-check .box{
+        flex:0 0 26px; width:26px; height:26px; margin-top:.1rem; border-radius:50% 50% 50% 6px; transform:rotate(45deg);
+        border:2px solid var(--primary); display:flex; align-items:center; justify-content:center; color:transparent; font-weight:900; font-size:.85rem;
+      }
+      .ritual-check .box span{ transform:rotate(-45deg); }
+      .ritual-check.done .box{ background:var(--aqua); color:var(--aqua-ink); }
+      .ritual-check.done .rtext{ color:var(--muted); }
+      .petal{
+        position:fixed; top:-4vh; z-index:70; pointer-events:none; border-radius:60% 0 60% 0;
+        animation:petalFall linear forwards;
+      }
+      @keyframes petalFall{
+        0%{ transform:translate3d(0,-4vh,0) rotate(0deg); opacity:0; }
+        8%{ opacity:.95; }
+        100%{ transform:translate3d(var(--drift,40px),108vh,0) rotate(560deg); opacity:.25; }
+      }
       @media (prefers-reduced-motion: reduce){
         *{ transition:none !important; animation:none !important; }
       }
     </style>
   </head>
   <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="lotus" viewBox="0 0 100 100">
+          <g fill="#FFFFFF" stroke="#12626B" stroke-width="2.4" stroke-linejoin="round">
+            <path d="M50 12 C60 26 61 42 50 56 C39 42 40 26 50 12 Z"/>
+            <path d="M24 26 C38 32 46 44 45 58 C31 56 23 43 24 26 Z"/>
+            <path d="M76 26 C77 43 69 56 55 58 C54 44 62 32 76 26 Z"/>
+            <path d="M10 50 C24 50 36 57 42 68 C28 71 15 64 10 50 Z"/>
+            <path d="M90 50 C85 64 72 71 58 68 C64 57 76 50 90 50 Z"/>
+            <path d="M22 74 C36 84 64 84 78 74 C70 88 30 88 22 74 Z"/>
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <!-- ============ BOAS-VINDAS (primeiro acesso) ============ -->
     <section id="view-welcome" class="view">
       <div class="wrap welcome-hero">
-        <span class="tag">Bem-vindo(a)</span>
-        <h1>Espaço Vithal</h1>
-        <p class="muted" style="font-family:'Lora',Georgia,serif; font-size:1.12rem; margin-top:-.2rem">Autoconhecimento, meditação e regulação emocional para o dia a dia.</p>
-        <p>Um cantinho diário para cuidar da mente: meditação guiada, registro de pensamentos com TCC, diário, técnicas de regulação emocional e um painel para acompanhar o seu progresso. Feito para ser usado por qualquer pessoa, no seu ritmo.</p>
+        <div class="hero">
+          <div class="lotus-medal" aria-hidden="true"><svg><use href="#lotus"></use></svg></div>
+          <span class="tag" style="margin-top:.8rem">Grátis · sem conta · no seu aparelho</span>
+          <h1>Espaço Vithal</h1>
+          <p class="sub">Autoconhecimento, meditação e regulação emocional para o dia a dia.</p>
+          <p>Um cantinho diário para cuidar da mente: meditação guiada, registro de pensamentos com TCC, diário e protocolos para momentos difíceis — no seu ritmo, em poucos minutos por dia.</p>
+          <div class="namebox">
+            <label class="flabel" for="w-name">Como posso te chamar? <span class="muted">(opcional)</span></label>
+            <input type="text" id="w-name" placeholder="Seu nome ou apelido" autocomplete="off" maxlength="40" />
+            <div class="btnrow">
+              <button class="btn big block" id="w-start" type="button">Começar agora, grátis</button>
+            </div>
+            <p class="small muted" style="text-align:center; margin:.6rem 0 0">Tudo o que você escrever fica salvo <strong>somente neste aparelho</strong> — sem login e sem rastreamento.</p>
+          </div>
+        </div>
+
+        <div class="install-slot" data-install="welcome"></div>
 
         <div class="card">
           <h2>Como usar</h2>
           <ol class="steps-num">
-            <li><strong>Hoje</strong> — comece o dia com a meditação e a pergunta de reflexão, e faça seu check-in emocional (leva menos de 1 minuto).</li>
-            <li><strong>Meditar</strong> — respirações guiadas com timer para acalmar o corpo e a mente.</li>
-            <li><strong>TCC e Técnicas</strong> — registre pensamentos, desafie distorções e monte experimentos, plano de ativação e escada de exposição.</li>
+            <li><strong>Hoje</strong> — meditação e pergunta do dia, e seu check-in emocional em menos de 1 minuto.</li>
+            <li><strong>Meditar</strong> — respirações guiadas e meditação com timer; ao terminar, o tempo entra no seu progresso.</li>
+            <li><strong>TCC e Técnicas</strong> — registre pensamentos passo a passo, desafie distorções e monte experimentos e planos.</li>
             <li><strong>Diário</strong> — escreva livremente; suas páginas ficam guardadas aqui.</li>
             <li><strong>Manejos e SOS</strong> — protocolos passo a passo para ansiedade, ruminação, insônia, procrastinação e momentos difíceis.</li>
-            <li><strong>Progresso</strong> — veja seu humor ao longo dos dias, sua sequência e seus minutos de meditação.</li>
+            <li><strong>Fim de ano</strong> — monte seu Mural dos Sonhos 2027 com fotos e palavras, e faça seus Encerramentos para abrir o novo ciclo mais leve.</li>
+            <li><strong>Progresso</strong> — sua sequência de dias, minutos de meditação e o gráfico do seu humor.</li>
           </ol>
         </div>
 
         <div class="privacybox" role="note">
           <strong>Sua privacidade, em resumo</strong>
-          Tudo o que você escreve fica salvo <strong>somente no seu aparelho.</strong> Nada é enviado para servidor: não há conta, nem login, nem rastreamento, nem coleta de dados. A autora não tem acesso ao que você registra. Detalhes na seção <em>Privacidade</em>, onde você também pode apagar tudo quando quiser.
+          Nada é enviado para servidor: não há conta, nem login, nem rastreamento, nem coleta de dados. A autora não tem acesso ao que você registra. Detalhes na seção <em>Privacidade</em>, onde você também pode apagar tudo quando quiser.
         </div>
-
-        <div class="card">
-          <label class="flabel" for="w-name">Como posso te chamar? <span class="muted">(opcional — fica só neste aparelho)</span></label>
-          <input type="text" id="w-name" placeholder="Seu nome ou apelido" autocomplete="off" maxlength="40" />
-          <div class="btnrow">
-            <button class="btn block" id="w-start" type="button">Começar</button>
-          </div>
-        </div>
+      </div>
+      <div class="welcome-cta" id="welcome-cta">
+        <div class="inner"><button class="btn big block" id="w-start-2" type="button">Começar agora, grátis</button></div>
       </div>
     </section>
 
@@ -273,19 +562,24 @@
     <div class="app" id="app" hidden>
       <aside class="sidebar" aria-label="Navegação principal">
         <p class="group-label">Dia a dia</p>
-        <button class="navbtn" data-nav="hoje" type="button">Hoje</button>
-        <button class="navbtn" data-nav="meditar" type="button">Meditar</button>
-        <button class="navbtn" data-nav="diario" type="button">Diário</button>
+        <button class="navbtn" data-nav="hoje" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Hoje</button>
+        <button class="navbtn" data-nav="meditar" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20c-4 0-7-2.2-8.5-5.5C6 14 8.5 15 10 17c-.6-3 .2-6.5 2-9 1.8 2.5 2.6 6 2 9 1.5-2 4-3 6.5-2.5C19 17.8 16 20 12 20Z"/></svg>Meditar</button>
+        <button class="navbtn" data-nav="diario" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Diário</button>
         <p class="group-label">Práticas</p>
-        <button class="navbtn" data-nav="tcc" type="button">TCC</button>
-        <button class="navbtn" data-nav="tecnicas" type="button">Técnicas</button>
-        <button class="navbtn" data-nav="manejos" type="button">Manejos</button>
-        <button class="navbtn" data-nav="sos" type="button">SOS</button>
+        <button class="navbtn" data-nav="tcc" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg>TCC</button>
+        <button class="navbtn" data-nav="tecnicas" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/></svg>Técnicas</button>
+        <button class="navbtn" data-nav="manejos" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Manejos</button>
+        <button class="navbtn" data-nav="sos" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m5.6 5.6 3 3M15.4 15.4l3 3M18.4 5.6l-3 3M8.6 15.4l-3 3"/></svg>SOS</button>
+        <p class="group-label">Fim de ano</p>
+        <button class="navbtn" data-nav="mural" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.7 4.6L18 9l-4.3 1.4L12 15l-1.7-4.6L6 9l4.3-1.4Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"/><path d="M5 16l.6 1.7L7.3 18.3l-1.7.6L5 20.6l-.6-1.7L2.7 18.3l1.7-.6Z"/></svg>Mural dos Sonhos 2027</button>
+        <button class="navbtn" data-nav="encerramentos" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4h-4"/></svg>Encerramentos</button>
+        <p class="group-label">Estudar</p>
+        <a class="navbtn" href="https://espacovithal.github.io/blog/" target="_blank" rel="noopener" style="text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Blog · Biblioteca de estudos</a>
         <p class="group-label">Você</p>
-        <button class="navbtn" data-nav="progresso" type="button">Meu progresso</button>
-        <button class="navbtn" data-nav="como-usar" type="button">Como usar</button>
-        <button class="navbtn" data-nav="feedback" type="button">Feedback</button>
-        <button class="navbtn" data-nav="privacidade" type="button">Privacidade</button>
+        <button class="navbtn" data-nav="progresso" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Meu progresso</button>
+        <button class="navbtn" data-nav="como-usar" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.5V14"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg>Como usar</button>
+        <button class="navbtn" data-nav="feedback" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 5.8-8.5 10.9-8.5 10.9Z"/></svg>Feedback</button>
+        <button class="navbtn" data-nav="privacidade" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Privacidade</button>
         <p class="side-credit">Espaço Vithal<br />autoconhecimento, meditação e regulação emocional</p>
       </aside>
 
@@ -300,6 +594,42 @@
           <section id="view-hoje" class="view">
             <h1 id="hoje-greeting">Olá</h1>
             <p class="muted" id="hoje-sub"></p>
+            <div class="statrow">
+              <span class="statchip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3-2 4.5-2 7a4.5 4.5 0 0 0 9 0c0-1.8-.8-3-1.8-4.2C16.4 7.3 15.5 8 14.5 8c.3-2-.7-4-2.5-5Z"/><path d="M7.6 10.6A6 6 0 1 0 18 15"/></svg><span id="hoje-streak">Comece hoje sua sequência</span></span>
+              <span class="statchip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="hoje-med-today">0 min meditados hoje</span></span>
+            </div>
+            <div class="season-card" id="season-card" hidden>
+              <svg class="lotus-bg" aria-hidden="true"><use href="#lotus"></use></svg>
+              <span class="tag">Fim de ano · novo ciclo</span>
+              <h2>Encerre 2026 leve.<br />Sonhe 2027 em cores.</h2>
+              <p>Monte seu <strong>Mural dos Sonhos 2027</strong> com fotos e palavras do que você quer realizar — e conclua o que está pendente, até aquela conversa difícil, para não carregar para o próximo ano o que já pode ser resolvido.</p>
+              <div class="season-actions">
+                <button class="btn" data-nav="mural" type="button">Montar meu mural 2027</button>
+                <button class="btn secondary" data-nav="encerramentos" type="button">Fazer meus encerramentos</button>
+              </div>
+              <p class="season-progress" id="season-progress" aria-live="polite"></p>
+            </div>
+            <div class="tiles">
+              <button class="tile" data-nav="meditar" type="button"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20c-4 0-7-2.2-8.5-5.5C6 14 8.5 15 10 17c-.6-3 .2-6.5 2-9 1.8 2.5 2.6 6 2 9 1.5-2 4-3 6.5-2.5C19 17.8 16 20 12 20Z"/></svg></span>Meditar agora<span class="sub">Respiração guiada ou timer</span></button>
+              <button class="tile" data-nav="tcc" type="button"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg></span>Registrar pensamento<span class="sub">TCC passo a passo</span></button>
+              <button class="tile" data-nav="diario" type="button"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Escrever no diário<span class="sub">Sua página de hoje</span></button>
+              <button class="tile sos-tile" data-nav="sos" type="button"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m5.6 5.6 3 3M15.4 15.4l3 3M18.4 5.6l-3 3M8.6 15.4l-3 3"/></svg></span>Estou mal agora<span class="sub">SOS: regulação rápida</span></button>
+            </div>
+            <div class="install-slot" data-install="hoje"></div>
+
+
+            <div class="card" style="border:1.5px solid var(--primary); background:linear-gradient(140deg, var(--surface) 55%, var(--primary-soft))">
+              <span class="tag">Blog Espaço Vithal</span>
+              <h2>Biblioteca de estudos</h2>
+              <p>A ciência por trás de cada técnica: artigos com <strong>referências bibliográficas</strong>, teoria, história e exemplos de como as práticas funcionam na vida real — para você confiar no caminho que está trilhando aqui.</p>
+              <div class="btnrow">
+                <a class="btn" href="https://espacovithal.github.io/blog/" target="_blank" rel="noopener">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+                  Abrir o Blog
+                </a>
+              </div>
+              <p class="small muted" style="margin:.55rem 0 0">Abre em nova aba — sua prática aqui continua salva neste aparelho.</p>
+            </div>
 
             <div class="card">
               <span class="tag">Meditação de hoje</span>
@@ -344,69 +674,153 @@
           <!-- ===== MEDITAR ===== -->
           <section id="view-meditar" class="view">
             <h1>Meditar</h1>
-            <p class="muted">Escolha uma respiração guiada ou uma meditação com timer. Ao encerrar, o tempo é somado ao seu progresso.</p>
+            <p class="muted">Escolha como respirar e por quanto tempo. Ao acabar, toca um sininho e a prática é <strong>salva automaticamente</strong> no seu progresso — inclusive se você encerrar antes.</p>
 
+            <div class="card">
+              <label class="flabel" style="margin-top:0">Por quanto tempo?</label>
+              <div class="chiprow" id="dur-chips" role="group" aria-label="Duração da prática">
+                <button class="chip" type="button" data-dur="1">1 min</button>
+                <button class="chip" type="button" data-dur="3">3 min</button>
+                <button class="chip sel" type="button" data-dur="5">5 min</button>
+                <button class="chip" type="button" data-dur="10">10 min</button>
+                <button class="chip" type="button" data-dur="15">15 min</button>
+                <button class="chip" type="button" data-dur="20">20 min</button>
+              </div>
+              <div class="breathstage">
+                <div class="ringwrap">
+                  <svg class="ring" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+                    <circle class="track" cx="100" cy="100" r="92"></circle>
+                    <circle class="prog" id="med-ring" cx="100" cy="100" r="92"></circle>
+                  </svg>
+                  <div class="breathcircle" id="breath-circle"><div class="inner">
+                    <div class="breathphase" id="breath-phase">Pronto?</div>
+                    <div class="breathcount" id="breath-count"></div>
+                  </div></div>
+                </div>
+                <p class="muted" id="breath-elapsed" style="margin-bottom:.2rem">Escolha a duração e toque em Iniciar.</p>
+                <div class="btnrow" style="justify-content:center">
+                  <button class="btn big" id="breath-start" type="button">Iniciar</button>
+                  <button class="btn ghost" id="breath-stop" type="button" disabled>Encerrar e salvar</button>
+                </div>
+                <div class="chiprow" style="justify-content:center">
+                  <button class="chip small sel" id="sound-toggle" type="button" aria-pressed="true">Sininho ao terminar: ligado</button>
+                </div>
+                <p class="small muted" id="breath-note" aria-live="polite"></p>
+              </div>
+
+              <div class="done-panel" id="med-done" hidden>
+                <div class="lotus-medal" aria-hidden="true"><svg><use href="#lotus"></use></svg></div>
+                <h2 id="med-done-title" style="margin-top:.7rem">Prática concluída</h2>
+                <p id="med-done-text"></p>
+                <label class="flabel" style="text-align:center">Como você está agora? <span class="muted">(opcional — entra no check-in de hoje)</span></label>
+                <div class="scale" id="med-mood" role="group" aria-label="Humor de 1 a 5 após a meditação"></div>
+                <p class="small muted" id="med-mood-status" aria-live="polite"></p>
+                <div class="btnrow" style="justify-content:center">
+                  <button class="btn" data-nav="progresso" type="button">Ver meu progresso</button>
+                  <button class="btn secondary" id="med-again" type="button">Meditar de novo</button>
+                  <button class="btn ghost" data-nav="hoje" type="button">Voltar ao Hoje</button>
+                </div>
+                <p class="small" style="margin:.8rem 0 0">Travou em algum lugar ou tem uma sugestão? <button type="button" data-nav="feedback" style="background:none;border:0;color:var(--primary);font-weight:700;text-decoration:underline;min-height:40px">Conte pra autora</button></p>
+              </div>
+            </div>
+            <h2 style="margin:1.2rem 0 .6rem">Escolha a respiração</h2>
             <div class="patternrow" id="pattern-row">
               <button class="patternbtn" data-pattern="box" type="button"><strong>Respiração em caixa</strong><span class="muted small">Inspire 4 · segure 4 · expire 4 · segure 4 — foco e calma</span></button>
               <button class="patternbtn" data-pattern="478" type="button"><strong>Respiração 4-7-8</strong><span class="muted small">Inspire 4 · segure 7 · expire 8 — boa para ansiedade e sono</span></button>
               <button class="patternbtn" data-pattern="coerente" type="button"><strong>Respiração coerente</strong><span class="muted small">Inspire 5 · expire 5 — equilíbrio do sistema nervoso</span></button>
-              <button class="patternbtn" data-pattern="livre" type="button"><strong>Meditação com timer</strong><span class="muted small">Silêncio com a meditação do dia como guia</span></button>
+              <button class="patternbtn" data-pattern="livre" type="button"><strong>Meditação com timer</strong><span class="muted small">Silêncio, com a meditação do dia como guia</span></button>
             </div>
 
-            <div class="card" style="margin-top:1rem">
-              <div id="timer-setup">
-                <label class="flabel" for="med-minutes">Duração da meditação com timer</label>
-                <select id="med-minutes">
-                  <option value="3">3 minutos</option>
-                  <option value="5" selected>5 minutos</option>
-                  <option value="10">10 minutos</option>
-                  <option value="15">15 minutos</option>
-                  <option value="20">20 minutos</option>
-                </select>
-              </div>
-              <div class="breathstage">
-                <div class="breathcircle" id="breath-circle"><div class="inner">
-                  <div class="breathphase" id="breath-phase">Pronto?</div>
-                  <div class="breathcount" id="breath-count"></div>
-                </div></div>
-                <p class="muted" id="breath-elapsed">Tempo de prática: 0:00</p>
-                <div class="progressbar" id="med-progress-wrap" hidden><div id="med-progress"></div></div>
-                <div class="btnrow" style="justify-content:center">
-                  <button class="btn" id="breath-start" type="button">Iniciar</button>
-                  <button class="btn ghost" id="breath-stop" type="button" disabled>Encerrar e salvar</button>
-                </div>
-                <p class="small muted" id="breath-note"></p>
-              </div>
-            </div>
           </section>
 
           <!-- ===== TCC ===== -->
           <section id="view-tcc" class="view">
             <h1>TCC — Registro de pensamentos</h1>
-            <p class="muted">A Terapia Cognitivo-Comportamental ensina a observar o pensamento automático, testar suas evidências e construir uma leitura mais equilibrada da situação.</p>
+            <p class="muted">Um pensamento difícil de cada vez, em 5 passinhos guiados. A TCC ensina a observar o pensamento automático, testar suas evidências e construir uma leitura mais equilibrada. Pode pular o que não fizer sentido — e o rascunho fica salvo neste aparelho enquanto você escreve.</p>
 
-            <div class="card">
-              <h2>Novo registro</h2>
-              <label class="flabel" for="th-situation">Situação — o que aconteceu?</label>
-              <textarea id="th-situation" placeholder="Ex.: recebi uma mensagem curta do meu chefe"></textarea>
-              <label class="flabel" for="th-thought">Pensamento automático — o que passou pela sua cabeça?</label>
-              <textarea id="th-thought" placeholder="Ex.: “Ele está bravo comigo, vou ser demitida.”"></textarea>
-              <label class="flabel" for="th-emotion">Emoção principal</label>
-              <input type="text" id="th-emotion" placeholder="Ex.: ansiedade, tristeza, raiva, vergonha…" maxlength="40" />
-              <label class="flabel">Intensidade da emoção antes: <span class="rangeval" id="th-before-val">70</span>/100</label>
-              <input type="range" id="th-before" min="0" max="100" value="70" />
-              <label class="flabel" for="th-for">Evidências a favor desse pensamento</label>
-              <textarea id="th-for" placeholder="Fatos concretos que apoiam o pensamento"></textarea>
-              <label class="flabel" for="th-against">Evidências contra — e explicações alternativas</label>
-              <textarea id="th-against" placeholder="Fatos que não combinam com o pensamento; outras leituras possíveis"></textarea>
-              <label class="flabel" for="th-balanced">Pensamento equilibrado — uma versão mais justa e realista</label>
-              <textarea id="th-balanced" placeholder="Ex.: “A mensagem foi curta, mas ele costuma escrever assim quando está ocupado. Não há sinal concreto de problema.”"></textarea>
-              <label class="flabel">Intensidade da emoção depois: <span class="rangeval" id="th-after-val">40</span>/100</label>
-              <input type="range" id="th-after" min="0" max="100" value="40" />
-              <div class="btnrow">
-                <button class="btn" id="th-save" type="button">Salvar registro</button>
+            <div class="card" id="wiz-card">
+              <div class="wiz-head">
+                <h2 style="margin:0">Novo registro</h2>
+                <span class="small muted" id="wiz-label">Passo 1 de 5 · Situação</span>
               </div>
-              <p class="small muted" id="th-status"></p>
+              <div class="wiz-bar" aria-hidden="true"><div id="wiz-fill"></div></div>
+              <div class="wiz-dots" id="wiz-dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+
+              <div class="wiz-step" data-step="1">
+                <h3>O que aconteceu?</h3>
+                <p class="muted small">Conte a situação como uma câmera filmaria: só os fatos, sem interpretação ainda.</p>
+                <div class="chiprow" id="th-situation-chips" role="group" aria-label="Área da situação">
+                  <button class="chip small" type="button" data-area="No trabalho, ">Trabalho</button>
+                  <button class="chip small" type="button" data-area="Em família, ">Família</button>
+                  <button class="chip small" type="button" data-area="No relacionamento, ">Relacionamento</button>
+                  <button class="chip small" type="button" data-area="Com dinheiro, ">Dinheiro</button>
+                  <button class="chip small" type="button" data-area="Com minha saúde, ">Saúde</button>
+                  <button class="chip small" type="button" data-area="Nos estudos, ">Estudos</button>
+                </div>
+                <label class="flabel" for="th-situation">Situação</label>
+                <textarea id="th-situation" placeholder="Ex.: recebi uma mensagem curta do meu chefe"></textarea>
+              </div>
+
+              <div class="wiz-step" data-step="2" hidden>
+                <h3>O que passou pela sua cabeça?</h3>
+                <p class="muted small">O pensamento automático, do jeitinho que ele veio — sem censurar.</p>
+                <label class="flabel" for="th-thought">Pensamento automático</label>
+                <textarea id="th-thought" placeholder="Ex.: “Ele está bravo comigo, vou ser demitida.”"></textarea>
+                <label class="flabel">Ele se parece com alguma armadilha do pensamento? <span class="muted">(opcional)</span></label>
+                <div class="chiprow" id="th-distortions" role="group" aria-label="Distorção cognitiva"></div>
+                <p class="small muted" id="th-distortion-hint" aria-live="polite"></p>
+                <label class="flabel">Qual emoção veio junto?</label>
+                <div class="chiprow" id="th-emotion-chips" role="group" aria-label="Emoção principal">
+                  <button class="chip small" type="button" data-emotion="Ansiedade">Ansiedade</button>
+                  <button class="chip small" type="button" data-emotion="Tristeza">Tristeza</button>
+                  <button class="chip small" type="button" data-emotion="Raiva">Raiva</button>
+                  <button class="chip small" type="button" data-emotion="Vergonha">Vergonha</button>
+                  <button class="chip small" type="button" data-emotion="Culpa">Culpa</button>
+                  <button class="chip small" type="button" data-emotion="Medo">Medo</button>
+                  <button class="chip small" type="button" data-emotion="Frustração">Frustração</button>
+                  <button class="chip small" type="button" data-emotion="Solidão">Solidão</button>
+                </div>
+                <label class="flabel" for="th-emotion">Emoção principal <span class="muted">(toque acima ou escreva)</span></label>
+                <input type="text" id="th-emotion" placeholder="Ex.: ansiedade" maxlength="40" />
+                <label class="flabel">Quão forte ela está agora? <span class="rangeval" id="th-before-val">70</span>/100 · <span id="th-before-word">forte</span></label>
+                <input type="range" id="th-before" min="0" max="100" value="70" aria-label="Intensidade da emoção antes, de 0 a 100" />
+                <div class="meter" aria-hidden="true"><div id="th-before-meter"></div></div>
+              </div>
+
+              <div class="wiz-step" data-step="3" hidden>
+                <h3>Vamos testar esse pensamento</h3>
+                <p class="muted small">Pensamento não é fato: é hipótese. O que sustenta — e o que enfraquece — essa hipótese?</p>
+                <label class="flabel" for="th-for">Evidências a favor <span class="muted">— fatos concretos que apoiam o pensamento</span></label>
+                <textarea id="th-for" placeholder="Só fatos observáveis, não sensações"></textarea>
+                <label class="flabel" for="th-against">Evidências contra e outras leituras <span class="muted">— o que não combina? Como outra pessoa veria?</span></label>
+                <textarea id="th-against" placeholder="Fatos que não combinam com o pensamento; explicações alternativas"></textarea>
+              </div>
+
+              <div class="wiz-step" data-step="4" hidden>
+                <h3>Uma leitura mais justa</h3>
+                <p class="muted small">Nem o pior cenário, nem positividade forçada: a versão que você diria a uma amiga querida.</p>
+                <label class="flabel" for="th-balanced">Pensamento equilibrado</label>
+                <textarea id="th-balanced" placeholder="Ex.: “A mensagem foi curta, mas ele costuma escrever assim quando está ocupado. Não há sinal concreto de problema.”"></textarea>
+                <label class="flabel">E a emoção agora, depois de olhar de novo? <span class="rangeval" id="th-after-val">40</span>/100 · <span id="th-after-word">moderada</span></label>
+                <input type="range" id="th-after" min="0" max="100" value="40" aria-label="Intensidade da emoção depois, de 0 a 100" />
+                <div class="meter" aria-hidden="true"><div id="th-after-meter"></div></div>
+                <div><span class="delta-badge" id="th-delta" aria-live="polite"></span></div>
+              </div>
+
+              <div class="wiz-step" data-step="5" hidden>
+                <h3>Confira e guarde</h3>
+                <p class="muted small">É assim que o registro vai ficar no seu histórico, só neste aparelho.</p>
+                <div class="summary-box" id="wiz-summary"></div>
+                <div class="btnrow">
+                  <button class="btn big block" id="th-save" type="button">Salvar registro</button>
+                </div>
+              </div>
+
+              <div class="wiz-nav">
+                <button class="btn ghost" id="wiz-back" type="button" hidden>← Voltar</button>
+                <button class="btn" id="wiz-next" type="button">Continuar →</button>
+              </div>
+              <p class="small muted" id="th-status" aria-live="polite" style="margin-top:.6rem"></p>
             </div>
 
             <div class="card">
@@ -555,6 +969,7 @@
             </div>
             <div class="card">
               <h2>Sua semana</h2>
+              <div class="weekdots" id="pg-weekdots" aria-label="Dias ativos nos últimos 7 dias"></div>
               <p id="pg-week" style="margin-bottom:0"></p>
             </div>
           </section>
@@ -571,10 +986,21 @@
                 <li><strong>Diário</strong> — páginas livres, salvas por data, com opção de baixar tudo em PDF. Seu histórico completo pode ser baixado em PDF ou documento do Word, na seção Privacidade.</li>
                 <li><strong>Manejos</strong> — protocolos passo a passo para ansiedade e pânico, ruminação, insônia, procrastinação, baixa autoestima, tristeza e sobrecarga.</li>
                 <li><strong>SOS</strong> — aterramento 5-4-3-2-1 e saídas rápidas para momentos difíceis.</li>
+                <li><strong>Mural dos Sonhos 2027</strong> — junte fotos e palavras do que você quer realizar, gere a imagem do mural e imprima para deixar à vista.</li>
+                <li><strong>Encerramentos</strong> — liste o que está pendente, prepare a conversa difícil e feche o ciclo com um ritual simples antes do novo ano.</li>
                 <li><strong>Progresso</strong> — sequência de dias, minutos meditados e o gráfico do seu humor.</li>
               </ol>
               <p class="muted" style="margin-bottom:0">Tudo salva automaticamente neste aparelho enquanto você usa. Este espaço é um apoio de autoconhecimento e não substitui psicoterapia ou acompanhamento médico.</p>
             </div>
+            <div class="card" style="border:1.5px solid var(--primary); background:linear-gradient(140deg, var(--surface) 55%, var(--primary-soft))">
+              <span class="tag">Blog Espaço Vithal</span>
+              <h2>Biblioteca de estudos — a ciência por trás de cada técnica</h2>
+              <p>Quer entender de onde vem cada prática daqui? No Blog você encontra artigos com referências bibliográficas, teoria, história, autores e exemplos que mostram os resultados — leitura calma, para estudar no seu ritmo.</p>
+              <div class="btnrow">
+                <a class="btn" href="https://espacovithal.github.io/blog/" target="_blank" rel="noopener">Abrir o Blog em nova aba</a>
+              </div>
+            </div>
+            <div class="install-slot" data-install="como-usar"></div>
             <div class="privacybox">
               <strong>Privacidade em uma frase</strong>
               Seus registros ficam só no seu aparelho — sem conta, sem servidor, sem rastreamento. Veja a seção Privacidade para o texto completo e para apagar seus dados.
@@ -588,9 +1014,9 @@
           <!-- ===== FEEDBACK ===== -->
           <section id="view-feedback" class="view">
             <h1>Feedback</h1>
-            <p class="muted">Sua opinião ajuda a melhorar este espaço. O feedback é <strong>opcional</strong>: você pode <strong>salvar aqui mesmo, no aplicativo, neste aparelho</strong> — sem e-mail e sem conta — para reler, copiar ou apagar quando quiser. Se preferir que ele chegue à autora, toque em <strong>“Enviar pra autora no WhatsApp”</strong>: abre o seu WhatsApp com a mensagem já pronta, você só aperta enviar e ela vai <strong>direto pra autora</strong>. Nesse envio, o número dela fica visível pra você, e o seu número fica visível pra ela, como em qualquer conversa de WhatsApp.</p>
+            <p class="muted">Sua opinião ajuda a melhorar este espaço. Para ela <strong>chegar à autora</strong>, envie pelo WhatsApp — é o botão verde aqui embaixo. Salvar no aplicativo guarda o texto <strong>só neste aparelho</strong> e não chega até ela.</p>
             <div class="card">
-              <label class="flabel">Como está sendo sua experiência?</label>
+              <label class="flabel" style="margin-top:0">Como está sendo sua experiência?</label>
               <div class="scale" id="fb-rating" role="group" aria-label="Nota de 1 a 5"></div>
               <label class="flabel">Tipo de feedback</label>
               <div class="typerow" id="fb-type" role="group" aria-label="Tipo de feedback">
@@ -598,19 +1024,20 @@
                 <button type="button" data-fb-type="Sugestão" aria-pressed="true" class="sel">Sugestão</button>
                 <button type="button" data-fb-type="Reclamação" aria-pressed="false">Reclamação</button>
               </div>
-              <label class="flabel" for="fb-text">O que está funcionando? O que poderia melhorar?</label>
+              <label class="flabel" for="fb-text">O que está funcionando? Onde você travou? O que poderia melhorar?</label>
               <textarea id="fb-text" placeholder="Conte aqui, com suas palavras"></textarea>
               <div class="btnrow">
-                <button class="btn" id="fb-save" type="button">Salvar no aplicativo</button>
-                <button class="btn ghost" id="fb-copy" type="button">Copiar o texto</button>
-              </div>
-              <div class="btnrow">
-                <a class="btn whatsapp block" id="fb-whatsapp" href="#" target="_blank" rel="noopener">
+                <a class="btn whatsapp big block" id="fb-whatsapp" href="#" target="_blank" rel="noopener">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
                   Enviar pra autora no WhatsApp
                 </a>
               </div>
-              <p class="small muted" id="fb-status"></p>
+              <p class="small muted" style="margin:.45rem 0 0">Abre o seu WhatsApp com a mensagem pronta — você só aperta enviar. Como em qualquer conversa, o número dela fica visível pra você e o seu, pra ela.</p>
+              <div class="btnrow">
+                <button class="btn ghost" id="fb-save" type="button">Salvar só neste aparelho</button>
+                <button class="btn ghost" id="fb-copy" type="button">Copiar o texto</button>
+              </div>
+              <p class="small muted" id="fb-status" aria-live="polite"></p>
               <hr class="divider" />
               <h2>Feedbacks salvos neste aparelho</h2>
               <div id="fb-list"><p class="muted">Nenhum feedback salvo ainda.</p></div>
@@ -622,7 +1049,7 @@
             <h1>Privacidade</h1>
             <div class="card">
               <h2>Onde ficam os seus dados</h2>
-              <p>Tudo o que você escreve neste espaço — check-ins, diário, registros de pensamentos, técnicas e progresso — fica salvo <strong>somente no armazenamento local do navegador, no seu próprio aparelho</strong>.</p>
+              <p>Tudo o que você escreve neste espaço — check-ins, diário, registros de pensamentos, técnicas, progresso, seus encerramentos e o Mural dos Sonhos 2027, <strong>inclusive as fotos que você adiciona ao mural</strong> (comprimidas para caber) — fica salvo <strong>somente no armazenamento local do navegador, no seu próprio aparelho</strong>. As fotos não são enviadas para lugar nenhum; a imagem gerada do mural é criada no seu aparelho, para você baixar e imprimir se quiser.</p>
               <p><strong>Não há servidor</strong> recebendo suas informações. Não há conta, nem login, nem senha. Não há rastreamento, nem coleta de dados, nem estatísticas de uso. A autora deste espaço <strong>não tem acesso</strong> ao que você registra: ela não vê seus textos, seu humor, nem sabe que você usa o app.</p>
               <h2 style="margin-top:1.2rem">Seu histórico fica aqui</h2>
               <p>Todo o seu histórico — check-ins, diário, registros, técnicas, meditações e também o feedback salvo — fica <strong>no próprio aplicativo, neste aparelho</strong>, de forma simples. Nada pede seu e-mail e nada é enviado automaticamente: a única exceção é o botão de WhatsApp na tela de Feedback, que só envia a mensagem que você escreveu se você tocar nele e confirmar o envio no seu WhatsApp. Você pode reler tudo aqui dentro quando quiser.</p>
@@ -647,16 +1074,187 @@
             </div>
           </section>
 
+          <!-- ===== MURAL DOS SONHOS 2027 ===== -->
+          <section id="view-mural" class="view">
+            <h1>Mural dos Sonhos 2027</h1>
+            <p class="muted">O que você quer realizar em 2027? Junte fotos do seu aparelho e palavras suas, monte o mural do seu jeito e, quando ele estiver com a sua cara, gere a imagem para imprimir e deixar à vista. Tudo fica <strong>só neste aparelho</strong>.</p>
+
+            <div class="card">
+              <label class="flabel" style="margin-top:0" for="dream-title">Título do mural</label>
+              <input type="text" id="dream-title" maxlength="48" placeholder="Ex.: Meu 2027" autocomplete="off" />
+              <label class="flabel" for="dream-word">Sua palavra para 2027 <span class="muted">(uma só, para te guiar)</span></label>
+              <input type="text" id="dream-word" maxlength="30" placeholder="Ex.: fluxo, coragem, presença…" autocomplete="off" />
+              <label class="flabel">Clima do mural</label>
+              <div class="swatchrow" id="dream-themes" role="group" aria-label="Tema do mural">
+                <button class="swatch sel" type="button" data-theme="aqua" aria-pressed="true"><span class="dot3" style="background:linear-gradient(135deg,#DFF5F5,#85CED1)"></span>Aqua Splash</button>
+                <button class="swatch" type="button" data-theme="amanhecer" aria-pressed="false"><span class="dot3" style="background:linear-gradient(135deg,#FDEBD7,#E0956B)"></span>Amanhecer</button>
+                <button class="swatch" type="button" data-theme="noite" aria-pressed="false"><span class="dot3" style="background:linear-gradient(135deg,#17454D,#071E22)"></span>Noite serena</button>
+              </div>
+              <hr class="divider" />
+              <h2 style="font-size:1.15rem">Adicionar ao mural</h2>
+              <div class="btnrow" style="margin-top:0">
+                <button class="btn" id="dream-add-photo" type="button">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m4 18 5-5 3 3 4-4 4 4"/></svg>
+                  Adicionar fotos do aparelho
+                </button>
+                <input type="file" id="dream-file" accept="image/*" multiple hidden />
+              </div>
+              <p class="small muted">As fotos são comprimidas automaticamente para caberem aqui, sem sair do seu aparelho. Até 12 cartões no mural.</p>
+              <label class="flabel" for="dream-text">Ou escreva um sonho</label>
+              <input type="text" id="dream-text" maxlength="90" placeholder="Ex.: Viajar com quem eu amo" autocomplete="off" />
+              <div class="chiprow" id="dream-cats" role="group" aria-label="Área do sonho"></div>
+              <div class="btnrow">
+                <button class="btn secondary" id="dream-add-text" type="button">Colocar no mural</button>
+              </div>
+              <p class="small muted" id="dream-status" aria-live="polite"></p>
+              <label class="flabel">Precisa de inspiração? <span class="muted">Toque para começar — e edite do seu jeito:</span></label>
+              <div class="chiprow" id="dream-ideas" role="group" aria-label="Ideias para começar"></div>
+            </div>
+
+            <div class="dream-board" id="dream-board" aria-label="Prévia do seu mural dos sonhos">
+              <div class="board-head">
+                <svg class="lotus-mini" aria-hidden="true"><use href="#lotus"></use></svg>
+                <p class="board-title" id="board-title">Meu 2027</p>
+                <p class="board-word" id="board-word" hidden></p>
+              </div>
+              <div class="dream-grid" id="dream-grid"></div>
+              <p class="board-foot">ESPAÇO VITHAL · 2027</p>
+            </div>
+            <p class="small muted">Nas fotos, toque na legenda para escrever o que aquela imagem significa para você. Use as setinhas para reorganizar o mural.</p>
+
+            <div class="gen-panel" id="dream-gen-panel" hidden>
+              <h2>Quer gerar a imagem do seu mural?</h2>
+              <p>Geramos um PNG em tamanho de folha A4, prontinho para <strong>imprimir e deixar à vista</strong> — na parede, na geladeira, dentro da agenda. Ver seus sonhos todos os dias ajuda a lembrar para onde você está indo.</p>
+              <div class="btnrow">
+                <button class="btn big" id="dream-generate" type="button">Sim, gerar minha imagem</button>
+                <button class="btn ghost" id="dream-gen-later" type="button">Ainda não, quero montar mais</button>
+              </div>
+              <div id="dream-gen-result" hidden>
+                <img class="gen-preview" id="dream-gen-img" alt="Imagem gerada do seu Mural dos Sonhos 2027" />
+                <div class="btnrow" style="justify-content:center">
+                  <a class="btn big" id="dream-download" href="#" download="mural-dos-sonhos-2027.png">Baixar a imagem (PNG)</a>
+                  <button class="btn secondary" id="dream-share" type="button" hidden>Compartilhar</button>
+                </div>
+                <p style="margin:.8rem 0 0"><strong>Para imprimir:</strong> baixe a imagem e imprima em casa ou numa papelaria, em folha A4 colorida. Depois, cole num lugar que você veja todo dia — é o seu 2027 te chamando, com carinho.</p>
+              </div>
+              <p class="small muted" id="dream-gen-status" aria-live="polite" style="margin-top:.6rem"></p>
+            </div>
+
+            <div class="card">
+              <h2>Antes de sonhar, encerre</h2>
+              <p style="margin-bottom:.6rem">Sonho novo pede espaço. Se há algo pendente de 2026 pesando — uma tarefa, uma decisão, uma conversa — passe pelos Encerramentos e abra o ciclo mais leve.</p>
+              <button class="btn secondary" data-nav="encerramentos" type="button">Ir para os Encerramentos</button>
+            </div>
+          </section>
+
+          <!-- ===== ENCERRAMENTOS ===== -->
+          <section id="view-encerramentos" class="view">
+            <h1>Encerramentos</h1>
+            <p class="muted">Um espaço guiado para concluir o que está pendente antes do novo ciclo — inclusive aquela conversa difícil. A ideia não é resolver a vida inteira: é <strong>não carregar para 2027 o que já pode ser resolvido agora</strong>, e escolher de propósito o que fica para depois.</p>
+
+            <div class="card">
+              <span class="tag">Passo 1 · Esvazie a cabeça</span>
+              <h2>O que está pendente?</h2>
+              <p class="muted small">Liste tudo o que vem à mente, sem julgar: tarefas, decisões, conversas, papéis, perdões. Depois, marque o que dá para resolver agora.</p>
+              <label class="flabel" for="pend-text">Uma pendência de cada vez</label>
+              <input type="text" id="pend-text" maxlength="120" placeholder="Ex.: conversar com minha mãe sobre limites" autocomplete="off" />
+              <div class="chiprow" id="pend-types" role="group" aria-label="Tipo de pendência"></div>
+              <div class="btnrow">
+                <button class="btn" id="pend-add" type="button">Adicionar à lista</button>
+              </div>
+              <div class="progressbar" aria-hidden="true"><div id="pend-bar"></div></div>
+              <p class="small muted" id="pend-progress" aria-live="polite"></p>
+              <div id="pend-list"></div>
+            </div>
+
+            <div class="card">
+              <span class="tag">Passo 2 · A conversa difícil</span>
+              <h2>Prepare o que dizer</h2>
+              <p class="muted small">Um roteiro acolhedor, no espírito da comunicação não-violenta: fato, sentimento, necessidade e pedido — sem acusação, sem rodeio. Escreva do seu jeito; a gente monta a abertura para você ensaiar.</p>
+              <label class="flabel" for="talk-who">Com quem é a conversa?</label>
+              <input type="text" id="talk-who" maxlength="60" placeholder="Ex.: minha mãe, meu chefe, uma amiga…" autocomplete="off" />
+              <label class="flabel" for="talk-fact">O fato, sem interpretação <span class="muted">— o que aconteceu, como uma câmera filmaria</span></label>
+              <textarea id="talk-fact" placeholder="Ex.: quando minhas coisas são mexidas sem me perguntarem"></textarea>
+              <label class="flabel">Como você se sente?</label>
+              <div class="chiprow" id="talk-feelings" role="group" aria-label="Sentimento"></div>
+              <label class="flabel" for="talk-feeling">Sentimento <span class="muted">(toque acima ou escreva)</span></label>
+              <input type="text" id="talk-feeling" maxlength="50" placeholder="Ex.: invadida e triste" autocomplete="off" />
+              <label class="flabel" for="talk-need">Do que você precisa?</label>
+              <input type="text" id="talk-need" maxlength="90" placeholder="Ex.: ter meu espaço respeitado" autocomplete="off" />
+              <label class="flabel" for="talk-ask">Seu pedido concreto <span class="muted">— pequeno, claro e possível</span></label>
+              <textarea id="talk-ask" placeholder="Ex.: você toparia me perguntar antes de mexer nas minhas coisas?"></textarea>
+              <div class="btnrow">
+                <button class="btn" id="talk-build" type="button">Montar meu roteiro</button>
+              </div>
+              <div id="talk-script-wrap" hidden>
+                <div class="script-box" style="margin-top:.8rem">
+                  <p style="margin-bottom:0" id="talk-script"></p>
+                </div>
+                <ol class="steps-num" style="margin-top:.8rem">
+                  <li><strong>Escolha a hora:</strong> um momento calmo, sem plateia e sem pressa — não no meio de uma briga.</li>
+                  <li><strong>Fale de você:</strong> “eu sinto”, “eu preciso” abre portas que “você sempre” fecha.</li>
+                  <li><strong>Escute de verdade:</strong> deixe a pessoa responder sem interromper; repetir o que entendeu ajuda.</li>
+                  <li><strong>Encerre com decisão:</strong> combinem um próximo passo concreto — ou reconheçam, com respeito, que aquilo se encerra aqui.</li>
+                </ol>
+                <div class="btnrow">
+                  <button class="btn secondary" id="talk-copy" type="button">Copiar o roteiro</button>
+                </div>
+              </div>
+              <p class="small muted" id="talk-status" aria-live="polite"></p>
+              <hr class="divider" />
+              <h3>Depois da conversa, registre a decisão</h3>
+              <label class="flabel" for="talk-decision">Como ficou? O que foi decidido ou encerrado?</label>
+              <textarea id="talk-decision" placeholder="Ex.: conversamos, combinamos X. Sinto que posso soltar isso e entrar em 2027 mais leve."></textarea>
+              <div class="btnrow">
+                <button class="btn secondary" id="talk-register" type="button">Registrar este encerramento</button>
+              </div>
+              <div id="closure-log"></div>
+            </div>
+
+            <div class="card">
+              <span class="tag">Passo 3 · Ritual de fechamento</span>
+              <h2>Feche o ciclo, abra o novo</h2>
+              <p class="muted small">Reserve uns minutos tranquilos. Vá marcando cada passo, no seu ritmo — sem pressa e sem cobrança de “sentir certo”.</p>
+              <div id="ritual-steps"></div>
+              <label class="flabel">Três coisas pelas quais você agradece neste ano</label>
+              <input type="text" id="ritual-grat1" maxlength="90" placeholder="1. …" autocomplete="off" style="margin-bottom:.5rem" />
+              <input type="text" id="ritual-grat2" maxlength="90" placeholder="2. …" autocomplete="off" style="margin-bottom:.5rem" />
+              <input type="text" id="ritual-grat3" maxlength="90" placeholder="3. …" autocomplete="off" />
+              <label class="flabel" for="ritual-leave">O que você deixa em 2026?</label>
+              <textarea id="ritual-leave" placeholder="Um hábito, uma mágoa, uma cobrança… nomeie para poder soltar"></textarea>
+              <label class="flabel" for="ritual-take">O que você leva para 2027?</label>
+              <textarea id="ritual-take" placeholder="Um aprendizado, uma força, um desejo que continua…"></textarea>
+              <label class="flabel" for="ritual-phrase">Sua frase de abertura do novo ciclo</label>
+              <input type="text" id="ritual-phrase" maxlength="120" placeholder="Ex.: Em 2027, eu me movo com leveza e verdade." autocomplete="off" />
+              <div class="btnrow">
+                <button class="btn big block" id="ritual-close" type="button">Encerrar o ciclo e abrir 2027</button>
+              </div>
+              <div class="done-panel" id="ritual-done" hidden>
+                <div class="lotus-medal" aria-hidden="true"><svg><use href="#lotus"></use></svg></div>
+                <h2 style="margin-top:.7rem" id="ritual-done-title">Ciclo encerrado</h2>
+                <p id="ritual-done-text"></p>
+                <div class="btnrow" style="justify-content:center">
+                  <button class="btn" data-nav="mural" type="button">Agora, montar meu Mural 2027</button>
+                  <button class="btn ghost" data-nav="hoje" type="button">Voltar ao Hoje</button>
+                </div>
+              </div>
+              <p class="small muted" style="margin-top:.8rem">Este é um ritual de autoconhecimento — um marco simbólico seu, para você. Ele não promete curas nem resolve sozinho o que pede conversa, tempo ou ajuda profissional. Se algo aqui pesar demais, o SOS e um profissional de confiança são bons próximos passos.</p>
+            </div>
+          </section>
+
           <!-- ===== MAIS ===== -->
           <section id="view-mais" class="view">
             <h1>Mais</h1>
             <div class="maisgrid">
+              <button data-nav="mural" type="button">Mural dos Sonhos 2027<span class="sub">Fotos e palavras do seu próximo ano</span></button>
+              <button data-nav="encerramentos" type="button">Encerramentos<span class="sub">Conclua o pendente e abra o novo ciclo</span></button>
+              <a href="https://espacovithal.github.io/blog/" target="_blank" rel="noopener" style="text-decoration:none">Blog · Biblioteca de estudos<span class="sub">A ciência por trás de cada técnica</span></a>
               <button data-nav="tecnicas" type="button">Técnicas<span class="sub">Experimentos, ativação e exposição</span></button>
               <button data-nav="manejos" type="button">Manejos<span class="sub">Protocolos passo a passo</span></button>
               <button data-nav="sos" type="button">SOS<span class="sub">Regulação rápida para momentos difíceis</span></button>
               <button data-nav="progresso" type="button">Meu progresso<span class="sub">Sequência, meditação e humor</span></button>
               <button data-nav="como-usar" type="button">Como usar<span class="sub">Instruções de cada área</span></button>
-              <button data-nav="feedback" type="button">Feedback<span class="sub">Sua opinião, salva aqui no app</span></button>
+              <button data-nav="feedback" type="button">Feedback<span class="sub">Conte pra autora pelo WhatsApp</span></button>
               <button data-nav="privacidade" type="button">Privacidade<span class="sub">Seus dados, suas regras</span></button>
               <button data-nav="hoje" type="button">Voltar ao Hoje<span class="sub">Meditação, reflexão e check-in</span></button>
             </div>
@@ -669,12 +1267,12 @@
 
     <!-- bottom nav (mobile) -->
     <nav class="bottomnav" id="bottomnav" hidden aria-label="Navegação">
-      <button data-nav="hoje" type="button">Hoje</button>
-      <button data-nav="meditar" type="button">Meditar</button>
-      <button data-nav="tcc" type="button">TCC</button>
-      <button data-nav="diario" type="button">Diário</button>
-      <button data-nav="sos" type="button" class="sosb">SOS</button>
-      <button data-nav="mais" type="button">Mais</button>
+      <button data-nav="hoje" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Hoje</span></button>
+      <button data-nav="meditar" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20c-4 0-7-2.2-8.5-5.5C6 14 8.5 15 10 17c-.6-3 .2-6.5 2-9 1.8 2.5 2.6 6 2 9 1.5-2 4-3 6.5-2.5C19 17.8 16 20 12 20Z"/></svg><span>Meditar</span></button>
+      <button data-nav="tcc" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg><span>TCC</span></button>
+      <button data-nav="diario" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span>Diário</span></button>
+      <button data-nav="sos" type="button" class="sosb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m5.6 5.6 3 3M15.4 15.4l3 3M18.4 5.6l-3 3M8.6 15.4l-3 3"/></svg><span>SOS</span></button>
+      <button data-nav="mais" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg><span>Mais</span></button>
     </nav>
 
     <script>
@@ -807,16 +1405,40 @@
     try { localStorage.setItem("__t", "1"); localStorage.removeItem("__t"); } catch (e) { storeOK = false; }
     function blankState(){
       return { welcomed:false, name:"", checkins:{}, meditations:[], thoughts:[], experiments:[],
-               activation:[], exposure:[], diary:[], feedback:{rating:0, text:"", type:"Sugestão"}, feedbacks:[] };
+               activation:[], exposure:[], diary:[], feedback:{rating:0, text:"", type:"Sugestão"}, feedbacks:[],
+               installHintDismissed:false, thoughtDraft:null,
+               dream:{ title:"Meu 2027", word:"", theme:"aqua", items:[] },
+               closures:{ pendings:[], log:[],
+                 talk:{ who:"", fact:"", feeling:"", need:"", ask:"", decision:"" },
+                 ritual:{ checks:[false,false,false,false,false], grat:["","",""], leave:"", take:"", phrase:"", closedAt:"" } } };
     }
     var S = blankState();
     if (storeOK) {
       try { var raw = localStorage.getItem(KEY); if (raw) { var parsed = JSON.parse(raw); if (parsed && typeof parsed === "object") S = Object.assign(blankState(), parsed); } } catch (e) {}
     }
+    /* garante os campos de fim de ano em registros antigos, sem tocar no resto */
+    (function normalizeYearEnd(){
+      var b = blankState();
+      if (!S.dream || typeof S.dream !== "object") S.dream = b.dream;
+      S.dream = Object.assign(b.dream, S.dream);
+      if (!Array.isArray(S.dream.items)) S.dream.items = [];
+      if (!S.closures || typeof S.closures !== "object") S.closures = b.closures;
+      S.closures = Object.assign(b.closures, S.closures);
+      if (!Array.isArray(S.closures.pendings)) S.closures.pendings = [];
+      if (!Array.isArray(S.closures.log)) S.closures.log = [];
+      S.closures.talk = Object.assign(b.closures.talk, S.closures.talk || {});
+      S.closures.ritual = Object.assign(b.closures.ritual, S.closures.ritual || {});
+      if (!Array.isArray(S.closures.ritual.checks)) S.closures.ritual.checks = b.closures.ritual.checks;
+      if (!Array.isArray(S.closures.ritual.grat)) S.closures.ritual.grat = ["", "", ""];
+    })();
     function save(){
-      if (storeOK) { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+      var ok = true;
+      if (storeOK) { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { ok = false; } }
       var el = document.getElementById("saved-text");
-      if (el) el.textContent = storeOK ? "Salvo automaticamente neste aparelho" : "Navegador não permitiu salvar — anotações valem só nesta sessão";
+      if (el) el.textContent = !storeOK ? "Navegador não permitiu salvar — anotações valem só nesta sessão"
+        : ok ? "Salvo automaticamente neste aparelho"
+        : "Espaço de armazenamento cheio neste aparelho — baixe seu histórico e apague fotos antigas do mural";
+      return ok;
     }
     function $(id){ return document.getElementById(id); }
     function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
@@ -825,6 +1447,14 @@
     function fmtDate(k){ var p = k.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
     function dayIndex(arr){ var now = new Date(); var start = new Date(now.getFullYear(), 0, 0); return Math.floor((now - start) / 86400000) % arr.length; }
     function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+    function fmtMin(v){ v = Math.round((v || 0) * 10) / 10; return String(v).replace(".", ","); }
+    var toastTimer = null;
+    function showToast(msg){
+      var t = $("toast"); if (!t) return;
+      t.textContent = msg; t.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3600);
+    }
 
     /* ================= navegação ================= */
     var MAIN_VIEWS = ["hoje", "meditar", "tcc", "diario"];
@@ -844,7 +1474,7 @@
     }
     document.addEventListener("click", function(e){
       var t = e.target.closest("[data-nav]");
-      if (t) { stopBreath(false); go(t.getAttribute("data-nav")); }
+      if (t) { stopBreath(true); go(t.getAttribute("data-nav")); }
     });
 
     /* ================= boas-vindas ================= */
@@ -852,14 +1482,66 @@
       $("view-welcome").classList.remove("on");
       $("app").hidden = false;
       $("bottomnav").hidden = false;
-      renderHoje(); renderThoughts(); renderExperiments(); renderActivation(); renderExposure(); renderDiary(); buildScales(); renderFeedbacks();
+      renderHoje(); renderThoughts(); renderExperiments(); renderActivation(); renderExposure(); renderDiary(); buildScales(); renderFeedbacks(); renderInstallSlots(); renderDream(); renderClosures();
       go("hoje");
     }
-    $("w-start").addEventListener("click", function(){
+    function startApp(){
       S.name = $("w-name").value.trim();
       S.welcomed = true;
       save();
+      $("welcome-cta").classList.remove("show");
       enterApp();
+    }
+    $("w-start").addEventListener("click", startApp);
+    $("w-start-2").addEventListener("click", startApp);
+    $("w-name").addEventListener("keydown", function(e){ if (e.key === "Enter") startApp(); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function(entries){
+        var e = entries[0];
+        $("welcome-cta").classList.toggle("show", !e.isIntersecting && !S.welcomed);
+      }, { threshold: 0.4 }).observe($("w-start"));
+    }
+
+    /* ================= adicionar à tela inicial ================= */
+    var deferredInstall = null;
+    function isStandalone(){
+      return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+    }
+    function installCardHTML(kind){
+      if (isStandalone()) {
+        return kind === "hoje" ? "" :
+          "<div class='card install-card'><h2>Você já está usando como aplicativo</h2>" +
+          "<p style='margin-bottom:0'>O Espaço Vithal já está na sua tela inicial — é só tocar no ícone para voltar quando quiser.</p></div>";
+      }
+      var dismiss = kind === "hoje" ? "<button class='dismiss' type='button' data-install-dismiss aria-label='Dispensar este aviso'>×</button>" : "";
+      var btn = deferredInstall ? "<div class='btnrow'><button class='btn' type='button' data-install-btn>Adicionar à tela inicial</button></div>" : "";
+      return "<div class='card install-card'>" + dismiss +
+        "<span class='tag'>Leve o Espaço com você</span>" +
+        "<h2>Coloque na tela inicial do celular</h2>" +
+        "<p>Sem baixar nada da loja: o Espaço Vithal vira um ícone na sua tela, como um aplicativo, e abre direto na sua prática.</p>" + btn +
+        "<details><summary>Ver o passo a passo</summary>" +
+        "<p style='margin-top:.5rem'><strong>Android (Chrome):</strong> toque no menu <strong>⋮</strong> do navegador e escolha <strong>“Adicionar à tela inicial”</strong> ou <strong>“Instalar aplicativo”</strong>. Confirme em “Adicionar”.</p>" +
+        "<p style='margin-bottom:0'><strong>iPhone (Safari):</strong> toque em <strong>Compartilhar</strong> (o quadradinho com a seta para cima), role e escolha <strong>“Adicionar à Tela de Início”</strong>. Confirme em “Adicionar”.</p>" +
+        "</details></div>";
+    }
+    function renderInstallSlots(){
+      var slots = document.querySelectorAll(".install-slot");
+      for (var i = 0; i < slots.length; i++) {
+        var kind = slots[i].getAttribute("data-install");
+        slots[i].innerHTML = (kind === "hoje" && S.installHintDismissed) ? "" : installCardHTML(kind);
+      }
+    }
+    window.addEventListener("beforeinstallprompt", function(e){
+      e.preventDefault(); deferredInstall = e; renderInstallSlots();
+    });
+    document.addEventListener("click", function(e){
+      if (e.target.closest("[data-install-dismiss]")) {
+        S.installHintDismissed = true; save(); renderInstallSlots(); return;
+      }
+      if (e.target.closest("[data-install-btn]") && deferredInstall) {
+        deferredInstall["prompt"](); /* convite de instalação do navegador (beforeinstallprompt), não é diálogo */
+        deferredInstall.userChoice.then(function(){ deferredInstall = null; renderInstallSlots(); });
+      }
     });
 
     /* ================= Hoje + check-in ================= */
@@ -917,155 +1599,431 @@
       $("daily-meditation-text").textContent = m.x;
       $("daily-question").textContent = QUESTIONS[dayIndex(QUESTIONS)];
       $("daily-tip").textContent = TIPS[dayIndex(TIPS)];
+      var streak = streakOf(activeDates());
+      $("hoje-streak").textContent = streak > 0
+        ? streak + (streak === 1 ? " dia de sequência" : " dias de sequência")
+        : "Comece hoje sua sequência";
+      var medToday = S.meditations.filter(function(m){ return m.date === todayKey(); })
+        .reduce(function(a, m){ return a + (m.minutes || 0); }, 0);
+      $("hoje-med-today").textContent = fmtMin(medToday) + " min meditados hoje";
+      if (typeof renderSeasonal === "function") renderSeasonal();
       renderCheckin();
     }
 </script>
 
     <script>
     "use strict";
-    /* ================= Meditar: respiração e timer ================= */
+    /* ================= Meditar: respiração e timer =================
+       Toda prática tem duração e termina sozinha: ao acabar (ou ao
+       encerrar/sair da tela), o tempo é salvo no progresso. O relógio
+       usa marcas de tempo reais, então não atrasa se a tela apagar. */
     var PATTERNS = {
       box:      { name: "Respiração em caixa", phases: [["Inspire", 4, 1.18], ["Segure", 4, 1.18], ["Expire", 4, 1.0], ["Segure", 4, 1.0]] },
       "478":    { name: "Respiração 4-7-8", phases: [["Inspire", 4, 1.18], ["Segure", 7, 1.18], ["Expire pela boca", 8, 1.0]] },
       coerente: { name: "Respiração coerente", phases: [["Inspire", 5, 1.18], ["Expire", 5, 1.0]] },
       livre:    { name: "Meditação com timer", phases: [] }
     };
-    var breath = { pattern: "box", running: false, phaseIdx: 0, phaseLeft: 0, elapsed: 0, total: 0, timer: null, audio: null };
-    function fmtTime(s){ return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
-    function chime(){
+    var RING_C = 2 * Math.PI * 92;
+    var breath = { pattern: "box", durationMin: 5, running: false, active: false, startedAt: 0, accum: 0,
+                   elapsed: 0, timer: null, endTimer: null, audio: null, sound: true, wakeLock: null };
+    function fmtTime(sec){ sec = Math.max(0, Math.round(sec)); return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0"); }
+    function totalSec(){ return breath.durationMin * 60; }
+    function elapsedNow(){
+      return breath.accum + (breath.running ? (Date.now() - breath.startedAt) / 1000 : 0);
+    }
+    function ensureAudio(){
       try {
         if (!breath.audio) breath.audio = new (window.AudioContext || window.webkitAudioContext)();
-        var ctx = breath.audio, t = ctx.currentTime;
-        var o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = "sine"; o.frequency.value = 528;
-        g.gain.setValueAtTime(0.0001, t);
-        g.gain.exponentialRampToValueAtTime(0.18, t + 0.05);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + 1.8);
-        o.connect(g); g.connect(ctx.destination);
-        o.start(t); o.stop(t + 1.9);
+        if (breath.audio.state === "suspended") breath.audio.resume();
       } catch (e) {}
     }
+    function chime(){
+      if (!breath.sound) return;
+      try {
+        ensureAudio();
+        var ctx = breath.audio; if (!ctx) return;
+        [528, 792].forEach(function(freq, i){
+          var t = ctx.currentTime + i * 0.35;
+          var o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = "sine"; o.frequency.value = freq;
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(i ? 0.08 : 0.18, t + 0.05);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 2.2);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(t); o.stop(t + 2.3);
+        });
+      } catch (e) {}
+    }
+    function requestWake(){
+      try {
+        if (navigator.wakeLock && navigator.wakeLock.request) {
+          navigator.wakeLock.request("screen").then(function(w){ breath.wakeLock = w; }).catch(function(){});
+        }
+      } catch (e) {}
+    }
+    function releaseWake(){
+      try { if (breath.wakeLock) { breath.wakeLock.release(); breath.wakeLock = null; } } catch (e) {}
+    }
+    function paintRing(frac){
+      var ring = $("med-ring");
+      ring.style.strokeDasharray = RING_C;
+      ring.style.strokeDashoffset = RING_C * (1 - Math.min(1, Math.max(0, frac)));
+    }
+    function guideNote(){
+      return breath.pattern === "livre"
+        ? "Guia de hoje: “" + MEDITATIONS[dayIndex(MEDITATIONS)].t + "” — leia na página Hoje e pratique em silêncio."
+        : "";
+    }
+    function clearEnd(){ if (breath.endTimer) { clearTimeout(breath.endTimer); breath.endTimer = null; } }
+    function scheduleEnd(){
+      clearEnd();
+      var remaining = Math.max(0, (totalSec() - elapsedNow()) * 1000);
+      breath.endTimer = setTimeout(function(){ if (breath.running) tick(); }, remaining + 60);
+    }
+    function resetStage(note){
+      breath.running = false; breath.active = false; breath.accum = 0; breath.elapsed = 0;
+      if (breath.timer) clearInterval(breath.timer);
+      breath.timer = null; clearEnd(); releaseWake();
+      $("breath-start").textContent = "Iniciar";
+      $("breath-stop").disabled = true;
+      $("breath-phase").textContent = PATTERNS[breath.pattern].name;
+      $("breath-count").textContent = fmtTime(totalSec());
+      $("breath-elapsed").textContent = "Duração: " + breath.durationMin + " min. Toque em Iniciar quando estiver pronto(a).";
+      var circle = $("breath-circle");
+      circle.style.transition = "transform .6s ease";
+      circle.style.transform = "scale(1)";
+      paintRing(0);
+      if (note !== undefined) $("breath-note").textContent = note;
+    }
     function selectPattern(p){
-      stopBreath(false);
+      stopBreath(true); /* salva a prática em andamento, se houver */
       breath.pattern = p;
       var btns = document.querySelectorAll("#pattern-row .patternbtn");
-      for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("sel", btns[i].getAttribute("data-pattern") === p);
-      $("timer-setup").style.display = (p === "livre") ? "block" : "none";
-      $("med-progress-wrap").hidden = (p !== "livre");
-      $("breath-phase").textContent = PATTERNS[p].name;
-      $("breath-count").textContent = "";
-      $("breath-note").textContent = (p === "livre") ? "Guia de hoje: “" + MEDITATIONS[dayIndex(MEDITATIONS)].t + "” — leia na página Hoje e pratique em silêncio." : "";
-      $("breath-circle").style.transform = "scale(1)";
+      for (var i = 0; i < btns.length; i++) {
+        var sel = btns[i].getAttribute("data-pattern") === p;
+        btns[i].classList.toggle("sel", sel);
+        btns[i].setAttribute("aria-pressed", sel ? "true" : "false");
+      }
+      $("med-done").hidden = true;
+      resetStage(guideNote());
     }
     var patternBtns = document.querySelectorAll("#pattern-row .patternbtn");
     for (var pi = 0; pi < patternBtns.length; pi++) {
       patternBtns[pi].addEventListener("click", function(){ selectPattern(this.getAttribute("data-pattern")); });
     }
-    function setPhase(){
-      var pat = PATTERNS[breath.pattern];
-      var ph = pat.phases[breath.phaseIdx];
-      breath.phaseLeft = ph[1];
-      $("breath-phase").textContent = ph[0];
-      $("breath-count").textContent = ph[1];
-      var circle = $("breath-circle");
-      circle.style.transition = "transform " + ph[1] + "s linear";
-      circle.style.transform = "scale(" + ph[2] + ")";
+    var durBtns = document.querySelectorAll("#dur-chips [data-dur]");
+    for (var di = 0; di < durBtns.length; di++) {
+      durBtns[di].addEventListener("click", function(){
+        breath.durationMin = parseInt(this.getAttribute("data-dur"), 10);
+        for (var j = 0; j < durBtns.length; j++) {
+          var sel = durBtns[j] === this;
+          durBtns[j].classList.toggle("sel", sel);
+          durBtns[j].setAttribute("aria-pressed", sel ? "true" : "false");
+        }
+        if (!breath.active) { $("med-done").hidden = true; resetStage(guideNote()); }
+        else { tick(); if (breath.running) scheduleEnd(); }
+      });
+    }
+    $("sound-toggle").addEventListener("click", function(){
+      breath.sound = !breath.sound;
+      this.classList.toggle("sel", breath.sound);
+      this.setAttribute("aria-pressed", breath.sound ? "true" : "false");
+      this.textContent = "Sininho ao terminar: " + (breath.sound ? "ligado" : "desligado");
+      if (breath.sound) ensureAudio();
+    });
+    function phaseAt(elapsed){
+      var phases = PATTERNS[breath.pattern].phases;
+      var cycle = phases.reduce(function(a, ph){ return a + ph[1]; }, 0);
+      var pos = elapsed % cycle, acc = 0;
+      for (var i = 0; i < phases.length; i++) {
+        if (pos < acc + phases[i][1]) {
+          var prevScale = i === 0 ? phases[phases.length - 1][2] : phases[i - 1][2];
+          var frac = (pos - acc) / phases[i][1];
+          return { label: phases[i][0], left: Math.ceil(acc + phases[i][1] - pos),
+                   scale: prevScale + (phases[i][2] - prevScale) * frac };
+        }
+        acc += phases[i][1];
+      }
+      return { label: phases[0][0], left: phases[0][1], scale: 1 };
     }
     function tick(){
-      breath.elapsed++;
-      $("breath-elapsed").textContent = "Tempo de prática: " + fmtTime(breath.elapsed);
+      var elapsed = elapsedNow(), total = totalSec();
+      breath.elapsed = elapsed;
+      if (elapsed >= total) { finishBreath(); return; }
+      paintRing(elapsed / total);
+      $("breath-elapsed").textContent = "Restam " + fmtTime(total - elapsed) + " · praticados " + fmtTime(elapsed);
       if (breath.pattern === "livre") {
-        var left = breath.total - breath.elapsed;
         $("breath-phase").textContent = "Medite";
-        $("breath-count").textContent = fmtTime(Math.max(0, left));
-        $("med-progress").style.width = Math.min(100, (breath.elapsed / breath.total) * 100) + "%";
-        if (left <= 0) { finishBreath(true); }
-        return;
-      }
-      breath.phaseLeft--;
-      if (breath.phaseLeft <= 0) {
-        breath.phaseIdx = (breath.phaseIdx + 1) % PATTERNS[breath.pattern].phases.length;
-        setPhase();
+        $("breath-count").textContent = fmtTime(total - elapsed);
+        var c = $("breath-circle");
+        c.style.transition = "transform 4s ease-in-out";
+        c.style.transform = "scale(" + (1.06 + 0.05 * Math.sin(elapsed / 3.2)) + ")";
       } else {
-        $("breath-count").textContent = breath.phaseLeft;
+        var ph = phaseAt(elapsed);
+        $("breath-phase").textContent = ph.label;
+        $("breath-count").textContent = ph.left;
+        var circle = $("breath-circle");
+        circle.style.transition = "transform .25s linear";
+        circle.style.transform = "scale(" + ph.scale.toFixed(3) + ")";
       }
     }
     function startBreath(){
       if (breath.running) { /* pausa */
-        clearInterval(breath.timer); breath.running = false;
+        breath.accum = elapsedNow(); breath.running = false;
+        if (breath.timer) clearInterval(breath.timer);
+        breath.timer = null; clearEnd(); releaseWake();
         $("breath-start").textContent = "Continuar";
+        $("breath-phase").textContent = "Pausado";
         return;
       }
-      if (breath.pattern === "livre" && breath.elapsed === 0) {
-        breath.total = parseInt($("med-minutes").value, 10) * 60;
-      }
-      breath.running = true;
+      ensureAudio(); requestWake();
+      $("med-done").hidden = true;
+      breath.running = true; breath.active = true;
+      breath.startedAt = Date.now();
       $("breath-start").textContent = "Pausar";
       $("breath-stop").disabled = false;
-      if (breath.pattern !== "livre" && breath.elapsed === 0) setPhase();
-      if (breath.pattern === "livre" && breath.elapsed === 0) { $("breath-phase").textContent = "Medite"; $("breath-count").textContent = fmtTime(breath.total); }
-      breath.timer = setInterval(tick, 1000);
+      $("breath-note").textContent = guideNote();
+      tick();
+      if (breath.running) {
+        breath.timer = setInterval(tick, 200);
+        scheduleEnd();
+      }
     }
-    function stopBreath(logIt){
+    document.addEventListener("visibilitychange", function(){
+      if (!document.hidden && breath.running) tick();
+    });
+    function saveSession(sec){
+      var mins = Math.max(0.1, Math.round(sec / 6) / 10);
+      S.meditations.push({ date: todayKey(), minutes: mins, seconds: Math.round(sec), type: PATTERNS[breath.pattern].name });
+      save();
+      return mins;
+    }
+    function showDone(completed, mins){
+      var streak = streakOf(activeDates());
+      var today = S.meditations.filter(function(m){ return m.date === todayKey(); })
+        .reduce(function(a, m){ return a + (m.minutes || 0); }, 0);
+      $("med-done-title").textContent = completed ? "Prática concluída" : "Prática encerrada e salva";
+      $("med-done-text").innerHTML =
+        (completed ? "Muito bem. " : "Tudo bem parar por aqui. ") +
+        "<strong>" + fmtMin(mins) + " min</strong> de " + esc(PATTERNS[breath.pattern].name) +
+        " registrados no seu progresso — hoje já são <strong>" + fmtMin(today) + " min</strong>" +
+        (streak > 1 ? ", e sua sequência está em <strong>" + streak + " dias</strong>." : ".");
+      $("med-mood-status").textContent = "";
+      (function moodPicker(){
+        buildScale("med-mood", MOOD_LABELS, todayCheckin().mood, function(v){
+          todayCheckin().mood = v; save(); renderCheckin(); renderHoje();
+          moodPicker();
+          $("med-mood-status").textContent = "Humor registrado no check-in de hoje. Obrigado(a) por se cuidar.";
+        });
+      })();
+      $("med-done").hidden = false;
+      $("med-done-title").setAttribute("tabindex", "-1");
+      $("med-done-title").focus({ preventScroll: false });
+    }
+    /* Encerra a prática. logIt=true salva o tempo praticado (>= 10s);
+       showPanel mostra a tela de conclusão acolhedora. */
+    function stopBreath(logIt, showPanel){
+      if (!breath.active) return;
+      var elapsed = elapsedNow();
       if (breath.timer) clearInterval(breath.timer);
-      breath.timer = null; breath.running = false;
-      $("breath-start").textContent = "Iniciar";
-      $("breath-stop").disabled = true;
-      $("breath-circle").style.transition = "transform .6s ease";
-      $("breath-circle").style.transform = "scale(1)";
-      if (logIt && breath.elapsed >= 30) {
-        var mins = Math.max(1, Math.round(breath.elapsed / 60));
-        S.meditations.push({ date: todayKey(), minutes: mins, type: PATTERNS[breath.pattern].name });
-        save();
-        $("breath-note").textContent = "Prática salva: " + mins + " min de " + PATTERNS[breath.pattern].name + ". Veja em Meu progresso.";
+      breath.timer = null; breath.running = false; breath.active = false; breath.accum = 0; breath.elapsed = 0;
+      clearEnd(); releaseWake();
+      if (logIt && elapsed >= 10) {
+        var mins = saveSession(elapsed);
+        resetStage("");
+        if (showPanel) showDone(false, mins);
+        else showToast("Prática salva: " + fmtMin(mins) + " min de meditação");
+        renderHoje();
+      } else if (logIt) {
+        resetStage("Prática curtinha demais para registrar (menos de 10 segundos). Quando quiser, respire mais um pouquinho — seu tempo conta a partir daí.");
+      } else {
+        resetStage(guideNote());
       }
-      breath.elapsed = 0; breath.phaseIdx = 0; breath.phaseLeft = 0;
-      $("breath-elapsed").textContent = "Tempo de prática: 0:00";
-      $("breath-count").textContent = "";
-      $("med-progress").style.width = "0%";
     }
-    function finishBreath(completed){
+    function finishBreath(){
+      var total = totalSec();
+      if (breath.timer) clearInterval(breath.timer);
+      breath.timer = null; breath.running = false; breath.active = false; breath.accum = 0; breath.elapsed = 0;
+      clearEnd(); releaseWake();
       chime();
-      var wasElapsed = breath.elapsed;
-      stopBreath(false);
-      if (completed && wasElapsed >= 30) {
-        var mins = Math.max(1, Math.round(wasElapsed / 60));
-        S.meditations.push({ date: todayKey(), minutes: mins, type: PATTERNS[breath.pattern].name });
-        save();
-        $("breath-phase").textContent = "Prática concluída";
-        $("breath-note").textContent = "Muito bem: " + mins + " min registrados no seu progresso.";
-      }
+      try { if (navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch (e) {}
+      var mins = saveSession(total);
+      resetStage("");
+      paintRing(1);
+      showDone(true, mins);
+      renderHoje();
     }
     $("breath-start").addEventListener("click", startBreath);
-    $("breath-stop").addEventListener("click", function(){ stopBreath(true); $("breath-phase").textContent = PATTERNS[breath.pattern].name; });
+    $("breath-stop").addEventListener("click", function(){ stopBreath(true, true); });
+    $("med-again").addEventListener("click", function(){
+      $("med-done").hidden = true;
+      resetStage(guideNote());
+      startBreath();
+    });
 
-    /* ================= TCC: registros e distorções ================= */
-    function bindRange(id, out){
-      $(id).addEventListener("input", function(){ $(out).textContent = this.value; });
+    /* ================= TCC: registro guiado em 5 passos ================= */
+    var WIZ_TITLES = ["Situação", "Pensamento e emoção", "Evidências", "Leitura equilibrada", "Confira e guarde"];
+    var wizStep = 1, thDistortion = "";
+    var TH_FIELDS = ["th-situation", "th-thought", "th-emotion", "th-for", "th-against", "th-balanced"];
+    function intensityWord(v){ return v <= 20 ? "leve" : v <= 45 ? "moderada" : v <= 70 ? "forte" : v <= 90 ? "muito forte" : "extrema"; }
+    function paintIntensity(which){
+      var v = parseInt($("th-" + which).value, 10);
+      $("th-" + which + "-val").textContent = v;
+      $("th-" + which + "-word").textContent = intensityWord(v);
+      var meter = $("th-" + which + "-meter");
+      meter.style.width = v + "%";
+      meter.style.background = v <= 45 ? "var(--aqua)" : v <= 70 ? "#E0A458" : "var(--accent)";
+      var before = parseInt($("th-before").value, 10), after = parseInt($("th-after").value, 10);
+      var d = before - after;
+      $("th-delta").textContent = d > 0
+        ? "Emoção: " + before + " → " + after + "/100 · alívio de " + d + (d === 1 ? " ponto" : " pontos") + " ao olhar de novo"
+        : d < 0
+          ? "Emoção: " + before + " → " + after + "/100 · subiu " + (-d) + " — tudo bem, nomear já é trabalho feito"
+          : "Emoção: " + before + " → " + after + "/100 · estável por enquanto, e está tudo bem";
     }
-    bindRange("th-before", "th-before-val"); bindRange("th-after", "th-after-val"); bindRange("exp-fear", "exp-fear-val");
+    function saveThoughtDraft(){
+      var draft = { distortion: thDistortion, before: $("th-before").value, after: $("th-after").value };
+      TH_FIELDS.forEach(function(id){ draft[id] = $(id).value; });
+      S.thoughtDraft = draft; save();
+    }
+    function restoreThoughtDraft(){
+      var d = S.thoughtDraft;
+      if (!d) { paintIntensity("before"); paintIntensity("after"); return; }
+      TH_FIELDS.forEach(function(id){ if (typeof d[id] === "string") $(id).value = d[id]; });
+      if (d.before) $("th-before").value = d.before;
+      if (d.after) $("th-after").value = d.after;
+      thDistortion = d.distortion || "";
+      syncEmotionChips(); syncDistortionChips();
+      paintIntensity("before"); paintIntensity("after");
+    }
+    function wizSummary(){
+      var rows = [
+        ["Situação", $("th-situation").value.trim()],
+        ["Pensamento automático", $("th-thought").value.trim()],
+        ["Armadilha percebida", thDistortion],
+        ["Emoção", ($("th-emotion").value.trim() || "—") + " · " + $("th-before").value + " → " + $("th-after").value + "/100"],
+        ["Evidências a favor", $("th-for").value.trim()],
+        ["Evidências contra / outra leitura", $("th-against").value.trim()],
+        ["Pensamento equilibrado", $("th-balanced").value.trim()]
+      ];
+      $("wiz-summary").innerHTML = rows.filter(function(r){ return r[1]; })
+        .map(function(r){ return "<p><strong>" + esc(r[0]) + ":</strong> " + esc(r[1]) + "</p>"; }).join("")
+        || "<p class='muted' style='margin:0'>Ainda vazio — volte um passo e conte o que aconteceu.</p>";
+    }
+    function goStep(n){
+      wizStep = Math.min(5, Math.max(1, n));
+      var steps = document.querySelectorAll(".wiz-step");
+      for (var i = 0; i < steps.length; i++) steps[i].hidden = parseInt(steps[i].getAttribute("data-step"), 10) !== wizStep;
+      $("wiz-label").textContent = "Passo " + wizStep + " de 5 · " + WIZ_TITLES[wizStep - 1];
+      $("wiz-fill").style.width = (wizStep * 20) + "%";
+      var dots = $("wiz-dots").children;
+      for (var j = 0; j < dots.length; j++) dots[j].classList.toggle("on", j < wizStep);
+      $("wiz-back").hidden = wizStep === 1;
+      $("wiz-next").hidden = wizStep === 5;
+      if (wizStep === 5) wizSummary();
+      if (wizStep === 4) paintIntensity("after");
+    }
+    $("wiz-next").addEventListener("click", function(){
+      if (wizStep === 1 && !$("th-situation").value.trim() && !$("th-thought").value.trim()) {
+        $("th-status").textContent = "Conte rapidinho o que aconteceu para a gente seguir — uma frase já basta.";
+        $("th-situation").focus(); return;
+      }
+      $("th-status").textContent = "";
+      goStep(wizStep + 1);
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      $("wiz-card").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    });
+    $("wiz-back").addEventListener("click", function(){ goStep(wizStep - 1); });
+    TH_FIELDS.forEach(function(id){ $(id).addEventListener("input", saveThoughtDraft); });
+    ["before", "after"].forEach(function(which){
+      $("th-" + which).addEventListener("input", function(){ paintIntensity(which); saveThoughtDraft(); });
+    });
+    /* chips de área da situação */
+    Array.prototype.forEach.call(document.querySelectorAll("#th-situation-chips [data-area]"), function(b){
+      b.addEventListener("click", function(){
+        var ta = $("th-situation"), prefix = b.getAttribute("data-area");
+        if (ta.value.indexOf(prefix) !== 0) ta.value = prefix + ta.value.replace(/^(No trabalho, |Em família, |No relacionamento, |Com dinheiro, |Com minha saúde, |Nos estudos, )/, "");
+        saveThoughtDraft(); ta.focus();
+      });
+    });
+    /* chips de emoção */
+    function syncEmotionChips(){
+      var val = $("th-emotion").value.trim().toLowerCase();
+      Array.prototype.forEach.call(document.querySelectorAll("#th-emotion-chips [data-emotion]"), function(b){
+        var sel = b.getAttribute("data-emotion").toLowerCase() === val;
+        b.classList.toggle("sel", sel);
+        b.setAttribute("aria-pressed", sel ? "true" : "false");
+      });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("#th-emotion-chips [data-emotion]"), function(b){
+      b.addEventListener("click", function(){
+        $("th-emotion").value = b.getAttribute("data-emotion");
+        syncEmotionChips(); saveThoughtDraft();
+      });
+    });
+    $("th-emotion").addEventListener("input", syncEmotionChips);
+    /* chips de distorção */
+    function syncDistortionChips(){
+      Array.prototype.forEach.call(document.querySelectorAll("#th-distortions [data-distortion]"), function(b){
+        var sel = b.getAttribute("data-distortion") === thDistortion;
+        b.classList.toggle("sel", sel);
+        b.setAttribute("aria-pressed", sel ? "true" : "false");
+      });
+      var found = DISTORTIONS.filter(function(d){ return d.n === thDistortion; })[0];
+      $("th-distortion-hint").textContent = found ? found.d + " Pergunta para desafiar: " + found.q : "";
+    }
+    (function buildDistortionChips(){
+      var c = $("th-distortions");
+      DISTORTIONS.forEach(function(d){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "chip small"; b.textContent = d.n;
+        b.setAttribute("data-distortion", d.n); b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function(){
+          thDistortion = thDistortion === d.n ? "" : d.n;
+          syncDistortionChips(); saveThoughtDraft();
+        });
+        c.appendChild(b);
+      });
+    })();
+    function resetThoughtForm(){
+      TH_FIELDS.forEach(function(id){ $(id).value = ""; });
+      $("th-before").value = 70; $("th-after").value = 40;
+      thDistortion = ""; S.thoughtDraft = null;
+      syncEmotionChips(); syncDistortionChips();
+      paintIntensity("before"); paintIntensity("after");
+      goStep(1);
+    }
     $("th-save").addEventListener("click", function(){
       var sit = $("th-situation").value.trim(), th = $("th-thought").value.trim();
-      if (!sit && !th) { $("th-status").textContent = "Preencha ao menos a situação ou o pensamento automático."; return; }
+      if (!sit && !th) {
+        $("th-status").textContent = "Preencha ao menos a situação ou o pensamento automático.";
+        goStep(1); $("th-situation").focus(); return;
+      }
       S.thoughts.unshift({ id: uid(), date: todayKey(), situation: sit, thought: th, emotion: $("th-emotion").value.trim(),
+        distortion: thDistortion,
         before: parseInt($("th-before").value, 10), pfor: $("th-for").value.trim(), against: $("th-against").value.trim(),
         balanced: $("th-balanced").value.trim(), after: parseInt($("th-after").value, 10) });
-      save();
-      ["th-situation","th-thought","th-emotion","th-for","th-against","th-balanced"].forEach(function(id){ $(id).value = ""; });
-      $("th-status").textContent = "Registro salvo neste aparelho.";
+      resetThoughtForm(); save();
+      $("th-status").textContent = "Registro salvo neste aparelho. Olhar de novo já é metade do caminho.";
+      showToast("Registro de pensamento salvo");
       renderThoughts();
     });
     function renderThoughts(){
       var c = $("th-list");
-      if (!S.thoughts.length) { c.innerHTML = "<p class='muted'>Nenhum registro ainda.</p>"; return; }
+      if (!S.thoughts.length) { c.innerHTML = "<p class='muted'>Nenhum registro ainda. O primeiro leva poucos minutos, passo a passo aqui em cima.</p>"; return; }
       c.innerHTML = "";
       S.thoughts.forEach(function(r){
         var d = document.createElement("div"); d.className = "entry";
-        var drop = (typeof r.before === "number" && typeof r.after === "number") ? " · emoção " + r.before + " → " + r.after + "/100" : "";
-        d.innerHTML = "<div class='when'>" + fmtDate(r.date) + esc(drop) + "</div>" +
+        var badges = "";
+        if (typeof r.before === "number" && typeof r.after === "number") {
+          var drop = r.before - r.after;
+          badges += "<span class='badge'>emoção " + r.before + " → " + r.after + "/100" + (drop > 0 ? " · alívio de " + drop : "") + "</span>";
+        }
+        if (r.distortion) badges += "<span class='badge'>" + esc(r.distortion) + "</span>";
+        if (r.emotion) badges += "<span class='badge'>" + esc(r.emotion) + "</span>";
+        d.innerHTML = "<div class='when'>" + fmtDate(r.date) + "</div>" + (badges ? "<div>" + badges + "</div>" : "") +
           (r.situation ? "<p><strong>Situação:</strong> " + esc(r.situation) + "</p>" : "") +
           (r.thought ? "<p><strong>Pensamento:</strong> " + esc(r.thought) + "</p>" : "") +
-          (r.emotion ? "<p><strong>Emoção:</strong> " + esc(r.emotion) + "</p>" : "") +
           (r.balanced ? "<p><strong>Leitura equilibrada:</strong> " + esc(r.balanced) + "</p>" : "") +
           "<button class='del' type='button'>Excluir registro</button>";
         d.querySelector(".del").addEventListener("click", function(){
@@ -1084,6 +2042,7 @@
     })();
 
     /* ================= Técnicas ================= */
+    $("exp-fear").addEventListener("input", function(){ $("exp-fear-val").textContent = this.value; });
     $("ex-save").addEventListener("click", function(){
       var belief = $("ex-belief").value.trim();
       if (!belief) { $("ex-status").textContent = "Escreva ao menos a crença que você quer testar."; return; }
@@ -1167,7 +2126,7 @@
       if (!txt) { $("di-status").textContent = "Escreva algo antes de salvar a página."; return; }
       S.diary.unshift({ id: uid(), date: todayKey(), title: $("di-title").value.trim(), text: txt });
       $("di-title").value = ""; $("di-text").value = "";
-      save(); $("di-status").textContent = "Página salva neste aparelho.";
+      save(); $("di-status").textContent = "Página salva neste aparelho."; showToast("Página do diário salva");
       renderDiary();
     });
     function renderDiary(){
@@ -1203,7 +2162,7 @@
         var medMin = S.meditations.reduce(function(a, m){ return a + (m.minutes || 0); }, 0);
         var ckCount = Object.keys(S.checkins).filter(function(k){ var c = S.checkins[k]; return c.mood || c.energy || c.anxiety || c.note; }).length;
         secs.push(section("Resumo", [{ sub: "", paras: [
-          ckCount + " check-in(s) emocional(is) · " + medMin + " minuto(s) de meditação · " +
+          ckCount + " check-in(s) emocional(is) · " + fmtMin(medMin) + " minuto(s) de meditação · " +
           S.diary.length + " página(s) de diário · " + S.thoughts.length + " registro(s) de pensamentos · " +
           S.experiments.length + " experimento(s) comportamental(is)."
         ] }]));
@@ -1230,6 +2189,7 @@
           var paras = [];
           if (r.situation) paras.push("Situação: " + r.situation);
           if (r.thought) paras.push("Pensamento automático: " + r.thought);
+          if (r.distortion) paras.push("Armadilha percebida: " + r.distortion);
           if (r.emotion) paras.push("Emoção: " + r.emotion + " (" + r.before + " → " + r.after + "/100)");
           if (r.pfor) paras.push("Evidências a favor: " + r.pfor);
           if (r.against) paras.push("Evidências contra: " + r.against);
@@ -1252,7 +2212,7 @@
           .sort(function(a, b){ return a.fear - b.fear; })
           .map(function(r, i){ return { sub: "", paras: [(r.done ? "[feito] " : "[a fazer] ") + "Degrau " + (i + 1) + ": " + r.text + " — medo " + r.fear + "/10"] }; })));
         secs.push(section("Meditações", S.meditations.map(function(m){
-          return { sub: fmtDate(m.date), paras: [(m.minutes || 0) + " min — " + (m.type || "Meditação")] };
+          return { sub: fmtDate(m.date), paras: [fmtMin(m.minutes || 0) + " min — " + (m.type || "Meditação")] };
         })));
         var fbItems = (S.feedbacks || []).slice().reverse().map(function(r){
           var paras = [];
@@ -1268,6 +2228,30 @@
           fbItems.push({ sub: "Rascunho atual", paras: draft });
         }
         secs.push(section("Feedbacks", fbItems));
+        var dreamItems = [];
+        var dreamHead = [];
+        if (S.dream.title) dreamHead.push("Título do mural: " + S.dream.title);
+        if (S.dream.word) dreamHead.push("Palavra para 2027: " + S.dream.word);
+        if (dreamHead.length) dreamItems.push({ sub: "", paras: dreamHead });
+        S.dream.items.forEach(function(it){
+          if (it.kind === "photo") dreamItems.push({ sub: "", paras: ["[foto no mural]" + (it.caption ? " " + it.caption : "")] });
+          else dreamItems.push({ sub: "", paras: [(it.cat ? it.cat + ": " : "") + (it.text || "")] });
+        });
+        secs.push(section("Mural dos Sonhos 2027", dreamItems));
+        var statusTxt = { pendente: "pendente", agora: "resolver agora", concluida: "encerrada", "2027": "fica para 2027, de propósito" };
+        var closureItems = S.closures.pendings.map(function(p){
+          return { sub: "", paras: ["[" + (statusTxt[p.status] || p.status) + "] " + (p.type ? p.type + " — " : "") + p.text] };
+        });
+        S.closures.log.slice().reverse().forEach(function(l){
+          closureItems.push({ sub: fmtDate(l.date) + " — " + l.title, paras: l.decision ? [l.decision] : [] });
+        });
+        var rit = S.closures.ritual, ritParas = [];
+        rit.grat.forEach(function(g, i){ if ((g || "").trim()) ritParas.push("Gratidão " + (i + 1) + ": " + g.trim()); });
+        if ((rit.leave || "").trim()) ritParas.push("Deixo em 2026: " + rit.leave.trim());
+        if ((rit.take || "").trim()) ritParas.push("Levo para 2027: " + rit.take.trim());
+        if ((rit.phrase || "").trim()) ritParas.push("Frase de abertura: " + rit.phrase.trim());
+        if (ritParas.length) closureItems.push({ sub: "Ritual de fechamento" + (rit.closedAt ? " — " + fmtDate(rit.closedAt) : ""), paras: ritParas });
+        secs.push(section("Encerramentos", closureItems));
       }
       return secs;
     }
@@ -1433,6 +2417,8 @@
       S.diary.forEach(function(d){ set[d.date] = true; });
       S.thoughts.forEach(function(t){ set[t.date] = true; });
       S.experiments.forEach(function(x){ set[x.date] = true; });
+      (S.closures.log || []).forEach(function(x){ if (x.date) set[x.date] = true; });
+      (S.closures.pendings || []).forEach(function(x){ if (x.doneDate) set[x.doneDate] = true; });
       return set;
     }
     function streakOf(set){
@@ -1476,17 +2462,27 @@
       $("pg-streak").textContent = streakOf(set);
       $("pg-activedays").textContent = Object.keys(set).length;
       $("pg-checkins").textContent = Object.keys(S.checkins).filter(function(k){ var c = S.checkins[k]; return c.mood || c.energy || c.anxiety; }).length;
-      $("pg-medmin").textContent = S.meditations.reduce(function(a, m){ return a + (m.minutes || 0); }, 0);
+      $("pg-medmin").textContent = fmtMin(S.meditations.reduce(function(a, m){ return a + (m.minutes || 0); }, 0));
       $("pg-thoughts").textContent = S.thoughts.length;
       $("pg-diary").textContent = S.diary.length;
       moodChart();
+      (function weekDots(){
+        var letters = ["D", "S", "T", "Q", "Q", "S", "S"];
+        var html = "";
+        for (var i = 6; i >= 0; i--) {
+          var d = new Date(); d.setDate(d.getDate() - i);
+          var on = !!set[dkey(d)];
+          html += "<span class='wd" + (on ? " on" : "") + (i === 0 ? " today" : "") + "'><span class='dot2'>✓</span>" + letters[d.getDay()] + "</span>";
+        }
+        $("pg-weekdots").innerHTML = html;
+      })();
       var weekAgo = new Date(); weekAgo.setDate(weekAgo.getDate() - 6);
       var wk = dkey(weekAgo);
       var medW = S.meditations.filter(function(m){ return m.date >= wk; });
       var medMinW = medW.reduce(function(a, m){ return a + (m.minutes || 0); }, 0);
       var ckW = Object.keys(S.checkins).filter(function(k){ return k >= wk && (S.checkins[k].mood || S.checkins[k].energy || S.checkins[k].anxiety); }).length;
       var actW = S.activation.filter(function(a){ return a.done; }).length;
-      $("pg-week").textContent = "Nos últimos 7 dias: " + medW.length + " prática(s) de meditação (" + medMinW + " min), " + ckW + " check-in(s) e, no plano da semana, " + actW + " de " + S.activation.length + " atividades concluídas. Constância pequena e repetida vale mais que intensidade rara.";
+      $("pg-week").textContent = "Nos últimos 7 dias: " + medW.length + " prática(s) de meditação (" + fmtMin(medMinW) + " min), " + ckW + " check-in(s) e, no plano da semana, " + actW + " de " + S.activation.length + " atividades concluídas. Constância pequena e repetida vale mais que intensidade rara.";
     }
 
     /* ================= Feedback ================= */
@@ -1541,7 +2537,8 @@
       S.feedbacks.unshift({ id: uid(), date: todayKey(), type: feedbackType(), rating: S.feedback.rating || 0, text: (S.feedback.text || "").trim() });
       S.feedback = { rating: 0, text: "", type: "Sugestão" };
       save(); buildScales(); renderFeedbacks();
-      $("fb-status").textContent = "Feedback salvo aqui no aplicativo, neste aparelho. Obrigado(a) por contar — ele fica no seu histórico, sem e-mail e sem sair daqui.";
+      $("fb-status").textContent = "Guardado só neste aparelho — ele não chega à autora. Para ela receber, use o botão verde do WhatsApp.";
+      showToast("Feedback guardado neste aparelho");
     });
     $("fb-copy").addEventListener("click", function(){
       var txt = feedbackText();
@@ -1552,13 +2549,13 @@
     });
     $("fb-whatsapp").addEventListener("click", function(ev){
       var text = ($("fb-text").value || "").trim();
-      if (!text) {
+      if (!text && !S.feedback.rating) {
         ev.preventDefault();
-        $("fb-status").textContent = "Escreva seu feedback antes de enviar pelo WhatsApp.";
+        $("fb-status").textContent = "Escreva seu feedback ou dê uma nota antes de enviar pelo WhatsApp.";
         $("fb-text").focus();
         return;
       }
-      var msg = "🌿 Feedback Espaço Vithal (" + feedbackType() + "): " + text;
+      var msg = "🌿 Feedback Espaço Vithal (" + feedbackType() + ")" + (text ? ": " + text : "");
       if (S.feedback.rating) msg += "\nExperiência: " + S.feedback.rating + "/5";
       this.href = "https://wa.me/5516994410453?text=" + encodeURIComponent(msg);
       $("fb-status").textContent = "Abrindo o WhatsApp com a mensagem pronta — é só apertar enviar por lá. Seu texto continua aqui, e você também pode salvá-lo no aplicativo.";
@@ -1577,8 +2574,9 @@
     $("pv-erase-no").addEventListener("click", function(){ $("pv-confirm").hidden = true; });
     $("pv-erase-yes").addEventListener("click", function(){
       if (storeOK) { try { localStorage.removeItem(KEY); } catch (e) {} }
-      S = blankState();
       stopBreath(false);
+      S = blankState();
+      resetThoughtForm(); renderInstallSlots(); renderDream(); renderClosures(); renderHoje();
       $("pv-confirm").hidden = true;
       $("app").hidden = true; $("bottomnav").hidden = true;
       $("w-name").value = "";
@@ -1586,8 +2584,721 @@
       window.scrollTo(0, 0);
     });
 
+    /* ================= fim de ano: destaque sazonal no Hoje =================
+       Pontual: o convite aparece só na virada 2026→2027. As telas do
+       mural e dos encerramentos continuam acessíveis pelo menu/Mais. */
+    function isSeasonal(){
+      var now = new Date();
+      return now >= new Date(2026, 10, 15) && now <= new Date(2027, 0, 31, 23, 59, 59);
+    }
+    function renderSeasonal(){
+      var card = $("season-card");
+      if (!card) return;
+      card.hidden = !isSeasonal();
+      if (card.hidden) return;
+      var sonhos = S.dream.items.length;
+      var encerradas = S.closures.pendings.filter(function(p){ return p.status === "concluida"; }).length;
+      var parts = [];
+      parts.push(sonhos ? sonhos + (sonhos === 1 ? " sonho no seu mural" : " sonhos no seu mural") : "Seu mural 2027 está esperando a primeira foto ou palavra");
+      if (S.closures.pendings.length) parts.push(encerradas + " de " + S.closures.pendings.length + " pendências encerradas");
+      if (S.closures.ritual.closedAt) parts.push("ciclo encerrado com ritual");
+      $("season-progress").textContent = parts.join(" · ") + ".";
+    }
+
+    /* ================= Mural dos Sonhos 2027 ================= */
+    var DREAM_MAX = 12;
+    var DREAM_CATS = [
+      { n: "Eu e autocuidado", bg: "#D8F1F1" },
+      { n: "Saúde e corpo", bg: "#DDF0DF" },
+      { n: "Amor e família", bg: "#F9E3DC" },
+      { n: "Trabalho e dinheiro", bg: "#F7EBCB" },
+      { n: "Viagem e lugares", bg: "#DCEBF7" },
+      { n: "Estudo e crescimento", bg: "#E8E2F5" },
+      { n: "Casa e lar", bg: "#F3E7D3" },
+      { n: "Alegria e lazer", bg: "#FBE3EE" }
+    ];
+    var DREAM_IDEAS = [
+      "Viajar para um lugar novo", "Cuidar do meu corpo com carinho", "Guardar dinheiro todo mês",
+      "Aprender algo que eu amo", "Mais tempo com quem eu amo", "Um cantinho só meu",
+      "Trabalhar com o que faz sentido", "Rir mais, me cobrar menos"
+    ];
+    var dreamCat = DREAM_CATS[0].n;
+    var dreamGenDismissed = false;
+    var dreamBlob = null;
+    function catBg(n){
+      var c = DREAM_CATS.filter(function(x){ return x.n === n; })[0];
+      return c ? c.bg : "#D8F1F1";
+    }
+    function updateBoardHead(){
+      $("board-title").textContent = (S.dream.title || "").trim() || "Meu 2027";
+      var w = (S.dream.word || "").trim();
+      $("board-word").hidden = !w;
+      $("board-word").textContent = w ? "“" + w + "”" : "";
+      var board = $("dream-board");
+      board.classList.toggle("theme-amanhecer", S.dream.theme === "amanhecer");
+      board.classList.toggle("theme-noite", S.dream.theme === "noite");
+      Array.prototype.forEach.call(document.querySelectorAll("#dream-themes [data-theme]"), function(b){
+        var sel = b.getAttribute("data-theme") === S.dream.theme;
+        b.classList.toggle("sel", sel);
+        b.setAttribute("aria-pressed", sel ? "true" : "false");
+      });
+    }
+    function syncDreamCats(){
+      Array.prototype.forEach.call(document.querySelectorAll("#dream-cats [data-cat]"), function(b){
+        var sel = b.getAttribute("data-cat") === dreamCat;
+        b.classList.toggle("sel", sel);
+        b.setAttribute("aria-pressed", sel ? "true" : "false");
+      });
+    }
+    (function buildDreamChips(){
+      var c = $("dream-cats");
+      DREAM_CATS.forEach(function(cat){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "chip small"; b.textContent = cat.n;
+        b.setAttribute("data-cat", cat.n); b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function(){ dreamCat = cat.n; syncDreamCats(); });
+        c.appendChild(b);
+      });
+      var ideas = $("dream-ideas");
+      DREAM_IDEAS.forEach(function(txt){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "chip small"; b.textContent = txt;
+        b.addEventListener("click", function(){ addDreamItem({ kind: "text", text: txt, cat: dreamCat }); });
+        ideas.appendChild(b);
+      });
+    })();
+    function addDreamItem(item){
+      if (S.dream.items.length >= DREAM_MAX) {
+        $("dream-status").textContent = "Seu mural já tem " + DREAM_MAX + " cartões — um mural bom também sabe escolher. Remova um para colocar outro.";
+        return false;
+      }
+      item.id = uid();
+      S.dream.items.push(item);
+      if (!save()) {
+        S.dream.items.pop(); save();
+        $("dream-status").textContent = "Não coube no armazenamento deste aparelho. Remova alguma foto do mural ou baixe seu histórico e apague registros antigos, depois tente de novo.";
+        renderDream();
+        return false;
+      }
+      dreamGenDismissed = false;
+      $("dream-status").textContent = "Colocado no mural. Ele já está salvo neste aparelho.";
+      renderDream(); renderSeasonal();
+      return true;
+    }
+    function renderDream(){
+      if (document.activeElement !== $("dream-title")) $("dream-title").value = S.dream.title || "";
+      if (document.activeElement !== $("dream-word")) $("dream-word").value = S.dream.word || "";
+      syncDreamCats();
+      updateBoardHead();
+      var grid = $("dream-grid");
+      grid.innerHTML = "";
+      if (!S.dream.items.length) {
+        grid.innerHTML = "<div class='dream-empty'><p><strong>Seu mural está em branco — por enquanto.</strong><br />Adicione uma foto que represente um desejo, ou escreva um sonho aqui em cima. Comece pelo que fizer seu coração bater mais forte.</p></div>";
+      }
+      S.dream.items.forEach(function(it, idx){
+        var card = document.createElement("div");
+        card.className = "dream-card";
+        if (it.kind === "photo") {
+          var img = document.createElement("img");
+          img.className = "ph"; img.src = it.src;
+          img.alt = it.caption ? "Foto do mural: " + it.caption : "Foto do seu mural dos sonhos";
+          card.appendChild(img);
+          var cap = document.createElement("input");
+          cap.type = "text"; cap.className = "cap"; cap.maxLength = 70;
+          cap.placeholder = "O que esta foto significa?";
+          cap.value = it.caption || "";
+          cap.setAttribute("aria-label", "Legenda da foto " + (idx + 1));
+          cap.addEventListener("input", function(){ it.caption = cap.value; save(); });
+          card.appendChild(cap);
+        } else {
+          var body = document.createElement("div");
+          body.className = "txtbody";
+          body.style.background = catBg(it.cat);
+          var cat = document.createElement("span");
+          cat.className = "cat"; cat.textContent = it.cat || "Sonho";
+          var ta = document.createElement("textarea");
+          ta.className = "txtinput"; ta.maxLength = 90; ta.rows = 3;
+          ta.value = it.text || "";
+          ta.setAttribute("aria-label", "Texto do sonho " + (idx + 1) + " — toque para editar");
+          ta.addEventListener("input", function(){ it.text = ta.value; save(); });
+          body.appendChild(cat); body.appendChild(ta);
+          card.appendChild(body);
+        }
+        var tools = document.createElement("div");
+        tools.className = "dream-tools";
+        function toolBtn(label, aria, fn, cls){
+          var b = document.createElement("button");
+          b.type = "button"; b.textContent = label; b.setAttribute("aria-label", aria);
+          if (cls) b.className = cls;
+          b.addEventListener("click", fn);
+          tools.appendChild(b);
+        }
+        if (idx > 0) toolBtn("←", "Mover cartão para trás", function(){
+          var t = S.dream.items[idx - 1]; S.dream.items[idx - 1] = it; S.dream.items[idx] = t;
+          save(); renderDream();
+        });
+        if (idx < S.dream.items.length - 1) toolBtn("→", "Mover cartão para frente", function(){
+          var t = S.dream.items[idx + 1]; S.dream.items[idx + 1] = it; S.dream.items[idx] = t;
+          save(); renderDream();
+        });
+        toolBtn("✕", "Remover cartão do mural", function(){
+          S.dream.items = S.dream.items.filter(function(x){ return x.id !== it.id; });
+          save(); renderDream(); renderSeasonal();
+          showToast("Cartão removido do mural");
+        }, "rm");
+        card.appendChild(tools);
+        grid.appendChild(card);
+      });
+      var panel = $("dream-gen-panel");
+      panel.hidden = !(S.dream.items.length && (!dreamGenDismissed || !$("dream-gen-result").hidden));
+    }
+    $("dream-title").addEventListener("input", function(){ S.dream.title = this.value; save(); updateBoardHead(); });
+    $("dream-word").addEventListener("input", function(){ S.dream.word = this.value; save(); updateBoardHead(); });
+    Array.prototype.forEach.call(document.querySelectorAll("#dream-themes [data-theme]"), function(b){
+      b.addEventListener("click", function(){
+        S.dream.theme = b.getAttribute("data-theme"); save(); updateBoardHead();
+      });
+    });
+    function addDreamText(){
+      var txt = $("dream-text").value.trim();
+      if (!txt) { $("dream-status").textContent = "Escreva um sonho rapidinho — uma frase já basta."; $("dream-text").focus(); return; }
+      if (addDreamItem({ kind: "text", text: txt, cat: dreamCat })) $("dream-text").value = "";
+    }
+    $("dream-add-text").addEventListener("click", addDreamText);
+    $("dream-text").addEventListener("keydown", function(e){ if (e.key === "Enter") addDreamText(); });
+
+    /* fotos: comprime no aparelho (máx. 720px, JPEG) para caber no
+       armazenamento local junto com o restante do histórico */
+    function compressPhoto(file){
+      function draw(source, w, h){
+        var max = 720, scale = Math.min(1, max / Math.max(w, h));
+        var canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(w * scale));
+        canvas.height = Math.max(1, Math.round(h * scale));
+        canvas.getContext("2d").drawImage(source, 0, 0, canvas.width, canvas.height);
+        var out = canvas.toDataURL("image/jpeg", 0.72);
+        if (out.length > 420000) out = canvas.toDataURL("image/jpeg", 0.55);
+        return out;
+      }
+      if (window.createImageBitmap) {
+        return createImageBitmap(file, { imageOrientation: "from-image" }).then(function(bmp){
+          var out = draw(bmp, bmp.width, bmp.height);
+          if (bmp.close) bmp.close();
+          return out;
+        }).catch(function(){ return compressViaImg(file, draw); });
+      }
+      return compressViaImg(file, draw);
+    }
+    function compressViaImg(file, draw){
+      return new Promise(function(resolve, reject){
+        var url = URL.createObjectURL(file);
+        var img = new Image();
+        img.onload = function(){ var out = draw(img, img.naturalWidth, img.naturalHeight); URL.revokeObjectURL(url); resolve(out); };
+        img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error("imagem")); };
+        img.src = url;
+      });
+    }
+    $("dream-add-photo").addEventListener("click", function(){ $("dream-file").click(); });
+    $("dream-file").addEventListener("change", function(){
+      var files = Array.prototype.slice.call(this.files || []);
+      this.value = "";
+      if (!files.length) return;
+      var room = DREAM_MAX - S.dream.items.length;
+      if (room <= 0) { $("dream-status").textContent = "Seu mural já tem " + DREAM_MAX + " cartões. Remova um para colocar outra foto."; return; }
+      if (files.length > room) files = files.slice(0, room);
+      $("dream-status").textContent = "Preparando " + files.length + (files.length === 1 ? " foto" : " fotos") + "…";
+      var chain = Promise.resolve(), added = 0, failed = 0;
+      files.forEach(function(file){
+        chain = chain.then(function(){
+          return compressPhoto(file).then(function(src){
+            if (addDreamItem({ kind: "photo", src: src, caption: "" })) added++;
+          }).catch(function(){ failed++; });
+        });
+      });
+      chain.then(function(){
+        $("dream-status").textContent = added
+          ? added + (added === 1 ? " foto colocada" : " fotos colocadas") + " no mural. Toque na legenda de cada uma para contar o que ela significa." + (failed ? " (" + failed + " não pôde ser lida.)" : "")
+          : "Não consegui ler essa imagem. Tente outra foto do aparelho.";
+        renderDream(); renderSeasonal();
+      });
+    });
+    $("dream-gen-later").addEventListener("click", function(){
+      dreamGenDismissed = true;
+      $("dream-gen-panel").hidden = true;
+      showToast("Sem pressa — monte do seu jeito e gere quando estiver pronto");
+    });
+
+    /* gerar a imagem do mural: PNG A4 desenhado no próprio aparelho */
+    var BOARD_THEMES = {
+      aqua:      { stops: ["#DFF5F5", "#85CED1", "#63BCC0"], ink: "#0B2E33", glow: "rgba(255,255,255,.8)", warm: "rgba(188,90,40,.22)" },
+      amanhecer: { stops: ["#FDEBD7", "#F4C48D", "#E0956B"], ink: "#4A2A14", glow: "rgba(255,255,255,.85)", warm: "rgba(133,206,209,.5)" },
+      noite:     { stops: ["#17454D", "#0B2E33", "#071E22"], ink: "#EAFBFB", glow: "rgba(133,206,209,.45)", warm: "rgba(188,90,40,.30)" }
+    };
+    function rr(ctx, x, y, w, h, r){
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+    function wrapLines(ctx, text, maxW){
+      var words = String(text || "").split(/\s+/).filter(Boolean), lines = [], cur = "";
+      words.forEach(function(w){
+        var test = cur ? cur + " " + w : w;
+        if (ctx.measureText(test).width <= maxW || !cur) cur = test;
+        else { lines.push(cur); cur = w; }
+      });
+      if (cur) lines.push(cur);
+      return lines;
+    }
+    function drawLotus(ctx, cx, cy, size, alpha){
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = "#FFFFFF";
+      ctx.strokeStyle = "#12626B";
+      ctx.lineWidth = size * 0.03;
+      var petals = [[0, 1], [-0.62, 0.82], [0.62, 0.82], [-1.15, 0.6], [1.15, 0.6]];
+      petals.forEach(function(p){
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(p[0]);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(size * 0.30 * p[1], -size * 0.35 * p[1], size * 0.22 * p[1], -size * 0.85 * p[1], 0, -size * p[1]);
+        ctx.bezierCurveTo(-size * 0.22 * p[1], -size * 0.85 * p[1], -size * 0.30 * p[1], -size * 0.35 * p[1], 0, 0);
+        ctx.fill(); ctx.stroke();
+        ctx.restore();
+      });
+      ctx.beginPath();
+      ctx.moveTo(cx - size * 0.85, cy + size * 0.12);
+      ctx.bezierCurveTo(cx - size * 0.4, cy + size * 0.48, cx + size * 0.4, cy + size * 0.48, cx + size * 0.85, cy + size * 0.12);
+      ctx.bezierCurveTo(cx + size * 0.45, cy + size * 0.30, cx - size * 0.45, cy + size * 0.30, cx - size * 0.85, cy + size * 0.12);
+      ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+    function loadImg(src){
+      return new Promise(function(resolve){
+        var img = new Image();
+        img.onload = function(){ resolve(img); };
+        img.onerror = function(){ resolve(null); };
+        img.src = src;
+      });
+    }
+    function buildBoardPng(){
+      var items = S.dream.items.slice();
+      var photoLoads = items.map(function(it){ return it.kind === "photo" ? loadImg(it.src) : Promise.resolve(null); });
+      var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+      return Promise.all([fontsReady].concat(photoLoads)).then(function(res){
+        var imgs = res.slice(1);
+        var W = 1240, H = 1754, M = 84;
+        var canvas = document.createElement("canvas");
+        canvas.width = W; canvas.height = H;
+        var ctx = canvas.getContext("2d");
+        var th = BOARD_THEMES[S.dream.theme] || BOARD_THEMES.aqua;
+        var grad = ctx.createLinearGradient(0, 0, W * 0.35, H);
+        grad.addColorStop(0, th.stops[0]); grad.addColorStop(0.6, th.stops[1]); grad.addColorStop(1, th.stops[2]);
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+        function blob(x, y, r, color){
+          var g = ctx.createRadialGradient(x, y, 0, x, y, r);
+          g.addColorStop(0, color); g.addColorStop(1, "rgba(255,255,255,0)");
+          ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2);
+        }
+        blob(W * 0.92, -60, 560, th.glow);
+        blob(-80, H * 1.02, 520, th.warm);
+        blob(W * 0.55, H * 1.08, 460, th.glow);
+        drawLotus(ctx, W / 2, 168, 74, 0.95);
+        ctx.fillStyle = th.ink;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        var title = (S.dream.title || "").trim() || "Meu 2027";
+        var tSize = 92;
+        ctx.font = "700 " + tSize + "px Lora, Georgia, serif";
+        while (ctx.measureText(title).width > W - M * 2 && tSize > 44) {
+          tSize -= 6; ctx.font = "700 " + tSize + "px Lora, Georgia, serif";
+        }
+        ctx.fillText(title, W / 2, 292);
+        var word = (S.dream.word || "").trim();
+        if (word) {
+          ctx.font = "italic 500 46px Lora, Georgia, serif";
+          ctx.fillText("“" + word + "”", W / 2, 362);
+        }
+        var top = word ? 430 : 396, bottom = H - 150;
+        var cols = items.length <= 1 ? 1 : items.length <= 4 ? 2 : 3;
+        var rows = Math.max(1, Math.ceil(items.length / cols));
+        var gap = 30;
+        var cellW = (W - M * 2 - gap * (cols - 1)) / cols;
+        var cellH = Math.min((bottom - top - gap * (rows - 1)) / rows, cellW * 1.18);
+        var gridH = rows * cellH + (rows - 1) * gap;
+        var startY = top + Math.max(0, (bottom - top - gridH) / 2);
+        items.forEach(function(it, i){
+          var col = i % cols, row = Math.floor(i / cols);
+          var x = M + col * (cellW + gap), y = startY + row * (cellH + gap);
+          ctx.save();
+          ctx.shadowColor = "rgba(11,46,51,.28)"; ctx.shadowBlur = 26; ctx.shadowOffsetY = 10;
+          ctx.fillStyle = "#FFFFFF";
+          rr(ctx, x, y, cellW, cellH, 34); ctx.fill();
+          ctx.restore();
+          ctx.save();
+          rr(ctx, x, y, cellW, cellH, 34); ctx.clip();
+          if (it.kind === "photo" && imgs[i]) {
+            var capH = (it.caption || "").trim() ? Math.min(108, cellH * 0.24) : 0;
+            var ih = cellH - capH, img = imgs[i];
+            var scale = Math.max(cellW / img.naturalWidth, ih / img.naturalHeight);
+            var dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
+            ctx.drawImage(img, x + (cellW - dw) / 2, y + (ih - dh) / 2, dw, dh);
+            if (capH) {
+              ctx.fillStyle = "#FFFFFF"; ctx.fillRect(x, y + ih, cellW, capH);
+              ctx.fillStyle = "#0B2E33";
+              ctx.font = "600 33px 'Public Sans', sans-serif";
+              var capLines = wrapLines(ctx, it.caption.trim(), cellW - 44).slice(0, 2);
+              capLines.forEach(function(l, li){
+                ctx.fillText(l, x + cellW / 2, y + ih + capH / 2 + (li - (capLines.length - 1) / 2) * 40);
+              });
+            }
+          } else {
+            ctx.fillStyle = catBg(it.cat); ctx.fillRect(x, y, cellW, cellH);
+            ctx.fillStyle = "#0B2E33";
+            ctx.font = "700 25px 'Public Sans', sans-serif";
+            ctx.fillText(String(it.cat || "Sonho").toUpperCase(), x + cellW / 2, y + 58);
+            var size = 47, lines = [];
+            while (size > 28) {
+              ctx.font = "600 " + size + "px Lora, Georgia, serif";
+              lines = wrapLines(ctx, it.text || "", cellW - 56);
+              if (lines.length <= 5 && lines.length * size * 1.3 < cellH - 130) break;
+              size -= 3;
+            }
+            var lh = size * 1.3, ty = y + cellH / 2 + 26 - ((lines.length - 1) * lh) / 2;
+            lines.forEach(function(l, li){ ctx.fillText(l, x + cellW / 2, ty + li * lh); });
+          }
+          ctx.restore();
+        });
+        ctx.fillStyle = th.ink;
+        ctx.font = "700 30px 'Public Sans', sans-serif";
+        ctx.fillText("E S P A Ç O   V I T H A L   ·   2 0 2 7", W / 2, H - 78);
+        return new Promise(function(resolve, reject){
+          canvas.toBlob(function(blob){ blob ? resolve(blob) : reject(new Error("png")); }, "image/png");
+        });
+      });
+    }
+    $("dream-generate").addEventListener("click", function(){
+      if (!S.dream.items.length) return;
+      var btn = this;
+      btn.disabled = true;
+      $("dream-gen-status").textContent = "Desenhando seu mural em tamanho de impressão…";
+      buildBoardPng().then(function(blob){
+        dreamBlob = blob;
+        var url = URL.createObjectURL(blob);
+        $("dream-gen-img").src = url;
+        var dl = $("dream-download");
+        dl.href = url;
+        $("dream-gen-result").hidden = false;
+        $("dream-gen-panel").hidden = false;
+        var file = null;
+        try { file = new File([blob], "mural-dos-sonhos-2027.png", { type: "image/png" }); } catch (e) {}
+        $("dream-share").hidden = !(file && navigator.canShare && navigator.canShare({ files: [file] }));
+        $("dream-gen-status").textContent = "Prontinho! Baixe a imagem e imprima em A4 colorido — depois deixe à vista, onde você passa todo dia.";
+        showToast("Imagem do mural gerada");
+      }).catch(function(){
+        $("dream-gen-status").textContent = "Algo travou ao gerar a imagem. Tente de novo — seu mural continua salvo aqui.";
+      }).then(function(){ btn.disabled = false; });
+    });
+    $("dream-share").addEventListener("click", function(){
+      if (!dreamBlob || !navigator.share) return;
+      var file = new File([dreamBlob], "mural-dos-sonhos-2027.png", { type: "image/png" });
+      navigator.share({ files: [file], title: "Meu Mural dos Sonhos 2027" }).catch(function(){});
+    });
+
+    /* ================= Encerramentos ================= */
+    var PEND_TYPES = ["Conversa", "Tarefa", "Decisão", "Perdão / soltar", "Dinheiro / papelada", "Outro"];
+    var TALK_FEELINGS = ["triste", "ansiosa(o)", "frustrada(o)", "incomodada(o)", "cansada(o)", "insegura(o)", "magoada(o)", "sobrecarregada(o)"];
+    var RITUAL_STEPS = [
+      "Respire fundo três vezes, soltando o ar bem devagar. Você chegou até aqui — isso já é muito.",
+      "Releia sua lista de pendências: o que foi encerrado, celebre; o que fica para 2027, fica de propósito, não por esquecimento.",
+      "Agradeça pelo ano que foi — inclusive pelo que ensinou doendo. Escreva três gratidões aqui embaixo.",
+      "Nomeie o que você deixa em 2026. Diga em voz alta, se puder: “isso eu não levo comigo”.",
+      "Diga sua frase de abertura do novo ciclo, como quem abre uma janela para o ar novo entrar."
+    ];
+    var pendType = PEND_TYPES[0];
+    function syncPendTypes(){
+      Array.prototype.forEach.call(document.querySelectorAll("#pend-types [data-ptype]"), function(b){
+        var sel = b.getAttribute("data-ptype") === pendType;
+        b.classList.toggle("sel", sel);
+        b.setAttribute("aria-pressed", sel ? "true" : "false");
+      });
+    }
+    function syncFeelings(){
+      var val = ($("talk-feeling").value || "").trim().toLowerCase();
+      Array.prototype.forEach.call(document.querySelectorAll("#talk-feelings [data-feeling]"), function(b){
+        var sel = b.getAttribute("data-feeling").toLowerCase() === val;
+        b.classList.toggle("sel", sel);
+        b.setAttribute("aria-pressed", sel ? "true" : "false");
+      });
+    }
+    (function buildClosureChips(){
+      var c = $("pend-types");
+      PEND_TYPES.forEach(function(t){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "chip small"; b.textContent = t;
+        b.setAttribute("data-ptype", t); b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function(){ pendType = t; syncPendTypes(); });
+        c.appendChild(b);
+      });
+      var f = $("talk-feelings");
+      TALK_FEELINGS.forEach(function(t){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "chip small"; b.textContent = t;
+        b.setAttribute("data-feeling", t); b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function(){
+          $("talk-feeling").value = t;
+          S.closures.talk.feeling = t; save(); syncFeelings();
+        });
+        f.appendChild(b);
+      });
+    })();
+    function renderPendings(){
+      var list = $("pend-list");
+      var pendings = S.closures.pendings;
+      var done = pendings.filter(function(p){ return p.status === "concluida"; }).length;
+      var now = pendings.filter(function(p){ return p.status === "agora"; }).length;
+      $("pend-bar").style.width = pendings.length ? Math.round(done / pendings.length * 100) + "%" : "0%";
+      $("pend-progress").textContent = !pendings.length
+        ? "Nenhuma pendência listada ainda. Esvazie a cabeça aqui em cima — tirar da cabeça e pôr na lista já alivia."
+        : done + " de " + pendings.length + " encerradas" +
+          (now ? " · " + now + " para resolver agora" : "") +
+          (done === pendings.length ? " — tudo encerrado. Que leveza para abrir 2027." : ". Um passo de cada vez.");
+      list.innerHTML = "";
+      var order = { agora: 0, pendente: 1, "2027": 2, concluida: 3 };
+      pendings.slice().sort(function(a, b){ return (order[a.status] || 1) - (order[b.status] || 1); }).forEach(function(p){
+        var d = document.createElement("div");
+        d.className = "pending-item" + (p.status === "concluida" ? " done" : "") + (p.status === "agora" ? " now" : "");
+        var statusTxt = { pendente: "pendente", agora: "resolver agora", concluida: "encerrada" + (p.doneDate ? " em " + fmtDate(p.doneDate) : ""), "2027": "fica para 2027, de propósito" }[p.status] || p.status;
+        d.innerHTML = "<div class='pmeta'>" + esc(p.type || "Pendência") + " · " + esc(statusTxt) + "</div>" +
+          "<div class='ptext'>" + esc(p.text) + "</div>";
+        var actions = document.createElement("div");
+        actions.className = "pending-actions";
+        function actBtn(label, cls, sel, fn){
+          var b = document.createElement("button");
+          b.type = "button"; b.textContent = label;
+          if (cls) b.className = cls;
+          if (sel) { b.classList.add("sel"); b.setAttribute("aria-pressed", "true"); }
+          b.addEventListener("click", fn);
+          actions.appendChild(b);
+        }
+        if (p.status !== "concluida") {
+          actBtn("Consigo resolver agora", "", p.status === "agora", function(){
+            p.status = p.status === "agora" ? "pendente" : "agora"; save(); renderClosures(); renderSeasonal();
+          });
+          actBtn("Encerrar ✓", "finish", false, function(){
+            p.status = "concluida"; p.doneDate = todayKey(); save(); renderClosures(); renderSeasonal();
+            showToast("Encerrado. Um peso a menos para 2027");
+          });
+          actBtn("Fica para 2027", "", p.status === "2027", function(){
+            p.status = p.status === "2027" ? "pendente" : "2027"; save(); renderClosures(); renderSeasonal();
+          });
+        } else {
+          actBtn("Reabrir", "", false, function(){
+            p.status = "pendente"; p.doneDate = ""; save(); renderClosures(); renderSeasonal();
+          });
+        }
+        actBtn("Excluir", "rm", false, function(){
+          S.closures.pendings = S.closures.pendings.filter(function(x){ return x.id !== p.id; });
+          save(); renderClosures(); renderSeasonal();
+        });
+        d.appendChild(actions);
+        list.appendChild(d);
+      });
+    }
+    function renderClosureLog(){
+      var c = $("closure-log");
+      c.innerHTML = "";
+      if (!S.closures.log.length) return;
+      var h = document.createElement("h3");
+      h.textContent = "Encerramentos registrados";
+      h.style.marginTop = "1rem";
+      c.appendChild(h);
+      S.closures.log.forEach(function(l){
+        var d = document.createElement("div");
+        d.className = "entry";
+        d.innerHTML = "<div class='when'>" + fmtDate(l.date) + " · " + esc(l.title) + "</div>" +
+          (l.decision ? "<p style='white-space:pre-wrap'>" + esc(l.decision) + "</p>" : "") +
+          "<button class='del' type='button'>Excluir registro</button>";
+        d.querySelector(".del").addEventListener("click", function(){
+          S.closures.log = S.closures.log.filter(function(x){ return x.id !== l.id; });
+          save(); renderClosureLog();
+        });
+        c.appendChild(d);
+      });
+    }
+    function renderRitual(){
+      var wrap = $("ritual-steps");
+      wrap.innerHTML = "";
+      RITUAL_STEPS.forEach(function(txt, i){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "ritual-check" + (S.closures.ritual.checks[i] ? " done" : "");
+        b.setAttribute("aria-pressed", S.closures.ritual.checks[i] ? "true" : "false");
+        b.innerHTML = "<span class='box'><span>✓</span></span><span class='rtext'><strong>Passo " + (i + 1) + ".</strong> " + esc(txt) + "</span>";
+        b.addEventListener("click", function(){
+          S.closures.ritual.checks[i] = !S.closures.ritual.checks[i];
+          save(); renderRitual();
+        });
+        wrap.appendChild(b);
+      });
+      var rit = S.closures.ritual;
+      [["ritual-grat1", rit.grat[0]], ["ritual-grat2", rit.grat[1]], ["ritual-grat3", rit.grat[2]],
+       ["ritual-leave", rit.leave], ["ritual-take", rit.take], ["ritual-phrase", rit.phrase]].forEach(function(pair){
+        if (document.activeElement !== $(pair[0])) $(pair[0]).value = pair[1] || "";
+      });
+      if (rit.closedAt) showRitualDone(false);
+    }
+    function renderClosures(){
+      syncPendTypes();
+      renderPendings();
+      var talk = S.closures.talk;
+      [["talk-who", talk.who], ["talk-fact", talk.fact], ["talk-feeling", talk.feeling],
+       ["talk-need", talk.need], ["talk-ask", talk.ask], ["talk-decision", talk.decision]].forEach(function(pair){
+        if (document.activeElement !== $(pair[0])) $(pair[0]).value = pair[1] || "";
+      });
+      syncFeelings();
+      renderClosureLog();
+      renderRitual();
+    }
+    function addPending(){
+      var txt = $("pend-text").value.trim();
+      if (!txt) { $("pend-text").focus(); return; }
+      S.closures.pendings.push({ id: uid(), text: txt, type: pendType, status: "pendente", date: todayKey(), doneDate: "" });
+      $("pend-text").value = "";
+      save(); renderClosures(); renderSeasonal();
+      $("pend-text").focus();
+    }
+    $("pend-add").addEventListener("click", addPending);
+    $("pend-text").addEventListener("keydown", function(e){ if (e.key === "Enter") addPending(); });
+    [["talk-who", "who"], ["talk-fact", "fact"], ["talk-feeling", "feeling"],
+     ["talk-need", "need"], ["talk-ask", "ask"], ["talk-decision", "decision"]].forEach(function(pair){
+      $(pair[0]).addEventListener("input", function(){
+        S.closures.talk[pair[1]] = this.value; save();
+        if (pair[1] === "feeling") syncFeelings();
+      });
+    });
+    function cleanClause(s){ return String(s || "").trim().replace(/[.\s]+$/, ""); }
+    $("talk-build").addEventListener("click", function(){
+      var t = S.closures.talk;
+      if (!cleanClause(t.fact) && !cleanClause(t.ask)) {
+        $("talk-status").textContent = "Conte ao menos o fato ou o seu pedido — com isso a gente monta sua abertura.";
+        $("talk-fact").focus();
+        return;
+      }
+      var parts = [];
+      parts.push(cleanClause(t.who)
+        ? "Oi, " + cleanClause(t.who) + ". Posso falar de uma coisa importante para mim, com calma?"
+        : "Posso falar de uma coisa importante para mim, com calma?");
+      var middle = "";
+      if (cleanClause(t.fact)) middle += "Quando " + cleanClause(t.fact).replace(/^quando\s+/i, "");
+      if (cleanClause(t.feeling)) middle += (middle ? ", eu me sinto " : "Eu me sinto ") + cleanClause(t.feeling);
+      if (cleanClause(t.need)) middle += (middle ? ", porque preciso de " : "Preciso de ") + cleanClause(t.need);
+      if (middle) parts.push(middle + ".");
+      if (cleanClause(t.ask)) {
+        var ask = cleanClause(t.ask);
+        ask = ask.charAt(0).toUpperCase() + ask.slice(1);
+        parts.push(ask + "?");
+      }
+      parts.push("Quero muito que a gente se entenda — me conta como isso chega para você?");
+      $("talk-script").textContent = "“" + parts.join(" ") + "”";
+      $("talk-script-wrap").hidden = false;
+      $("talk-status").textContent = "Roteiro pronto — leia em voz alta uma ou duas vezes, ajuste com suas palavras e respire. Você não precisa decorar: precisa se sentir segura(o) no que quer dizer.";
+      $("talk-script-wrap").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+    $("talk-copy").addEventListener("click", function(){
+      var txt = $("talk-script").textContent;
+      function done(){ $("talk-status").textContent = "Roteiro copiado. Cole onde quiser ensaiar."; }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, done);
+      else done();
+    });
+    $("talk-register").addEventListener("click", function(){
+      var t = S.closures.talk;
+      var decision = (t.decision || "").trim();
+      if (!decision) {
+        $("talk-status").textContent = "Escreva como ficou — a decisão, o combinado ou o encerramento — para registrar.";
+        $("talk-decision").focus();
+        return;
+      }
+      S.closures.log.unshift({
+        id: uid(), date: todayKey(),
+        title: cleanClause(t.who) ? "Conversa com " + cleanClause(t.who) + " encerrada" : "Encerramento registrado",
+        decision: decision
+      });
+      S.closures.talk.decision = "";
+      save(); renderClosures(); renderSeasonal();
+      $("talk-status").textContent = "Encerramento registrado. Isso não precisa ir com você para 2027.";
+      showToast("Encerramento registrado");
+    });
+    [["ritual-grat1", 0], ["ritual-grat2", 1], ["ritual-grat3", 2]].forEach(function(pair){
+      $(pair[0]).addEventListener("input", function(){
+        S.closures.ritual.grat[pair[1]] = this.value; save();
+      });
+    });
+    [["ritual-leave", "leave"], ["ritual-take", "take"], ["ritual-phrase", "phrase"]].forEach(function(pair){
+      $(pair[0]).addEventListener("input", function(){
+        S.closures.ritual[pair[1]] = this.value; save();
+      });
+    });
+    function petals(){
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var colors = ["#85CED1", "#FFFFFF", "#F4C48D", "#C9ECEC", "#E0956B"];
+      for (var i = 0; i < 36; i++) {
+        var p = document.createElement("span");
+        p.className = "petal";
+        var size = 10 + Math.random() * 12;
+        p.style.width = size + "px";
+        p.style.height = size * 1.25 + "px";
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.background = colors[i % colors.length];
+        p.style.setProperty("--drift", (Math.random() * 160 - 80) + "px");
+        p.style.animationDuration = (2.8 + Math.random() * 1.9) + "s";
+        p.style.animationDelay = (Math.random() * 0.7) + "s";
+        document.body.appendChild(p);
+        (function(el){ setTimeout(function(){ el.remove(); }, 5600); })(p);
+      }
+    }
+    function showRitualDone(celebrate){
+      var rit = S.closures.ritual;
+      var bits = [];
+      var grats = rit.grat.map(function(g){ return (g || "").trim(); }).filter(Boolean);
+      if (grats.length) bits.push("Você agradece por: " + grats.join("; ") + ".");
+      if ((rit.leave || "").trim()) bits.push("Fica em 2026: " + rit.leave.trim());
+      if ((rit.take || "").trim()) bits.push("Vai com você para 2027: " + rit.take.trim());
+      if ((rit.phrase || "").trim()) bits.push("“" + rit.phrase.trim() + "”");
+      $("ritual-done-title").textContent = "Ciclo encerrado" + (S.name ? ", " + S.name : "");
+      $("ritual-done-text").textContent =
+        (bits.length ? bits.join(" ") + " " : "") +
+        "Que 2027 te encontre mais leve — e que seu mural te lembre, todo dia, para onde você está indo.";
+      $("ritual-done").hidden = false;
+      if (celebrate) {
+        petals();
+        $("ritual-done").scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+    $("ritual-close").addEventListener("click", function(){
+      var rit = S.closures.ritual;
+      var first = !rit.closedAt;
+      rit.checks = [true, true, true, true, true];
+      rit.closedAt = todayKey();
+      if (first) {
+        S.closures.log.unshift({
+          id: uid(), date: todayKey(), title: "Ritual de fechamento do ciclo",
+          decision: (rit.phrase || "").trim()
+        });
+      }
+      save(); renderClosures(); renderSeasonal();
+      showRitualDone(true);
+      showToast("Ciclo encerrado — bem-vinda(o) a 2027");
+    });
+
     /* ================= início ================= */
     selectPattern("box");
+    restoreThoughtDraft();
+    renderInstallSlots();
     if (S.welcomed) { enterApp(); }
     else { $("view-welcome").classList.add("on"); }
     </script>
