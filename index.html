@@ -492,6 +492,91 @@
         8%{ opacity:.95; }
         100%{ transform:translate3d(var(--drift,40px),108vh,0) rotate(560deg); opacity:.25; }
       }
+
+      /* ---------- momento passatempo ---------- */
+      .game-card{ position:relative; overflow:hidden; border:1.5px solid var(--line); border-radius:22px; padding:1.2rem; margin-bottom:1rem; box-shadow:var(--shadow); background:linear-gradient(140deg, var(--surface) 45%, var(--primary-soft)); }
+      .game-card .lotus-bg{ position:absolute; right:-16px; bottom:-24px; width:132px; height:132px; opacity:.28; pointer-events:none; }
+      .game-picker{ display:grid; grid-template-columns:1fr 1fr; gap:.7rem; margin-bottom:1rem; }
+      .game-pick{ background:var(--surface); border:1.5px solid var(--line); border-radius:18px; box-shadow:var(--shadow); padding:1rem .9rem; min-height:118px; color:var(--ink); text-align:left; display:flex; flex-direction:column; gap:.4rem; font-weight:700; }
+      .game-pick .tic{ width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--primary-soft); color:var(--primary); font-size:1.35rem; line-height:1; }
+      .game-pick .tic svg{ width:24px; height:24px; }
+      .game-pick .sub{ font-size:.82rem; color:var(--muted); font-weight:400; }
+      .game-pick.sel{ border-color:var(--primary); box-shadow:0 0 0 2px var(--primary-soft), var(--shadow); }
+      .game-panel{ animation:viewIn .28s ease both; }
+      .game-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+      .game-status{ font-weight:700; color:var(--primary); }
+      @media (prefers-color-scheme: dark){ .game-status{ color:var(--aqua); } }
+      .game-done{ border:1.5px solid var(--primary); background:var(--primary-soft); border-radius:16px; padding:1rem 1.1rem; margin-top:1rem; text-align:center; }
+      .game-done h3{ margin-bottom:.3rem; }
+      /* cruzadas */
+      .cross-wrap{ max-width:520px; margin:.6rem auto; }
+      .cross-grid{ display:grid; gap:3px; }
+      .cross-cell{ position:relative; aspect-ratio:1; }
+      .cross-cell.empty{ visibility:hidden; }
+      .cross-cell input{ width:100%; height:100%; text-align:center; text-transform:uppercase; font-weight:700; font-size:clamp(.95rem,4.4vw,1.25rem); color:var(--ink); background:var(--bg); border:1.5px solid var(--line); border-radius:8px; padding:0; min-height:0; caret-color:var(--primary); }
+      .cross-cell input:focus{ outline:3px solid var(--accent); outline-offset:1px; background:var(--surface); }
+      .cross-cell.hl input{ background:var(--primary-soft); border-color:var(--primary); }
+      .cross-cell.ok input{ background:#DDEEDB; border-color:#5E8F5A; color:#24401F; }
+      .cross-cell.no input{ background:var(--accent-soft); border-color:var(--bad); color:var(--bad); }
+      .cross-num{ position:absolute; top:1px; left:4px; font-size:.6rem; font-weight:700; color:var(--muted); pointer-events:none; z-index:1; }
+      .clue-list{ list-style:none; padding:0; margin:.4rem 0; }
+      .clue-list li{ margin:.25rem 0; }
+      .clue-btn{ width:100%; text-align:left; background:var(--bg); border:1px solid var(--line); border-radius:11px; padding:.55rem .75rem; min-height:44px; color:var(--ink); }
+      .clue-btn.sel{ border-color:var(--primary); background:var(--primary-soft); font-weight:600; }
+      .clue-btn.done{ color:var(--muted); }
+      .clue-btn .n{ font-weight:800; color:var(--primary); margin-right:.35rem; }
+      @media (prefers-color-scheme: dark){ .clue-btn .n{ color:var(--aqua); } }
+      /* palavra */
+      .word-blanks{ display:flex; flex-wrap:wrap; gap:.4rem; justify-content:center; margin:1rem 0 .4rem; }
+      .word-blanks span{ width:2.15rem; height:2.9rem; display:flex; align-items:center; justify-content:center; font-family:"Lora",Georgia,serif; font-size:1.45rem; font-weight:700; border-bottom:3px solid var(--primary); color:var(--ink); }
+      .word-blanks span.miss-reveal{ color:var(--bad); border-bottom-color:var(--bad); }
+      .petals-row{ display:flex; gap:.3rem; justify-content:center; margin:.5rem 0; }
+      .petals-row svg{ width:30px; height:30px; transition:opacity .3s ease, transform .3s ease; }
+      .petals-row svg.off{ opacity:.16; transform:scale(.82) rotate(-14deg); }
+      .kbd{ display:flex; flex-wrap:wrap; gap:.38rem; justify-content:center; max-width:520px; margin:.7rem auto 0; }
+      .kbd button{ flex:0 0 calc(10% - .38rem); min-width:2.35rem; min-height:46px; border-radius:10px; border:1.5px solid var(--line); background:var(--bg); color:var(--ink); font-weight:700; font-size:1rem; padding:0; }
+      .kbd button.hit{ background:var(--aqua); border-color:var(--primary); color:var(--aqua-ink); }
+      .kbd button.miss{ opacity:.35; text-decoration:line-through; }
+      .kbd button[disabled]{ cursor:default; }
+      /* memória */
+      .mem-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:.6rem; max-width:520px; margin:.7rem auto; }
+      .mem-card{ aspect-ratio:3/3.6; border:0; background:transparent; padding:0; perspective:600px; min-height:0; }
+      .mem-inner{ display:block; position:relative; width:100%; height:100%; transition:transform .45s ease; transform-style:preserve-3d; }
+      .mem-card.open .mem-inner{ transform:rotateY(180deg); }
+      .mem-face{ position:absolute; inset:0; border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.25rem; padding:.4rem; backface-visibility:hidden; -webkit-backface-visibility:hidden; box-shadow:var(--shadow); }
+      .mem-back{ background:radial-gradient(circle at 35% 28%, #C9ECEC, var(--aqua) 60%, var(--primary)); border:1.5px solid var(--primary); }
+      .mem-back svg{ width:44%; height:44%; opacity:.95; }
+      .mem-front{ background:var(--surface); border:1.5px solid var(--line); transform:rotateY(180deg); color:var(--ink); text-align:center; }
+      .mem-front svg{ width:52%; height:52%; color:var(--primary); }
+      .mem-front .w{ font-family:"Lora",Georgia,serif; font-weight:700; font-size:clamp(.82rem,3.6vw,1.05rem); line-height:1.15; overflow-wrap:anywhere; }
+      .mem-card.matched .mem-front{ background:var(--primary-soft); border-color:var(--primary); }
+      .mem-card[disabled]{ cursor:default; }
+      /* xadrez */
+      .chess-wrap{ max-width:540px; margin:.6rem auto; }
+      .chess-board{ display:grid; grid-template-columns:repeat(8,1fr); border:3px solid var(--primary); border-radius:14px; overflow:hidden; box-shadow:var(--shadow); }
+      .sq{ position:relative; aspect-ratio:1; border:0; padding:0; min-height:0; font-size:clamp(1.55rem,8.2vw,2.5rem); line-height:1; display:flex; align-items:center; justify-content:center; }
+      .sq.light{ background:#EAF6F3; }
+      .sq.dark{ background:#7FBFC2; }
+      @media (prefers-color-scheme: dark){ .sq.light{ background:#C9ECEC; } .sq.dark{ background:#3E7C82; } }
+      .sq .pc{ pointer-events:none; }
+      .sq .pc.w{ color:#FFFFFF; text-shadow:0 1px 2px rgba(11,46,51,.85), 0 0 3px rgba(11,46,51,.7); }
+      .sq .pc.b{ color:#10333A; text-shadow:0 1px 1px rgba(255,255,255,.45); }
+      .sq.sel{ box-shadow:inset 0 0 0 4px var(--accent); }
+      .sq.last{ box-shadow:inset 0 0 0 100px rgba(244,196,141,.55); }
+      .sq.sel.last{ box-shadow:inset 0 0 0 4px var(--accent), inset 0 0 0 100px rgba(244,196,141,.55); }
+      .sq.check{ box-shadow:inset 0 0 0 100px rgba(179,64,46,.55); }
+      .sq .dotm{ position:absolute; width:26%; height:26%; border-radius:50%; background:rgba(11,46,51,.4); pointer-events:none; }
+      .sq .ringm{ position:absolute; inset:4%; border-radius:50%; border:4px solid rgba(11,46,51,.45); pointer-events:none; }
+      .sq .coord{ position:absolute; font-size:.58rem; font-weight:700; opacity:.75; pointer-events:none; color:#0B2E33; }
+      .sq .coord.file{ right:3px; bottom:2px; }
+      .sq .coord.rank{ left:3px; top:2px; }
+      .captured{ min-height:1.9rem; font-size:1.35rem; line-height:1.4; letter-spacing:.08em; }
+      .captured .pc.w{ color:#FFFFFF; text-shadow:0 1px 2px rgba(11,46,51,.85), 0 0 3px rgba(11,46,51,.7); }
+      .captured .pc.b{ color:var(--ink); }
+      .moves-list{ max-height:9.5rem; overflow:auto; background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:.6rem .9rem; font-size:.94rem; }
+      .moves-list ol{ margin:0; padding-left:1.5rem; }
+      .moves-list li{ padding:.12rem 0; }
+
       @media (prefers-reduced-motion: reduce){
         *{ transition:none !important; animation:none !important; }
       }
@@ -544,6 +629,7 @@
             <li><strong>Diário</strong> — escreva livremente; suas páginas ficam guardadas aqui.</li>
             <li><strong>Manejos e SOS</strong> — protocolos passo a passo para ansiedade, ruminação, insônia, procrastinação e momentos difíceis.</li>
             <li><strong>Fim de ano</strong> — monte seu Mural dos Sonhos 2027 com fotos e palavras, e faça seus Encerramentos para abrir o novo ciclo mais leve.</li>
+            <li><strong>Momento Passatempo</strong> — palavras cruzadas, acerte a palavra, jogo da memória e xadrez contra o computador, para uma pausa leve.</li>
             <li><strong>Progresso</strong> — sua sequência de dias, minutos de meditação e o gráfico do seu humor.</li>
           </ol>
         </div>
@@ -573,6 +659,8 @@
         <p class="group-label">Fim de ano</p>
         <button class="navbtn" data-nav="mural" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.7 4.6L18 9l-4.3 1.4L12 15l-1.7-4.6L6 9l4.3-1.4Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"/><path d="M5 16l.6 1.7L7.3 18.3l-1.7.6L5 20.6l-.6-1.7L2.7 18.3l1.7-.6Z"/></svg>Mural dos Sonhos 2027</button>
         <button class="navbtn" data-nav="encerramentos" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4h-4"/></svg>Encerramentos</button>
+        <p class="group-label">Pausa leve</p>
+        <button class="navbtn" data-nav="passatempo" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>Momento Passatempo</button>
         <p class="group-label">Estudar</p>
         <a class="navbtn" href="https://espacovithal.github.io/blog/" target="_blank" rel="noopener" style="text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Blog · Biblioteca de estudos</a>
         <p class="group-label">Você</p>
@@ -614,6 +702,15 @@
               <button class="tile" data-nav="tcc" type="button"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg></span>Registrar pensamento<span class="sub">TCC passo a passo</span></button>
               <button class="tile" data-nav="diario" type="button"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Escrever no diário<span class="sub">Sua página de hoje</span></button>
               <button class="tile sos-tile" data-nav="sos" type="button"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m5.6 5.6 3 3M15.4 15.4l3 3M18.4 5.6l-3 3M8.6 15.4l-3 3"/></svg></span>Estou mal agora<span class="sub">SOS: regulação rápida</span></button>
+            </div>
+            <div class="game-card">
+              <svg class="lotus-bg" aria-hidden="true"><use href="#lotus"></use></svg>
+              <span class="tag">Momento Passatempo</span>
+              <h2>Uma pausa leve para a mente</h2>
+              <p>Palavras cruzadas, acerte a palavra, jogo da memória e uma partida tranquila de xadrez contra o computador — para respirar entre uma prática e outra, sem pressa e sem cobrança.</p>
+              <div class="btnrow" style="position:relative">
+                <button class="btn" data-nav="passatempo" type="button">Abrir os jogos</button>
+              </div>
             </div>
             <div class="install-slot" data-install="hoje"></div>
 
@@ -988,6 +1085,7 @@
                 <li><strong>SOS</strong> — aterramento 5-4-3-2-1 e saídas rápidas para momentos difíceis.</li>
                 <li><strong>Mural dos Sonhos 2027</strong> — junte fotos e palavras do que você quer realizar, gere a imagem do mural e imprima para deixar à vista.</li>
                 <li><strong>Encerramentos</strong> — liste o que está pendente, prepare a conversa difícil e feche o ciclo com um ritual simples antes do novo ano.</li>
+                <li><strong>Momento Passatempo</strong> — pausa lúdica com palavras cruzadas de bem-estar, acerte a palavra com dicas, jogo da memória de símbolos e xadrez contra o computador em ritmo leve. Seu placar de pausas fica só neste aparelho.</li>
                 <li><strong>Progresso</strong> — sequência de dias, minutos meditados e o gráfico do seu humor.</li>
               </ol>
               <p class="muted" style="margin-bottom:0">Tudo salva automaticamente neste aparelho enquanto você usa. Este espaço é um apoio de autoconhecimento e não substitui psicoterapia ou acompanhamento médico.</p>
@@ -1049,7 +1147,7 @@
             <h1>Privacidade</h1>
             <div class="card">
               <h2>Onde ficam os seus dados</h2>
-              <p>Tudo o que você escreve neste espaço — check-ins, diário, registros de pensamentos, técnicas, progresso, seus encerramentos e o Mural dos Sonhos 2027, <strong>inclusive as fotos que você adiciona ao mural</strong> (comprimidas para caber) — fica salvo <strong>somente no armazenamento local do navegador, no seu próprio aparelho</strong>. As fotos não são enviadas para lugar nenhum; a imagem gerada do mural é criada no seu aparelho, para você baixar e imprimir se quiser.</p>
+              <p>Tudo o que você escreve neste espaço — check-ins, diário, registros de pensamentos, técnicas, progresso, seus encerramentos, seu placar do Momento Passatempo e o Mural dos Sonhos 2027, <strong>inclusive as fotos que você adiciona ao mural</strong> (comprimidas para caber) — fica salvo <strong>somente no armazenamento local do navegador, no seu próprio aparelho</strong>. As fotos não são enviadas para lugar nenhum; a imagem gerada do mural é criada no seu aparelho, para você baixar e imprimir se quiser.</p>
               <p><strong>Não há servidor</strong> recebendo suas informações. Não há conta, nem login, nem senha. Não há rastreamento, nem coleta de dados, nem estatísticas de uso. A autora deste espaço <strong>não tem acesso</strong> ao que você registra: ela não vê seus textos, seu humor, nem sabe que você usa o app.</p>
               <h2 style="margin-top:1.2rem">Seu histórico fica aqui</h2>
               <p>Todo o seu histórico — check-ins, diário, registros, técnicas, meditações e também o feedback salvo — fica <strong>no próprio aplicativo, neste aparelho</strong>, de forma simples. Nada pede seu e-mail e nada é enviado automaticamente: a única exceção é o botão de WhatsApp na tela de Feedback, que só envia a mensagem que você escreveu se você tocar nele e confirmar o envio no seu WhatsApp. Você pode reler tudo aqui dentro quando quiser.</p>
@@ -1242,10 +1340,152 @@
             </div>
           </section>
 
+          <!-- ===== MOMENTO PASSATEMPO ===== -->
+          <section id="view-passatempo" class="view">
+            <h1>Momento Passatempo</h1>
+            <p class="muted">Uma pausa leve para a mente, sem pressa e sem cobrança: palavras, memória e um tabuleiro para respirar entre uma prática e outra. É só passatempo — jogue pelo prazer de jogar.</p>
+            <div class="statrow" id="game-stats" aria-live="polite"></div>
+
+            <div class="game-picker" role="group" aria-label="Escolha um jogo">
+              <button class="game-pick" type="button" data-game="cruzadas">
+                <span class="tic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span>
+                Palavras cruzadas<span class="sub">Grade curta com palavras do bem-estar</span>
+              </button>
+              <button class="game-pick" type="button" data-game="palavra">
+                <span class="tic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20 12 4l7 16M7.6 14h8.8"/></svg></span>
+                Acerte a palavra<span class="sub">Adivinhe letra a letra, com dicas</span>
+              </button>
+              <button class="game-pick" type="button" data-game="memoria">
+                <span class="tic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="8" height="14" rx="2"/><rect x="13" y="5" width="8" height="14" rx="2"/><path d="M7 12h.01M17 12h.01"/></svg></span>
+                Jogo da memória<span class="sub">Combine cada símbolo com sua palavra</span>
+              </button>
+              <button class="game-pick" type="button" data-game="xadrez">
+                <span class="tic" aria-hidden="true">♞</span>
+                Xadrez<span class="sub">Uma partida tranquila contra o computador</span>
+              </button>
+            </div>
+
+            <!-- cruzadas -->
+            <div class="card game-panel" id="panel-cruzadas" hidden>
+              <div class="game-head">
+                <div>
+                  <span class="tag">Palavras cruzadas</span>
+                  <h2 id="cross-title">Cruzadas do bem-estar</h2>
+                  <p class="muted small" style="margin-bottom:0">Toque numa dica para destacar a palavra e digite as letras. Sem acentos — vale só a letra.</p>
+                </div>
+                <span class="game-status" id="cross-progress" aria-live="polite"></span>
+              </div>
+              <div class="cross-wrap"><div class="cross-grid" id="cross-grid" role="group" aria-label="Grade de palavras cruzadas"></div></div>
+              <h3>Verticais</h3>
+              <ul class="clue-list" id="cross-clues-down"></ul>
+              <h3>Horizontais</h3>
+              <ul class="clue-list" id="cross-clues-across"></ul>
+              <div class="btnrow">
+                <button class="btn" id="cross-check" type="button">Conferir</button>
+                <button class="btn secondary" id="cross-hint" type="button">Revelar uma letra</button>
+                <button class="btn ghost" id="cross-new" type="button">Outra grade</button>
+              </div>
+              <p class="small muted" id="cross-status" style="margin-top:.6rem" aria-live="polite"></p>
+              <div class="game-done" id="cross-done" hidden>
+                <h3>Grade completa</h3>
+                <p style="margin-bottom:.6rem">Todas as palavras no lugar. Respire fundo e, se quiser, encare outra grade.</p>
+                <button class="btn" id="cross-again" type="button">Jogar outra grade</button>
+              </div>
+            </div>
+
+            <!-- acerte a palavra -->
+            <div class="card game-panel" id="panel-palavra" hidden>
+              <div class="game-head">
+                <div>
+                  <span class="tag">Acerte a palavra</span>
+                  <h2>Qual é a palavra?</h2>
+                  <p class="muted small" style="margin-bottom:0">Uma palavra do universo do Espaço, escondida letra a letra. Você tem 7 pétalas: cada letra errada faz uma pétala cair — sem drama, é só um jogo.</p>
+                </div>
+                <span class="game-status" id="word-progress" aria-live="polite"></span>
+              </div>
+              <div class="petals-row" id="word-petals" aria-hidden="true"></div>
+              <p style="text-align:center; margin-bottom:.2rem"><span class="tag" id="word-cat">Tema</span></p>
+              <p id="word-hint" style="text-align:center; font-family:'Lora',Georgia,serif; font-size:1.12rem; margin-bottom:0"></p>
+              <div class="word-blanks" id="word-blanks" aria-live="polite"></div>
+              <p class="small muted" id="word-wrong" style="text-align:center; min-height:1.4rem"></p>
+              <div class="kbd" id="word-kbd" role="group" aria-label="Teclado de letras"></div>
+              <div class="btnrow" style="justify-content:center">
+                <button class="btn secondary" id="word-extra-hint" type="button">Quero outra dica</button>
+                <button class="btn ghost" id="word-new" type="button">Outra palavra</button>
+              </div>
+              <p class="small muted" id="word-status" style="text-align:center; margin-top:.6rem" aria-live="polite"></p>
+              <div class="game-done" id="word-done" hidden>
+                <h3 id="word-done-title">Você acertou</h3>
+                <p id="word-done-text" style="margin-bottom:.6rem"></p>
+                <button class="btn" id="word-again" type="button">Nova palavra</button>
+              </div>
+            </div>
+
+            <!-- memória -->
+            <div class="card game-panel" id="panel-memoria" hidden>
+              <div class="game-head">
+                <div>
+                  <span class="tag">Jogo da memória</span>
+                  <h2>Símbolo e palavra</h2>
+                  <p class="muted small" style="margin-bottom:0">Vire duas cartas por vez e combine cada símbolo do Espaço com a sua palavra: lótus, respirar, gratidão e companhia.</p>
+                </div>
+                <span class="game-status" id="mem-progress" aria-live="polite"></span>
+              </div>
+              <div class="mem-grid" id="mem-grid" role="group" aria-label="Cartas do jogo da memória"></div>
+              <div class="btnrow" style="justify-content:center">
+                <button class="btn secondary" id="mem-new" type="button">Embaralhar de novo</button>
+              </div>
+              <p class="small muted" id="mem-status" style="text-align:center; margin-top:.6rem" aria-live="polite"></p>
+              <div class="game-done" id="mem-done" hidden>
+                <h3>Todos os pares encontrados</h3>
+                <p id="mem-done-text" style="margin-bottom:.6rem"></p>
+                <button class="btn" id="mem-again" type="button">Jogar de novo</button>
+              </div>
+            </div>
+
+            <!-- xadrez -->
+            <div class="card game-panel" id="panel-xadrez" hidden>
+              <div class="game-head">
+                <div>
+                  <span class="tag">Xadrez</span>
+                  <h2>Uma partida tranquila</h2>
+                  <p class="muted small" style="margin-bottom:0">Você joga com as <strong>brancas</strong>. Toque numa peça para ver para onde ela pode ir e toque na casa de destino. O peão que chega ao fim vira dama automaticamente. Sem relógio, sem pressa.</p>
+                </div>
+                <span class="game-status" id="chess-status" aria-live="polite">Sua vez</span>
+              </div>
+              <label class="flabel" for="chess-level">Ritmo do computador</label>
+              <div class="chiprow" id="chess-level" role="group" aria-label="Nível do computador">
+                <button class="chip sel" type="button" data-level="leve">Leve · para relaxar</button>
+                <button class="chip" type="button" data-level="amigavel">Amigável · um pouco mais esperto</button>
+              </div>
+              <div class="chess-wrap">
+                <p class="small muted" style="margin:.4rem 0 0">Peças suas capturadas pelo computador</p>
+                <div class="captured" id="chess-cap-by-black" aria-label="Peças brancas capturadas"></div>
+                <div class="chess-board" id="chess-board" role="group" aria-label="Tabuleiro de xadrez"></div>
+                <p class="small muted" style="margin:.5rem 0 0">Peças do computador que você capturou</p>
+                <div class="captured" id="chess-cap-by-white" aria-label="Peças pretas capturadas"></div>
+              </div>
+              <div class="btnrow" style="justify-content:center">
+                <button class="btn secondary" id="chess-undo" type="button">Desfazer lance</button>
+                <button class="btn ghost" id="chess-new" type="button">Nova partida</button>
+              </div>
+              <div class="game-done" id="chess-done" hidden>
+                <h3 id="chess-done-title">Fim da partida</h3>
+                <p id="chess-done-text" style="margin-bottom:.6rem"></p>
+                <button class="btn" id="chess-again" type="button">Jogar outra partida</button>
+              </div>
+              <h3 style="margin-top:1.1rem">Lances da partida</h3>
+              <div class="moves-list" id="chess-moves"><p class="muted small" style="margin:0">Nenhum lance ainda — as brancas começam.</p></div>
+            </div>
+
+            <p class="small muted" style="margin-top:1rem">Seu placar de pausas fica salvo só neste aparelho, junto com o resto do seu Espaço. Passatempo não substitui prática nem cuidado profissional — é só um respiro lúdico no meio do dia.</p>
+          </section>
+
           <!-- ===== MAIS ===== -->
           <section id="view-mais" class="view">
             <h1>Mais</h1>
             <div class="maisgrid">
+              <button data-nav="passatempo" type="button">Momento Passatempo<span class="sub">Cruzadas, palavra, memória e xadrez</span></button>
               <button data-nav="mural" type="button">Mural dos Sonhos 2027<span class="sub">Fotos e palavras do seu próximo ano</span></button>
               <button data-nav="encerramentos" type="button">Encerramentos<span class="sub">Conclua o pendente e abra o novo ciclo</span></button>
               <a href="https://espacovithal.github.io/blog/" target="_blank" rel="noopener" style="text-decoration:none">Blog · Biblioteca de estudos<span class="sub">A ciência por trás de cada técnica</span></a>
@@ -1407,6 +1647,7 @@
       return { welcomed:false, name:"", checkins:{}, meditations:[], thoughts:[], experiments:[],
                activation:[], exposure:[], diary:[], feedback:{rating:0, text:"", type:"Sugestão"}, feedbacks:[],
                installHintDismissed:false, thoughtDraft:null,
+               games:{ plays:{cruzadas:0,palavra:0,memoria:0,xadrez:0}, wins:{cruzadas:0,palavra:0,memoria:0,xadrez:0}, streak:0, lastDay:"" },
                dream:{ title:"Meu 2027", word:"", theme:"aqua", items:[] },
                closures:{ pendings:[], log:[],
                  talk:{ who:"", fact:"", feeling:"", need:"", ask:"", decision:"" },
@@ -1430,6 +1671,10 @@
       S.closures.ritual = Object.assign(b.closures.ritual, S.closures.ritual || {});
       if (!Array.isArray(S.closures.ritual.checks)) S.closures.ritual.checks = b.closures.ritual.checks;
       if (!Array.isArray(S.closures.ritual.grat)) S.closures.ritual.grat = ["", "", ""];
+      if (!S.games || typeof S.games !== "object") S.games = b.games;
+      S.games = Object.assign(b.games, S.games);
+      S.games.plays = Object.assign(b.games.plays, S.games.plays || {});
+      S.games.wins = Object.assign(b.games.wins, S.games.wins || {});
     })();
     function save(){
       var ok = true;
@@ -3294,6 +3539,835 @@
       showRitualDone(true);
       showToast("Ciclo encerrado — bem-vinda(o) a 2027");
     });
+
+
+    /* ================= momento passatempo ================= */
+    function stripAccents(s){ return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase(); }
+    function shuffleArr(a){ for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+    function recordGame(kind, won){
+      if (!S.games) S.games = blankState().games;
+      S.games.plays[kind] = (S.games.plays[kind] || 0) + 1;
+      if (won) S.games.wins[kind] = (S.games.wins[kind] || 0) + 1;
+      var today = todayKey();
+      if (S.games.lastDay !== today) {
+        var y = new Date(); y.setDate(y.getDate() - 1);
+        S.games.streak = (S.games.lastDay === dkey(y)) ? (S.games.streak || 0) + 1 : 1;
+        S.games.lastDay = today;
+      }
+      save(); renderGameStats();
+    }
+    function renderGameStats(){
+      var el = $("game-stats"); if (!el) return;
+      var g = S.games || blankState().games;
+      var plays = (g.plays.cruzadas || 0) + (g.plays.palavra || 0) + (g.plays.memoria || 0) + (g.plays.xadrez || 0);
+      var wins = (g.wins.cruzadas || 0) + (g.wins.palavra || 0) + (g.wins.memoria || 0) + (g.wins.xadrez || 0);
+      el.innerHTML =
+        "<span class='statchip'>" + plays + " <span class='muted'>" + (plays === 1 ? "pausa jogada" : "pausas jogadas") + "</span></span>" +
+        "<span class='statchip'>" + wins + " <span class='muted'>" + (wins === 1 ? "jogo concluído" : "jogos concluídos") + "</span></span>" +
+        "<span class='statchip'>" + (g.streak || 0) + " <span class='muted'>" + ((g.streak || 0) === 1 ? "dia de pausa seguida" : "dias de pausa seguidos") + "</span></span>";
+    }
+    var currentGame = null;
+    function openGame(kind){
+      currentGame = kind;
+      ["cruzadas", "palavra", "memoria", "xadrez"].forEach(function(k){
+        $("panel-" + k).hidden = k !== kind;
+      });
+      var picks = document.querySelectorAll("[data-game]");
+      for (var i = 0; i < picks.length; i++) picks[i].classList.toggle("sel", picks[i].getAttribute("data-game") === kind);
+      if (kind === "cruzadas" && !crossState) newCrossword();
+      if (kind === "palavra" && !wordState) newWordGame();
+      if (kind === "memoria" && !memState) newMemory();
+      if (kind === "xadrez" && !chessState) newChess();
+      var panel = $("panel-" + kind);
+      if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    document.addEventListener("click", function(e){
+      var t = e.target.closest ? e.target.closest("[data-game]") : null;
+      if (t) openGame(t.getAttribute("data-game"));
+    });
+
+    /* ---------- palavras cruzadas ---------- */
+    var CROSS_PUZZLES = [
+      { title: "Respira e volta", rows: 8, cols: 9, words: [
+        { w: "PRESENCA", r: 0, c: 3, d: "down", clue: "Estar aqui, agora, com a atenção no momento" },
+        { w: "PAZ", r: 0, c: 3, d: "across", clue: "O que a gente sente quando a mente aquieta" },
+        { w: "RESPIRA", r: 2, c: 2, d: "across", clue: "Conselho curto para a hora da ansiedade: “só ___”" },
+        { w: "LEVE", r: 4, c: 2, d: "across", clue: "Como a gente quer atravessar o dia, sem peso extra" },
+        { w: "CORPO", r: 6, c: 3, d: "across", clue: "Ele avisa antes da cabeça: escute o seu" }
+      ]},
+      { title: "Olhar com carinho", rows: 8, cols: 9, words: [
+        { w: "GRATIDAO", r: 0, c: 3, d: "down", clue: "Reconhecer o que já está bom, mesmo no dia difícil" },
+        { w: "GENTIL", r: 0, c: 3, d: "across", clue: "Jeito de falar consigo quando algo dá errado" },
+        { w: "CALMA", r: 2, c: 2, d: "across", clue: "Ela volta devagar, uma respiração de cada vez" },
+        { w: "VIDA", r: 4, c: 2, d: "across", clue: "Acontece agora, um dia de cada vez" },
+        { w: "ALMA", r: 6, c: 3, d: "across", clue: "Parte profunda da gente, que pede silêncio e verdade" }
+      ]},
+      { title: "Um passo de cada vez", rows: 7, cols: 10, words: [
+        { w: "CORAGEM", r: 0, c: 3, d: "down", clue: "Agir mesmo com medo, em doses pequenas" },
+        { w: "CALMA", r: 0, c: 3, d: "across", clue: "Estado que buscamos ao respirar devagar" },
+        { w: "RESPIRA", r: 2, c: 3, d: "across", clue: "Primeiro passo de quase todo manejo" },
+        { w: "AGUA", r: 4, c: 2, d: "across", clue: "Um copo dela também é autocuidado" },
+        { w: "MENTE", r: 6, c: 3, d: "across", clue: "Ela produz pensamentos — que não são fatos" }
+      ]},
+      { title: "Cuidar de si", rows: 9, cols: 9, words: [
+        { w: "DESCANSO", r: 0, c: 3, d: "down", clue: "Não é prêmio por produzir: é necessidade" },
+        { w: "DIARIO", r: 0, c: 3, d: "across", clue: "Página onde a cabeça esvazia e se organiza" },
+        { w: "SONO", r: 2, c: 2, d: "across", clue: "Horário fixo para acordar ajuda a regular o dele" },
+        { w: "PAUSA", r: 4, c: 2, d: "across", clue: "Pequena parada que devolve o fôlego" },
+        { w: "AMOR", r: 6, c: 2, d: "across", clue: "Começa pelo jeito de se tratar" },
+        { w: "SOL", r: 8, c: 3, d: "across", clue: "Luz da manhã que acorda o corpo e o humor" }
+      ]}
+    ];
+    var crossState = null, crossIndex = Math.floor(Math.random() * CROSS_PUZZLES.length);
+    function crossCellsOf(word){
+      var cells = [];
+      for (var i = 0; i < word.w.length; i++) cells.push({ r: word.r + (word.d === "down" ? i : 0), c: word.c + (word.d === "across" ? i : 0), ch: word.w[i] });
+      return cells;
+    }
+    function newCrossword(){
+      var p = CROSS_PUZZLES[crossIndex % CROSS_PUZZLES.length];
+      var solution = {}, numbers = {}, n = 0;
+      p.words.forEach(function(word){
+        crossCellsOf(word).forEach(function(cell){ solution[cell.r + "," + cell.c] = cell.ch; });
+      });
+      /* numeração clássica: da esquerda para a direita, de cima para baixo */
+      var starts = {};
+      p.words.forEach(function(word){ starts[word.r + "," + word.c] = true; });
+      for (var r = 0; r < p.rows; r++) for (var c = 0; c < p.cols; c++) {
+        if (starts[r + "," + c]) numbers[r + "," + c] = ++n;
+      }
+      crossState = { puzzle: p, solution: solution, numbers: numbers, sel: 0, done: false, counted: false };
+      $("cross-title").textContent = p.title;
+      $("cross-done").hidden = true;
+      $("cross-status").textContent = "";
+      var grid = $("cross-grid");
+      grid.style.gridTemplateColumns = "repeat(" + p.cols + ", 1fr)";
+      grid.innerHTML = "";
+      for (var rr = 0; rr < p.rows; rr++) for (var cc = 0; cc < p.cols; cc++) {
+        var key = rr + "," + cc;
+        var div = document.createElement("div");
+        div.className = "cross-cell" + (solution[key] ? "" : " empty");
+        if (solution[key]) {
+          if (numbers[key]) { var num = document.createElement("span"); num.className = "cross-num"; num.textContent = numbers[key]; div.appendChild(num); }
+          var inp = document.createElement("input");
+          inp.type = "text"; inp.maxLength = 1; inp.autocomplete = "off"; inp.autocapitalize = "characters";
+          inp.setAttribute("aria-label", "Linha " + (rr + 1) + ", coluna " + (cc + 1));
+          inp.dataset.r = rr; inp.dataset.c = cc;
+          inp.addEventListener("input", onCrossInput);
+          inp.addEventListener("keydown", onCrossKey);
+          inp.addEventListener("focus", onCrossFocus);
+          div.appendChild(inp);
+        }
+        grid.appendChild(div);
+      }
+      renderCrossClues();
+      selectCrossWord(0, false);
+      updateCrossProgress();
+    }
+    function crossInput(r, c){ return document.querySelector("#cross-grid input[data-r='" + r + "'][data-c='" + c + "']"); }
+    function renderCrossClues(){
+      var p = crossState.puzzle;
+      [["down", "cross-clues-down"], ["across", "cross-clues-across"]].forEach(function(pair){
+        var ul = $(pair[1]); ul.innerHTML = "";
+        p.words.forEach(function(word, idx){
+          if (word.d !== pair[0]) return;
+          var li = document.createElement("li");
+          var btn = document.createElement("button");
+          btn.type = "button"; btn.className = "clue-btn"; btn.dataset.word = idx;
+          btn.innerHTML = "<span class='n'>" + crossState.numbers[word.r + "," + word.c] + ".</span>" + esc(word.clue) + " <span class='muted'>(" + word.w.length + " letras)</span>";
+          btn.addEventListener("click", function(){ selectCrossWord(idx, true); });
+          li.appendChild(btn); ul.appendChild(li);
+        });
+      });
+    }
+    function selectCrossWord(idx, focus){
+      if (!crossState) return;
+      crossState.sel = idx;
+      var word = crossState.puzzle.words[idx];
+      var cells = document.querySelectorAll("#cross-grid .cross-cell");
+      cells.forEach(function(cell){ cell.classList.remove("hl"); });
+      crossCellsOf(word).forEach(function(cell){
+        var inp = crossInput(cell.r, cell.c);
+        if (inp) inp.parentElement.classList.add("hl");
+      });
+      var btns = document.querySelectorAll(".clue-btn");
+      btns.forEach(function(b){ b.classList.toggle("sel", Number(b.dataset.word) === idx); });
+      if (focus) {
+        var target = null;
+        crossCellsOf(word).forEach(function(cell){
+          var inp = crossInput(cell.r, cell.c);
+          if (!target && inp && !inp.value) target = inp;
+        });
+        if (!target) { var f = crossCellsOf(word)[0]; target = crossInput(f.r, f.c); }
+        if (target) target.focus();
+      }
+    }
+    function onCrossFocus(e){
+      var r = Number(e.target.dataset.r), c = Number(e.target.dataset.c);
+      var words = crossState.puzzle.words;
+      var inSel = crossCellsOf(words[crossState.sel]).some(function(cell){ return cell.r === r && cell.c === c; });
+      if (!inSel) {
+        for (var i = 0; i < words.length; i++) {
+          if (crossCellsOf(words[i]).some(function(cell){ return cell.r === r && cell.c === c; })) { selectCrossWord(i, false); break; }
+        }
+      }
+      e.target.select();
+    }
+    function onCrossInput(e){
+      var v = stripAccents(e.target.value).replace(/[^A-Z]/g, "");
+      e.target.value = v.slice(-1);
+      e.target.parentElement.classList.remove("ok", "no");
+      if (v) {
+        var word = crossState.puzzle.words[crossState.sel];
+        var cells = crossCellsOf(word);
+        var pos = cells.findIndex(function(cell){ return cell.r === Number(e.target.dataset.r) && cell.c === Number(e.target.dataset.c); });
+        for (var i = pos + 1; i < cells.length; i++) {
+          var inp = crossInput(cells[i].r, cells[i].c);
+          if (inp && !inp.value) { inp.focus(); break; }
+          if (i === cells.length - 1 && inp) inp.focus();
+        }
+      }
+      updateCrossProgress();
+      checkCrossComplete();
+    }
+    function onCrossKey(e){
+      if (e.key !== "Backspace" || e.target.value) return;
+      var word = crossState.puzzle.words[crossState.sel];
+      var cells = crossCellsOf(word);
+      var pos = cells.findIndex(function(cell){ return cell.r === Number(e.target.dataset.r) && cell.c === Number(e.target.dataset.c); });
+      if (pos > 0) { var inp = crossInput(cells[pos - 1].r, cells[pos - 1].c); if (inp) { inp.focus(); inp.select(); } }
+    }
+    function crossFilled(){
+      var total = 0, filled = 0, right = 0;
+      Object.keys(crossState.solution).forEach(function(key){
+        total++;
+        var parts = key.split(",");
+        var inp = crossInput(Number(parts[0]), Number(parts[1]));
+        if (inp && inp.value) { filled++; if (stripAccents(inp.value) === crossState.solution[key]) right++; }
+      });
+      return { total: total, filled: filled, right: right };
+    }
+    function updateCrossProgress(){
+      if (!crossState) return;
+      var f = crossFilled();
+      $("cross-progress").textContent = f.filled + " de " + f.total + " letras";
+      crossState.puzzle.words.forEach(function(word, idx){
+        var doneWord = crossCellsOf(word).every(function(cell){
+          var inp = crossInput(cell.r, cell.c);
+          return inp && stripAccents(inp.value) === cell.ch;
+        });
+        var btn = document.querySelector(".clue-btn[data-word='" + idx + "']");
+        if (btn) btn.classList.toggle("done", doneWord);
+      });
+    }
+    function checkCrossComplete(){
+      var f = crossFilled();
+      if (f.filled === f.total && f.right === f.total && !crossState.done) {
+        crossState.done = true;
+        $("cross-done").hidden = false;
+        $("cross-status").textContent = "";
+        if (!crossState.counted) { crossState.counted = true; recordGame("cruzadas", true); }
+        petals();
+      }
+    }
+    $("cross-check").addEventListener("click", function(){
+      if (!crossState) return;
+      var wrong = 0, empty = 0;
+      Object.keys(crossState.solution).forEach(function(key){
+        var parts = key.split(",");
+        var inp = crossInput(Number(parts[0]), Number(parts[1]));
+        if (!inp) return;
+        inp.parentElement.classList.remove("ok", "no");
+        if (!inp.value) empty++;
+        else if (stripAccents(inp.value) === crossState.solution[key]) inp.parentElement.classList.add("ok");
+        else { inp.parentElement.classList.add("no"); wrong++; }
+      });
+      var f = crossFilled();
+      $("cross-status").textContent = wrong === 0 && empty === 0 ? "Tudo certo por aqui."
+        : wrong === 0 ? "Nenhuma letra errada até agora — faltam " + empty + " casas. Continue no seu ritmo."
+        : f.right + " letras certas e " + wrong + (wrong === 1 ? " para rever" : " para rever") + (empty ? ", com " + empty + " casas vazias" : "") + ". Sem pressa.";
+      checkCrossComplete();
+    });
+    $("cross-hint").addEventListener("click", function(){
+      if (!crossState) return;
+      var word = crossState.puzzle.words[crossState.sel];
+      var cells = crossCellsOf(word);
+      var target = null;
+      cells.forEach(function(cell){
+        var inp = crossInput(cell.r, cell.c);
+        if (!target && inp && stripAccents(inp.value) !== cell.ch) target = { inp: inp, ch: cell.ch };
+      });
+      if (!target) { $("cross-status").textContent = "Esta palavra já está completa. Escolha outra dica."; return; }
+      target.inp.value = target.ch;
+      target.inp.parentElement.classList.remove("no");
+      target.inp.parentElement.classList.add("ok");
+      $("cross-status").textContent = "Uma letra revelada: " + target.ch + ". O resto é com você.";
+      updateCrossProgress(); checkCrossComplete();
+    });
+    function nextCrossword(){ crossIndex = (crossIndex + 1) % CROSS_PUZZLES.length; newCrossword(); }
+    $("cross-new").addEventListener("click", nextCrossword);
+    $("cross-again").addEventListener("click", nextCrossword);
+
+    /* ---------- acerte a palavra ---------- */
+    var WORD_BANK = [
+      { w: "GRATIDAO", cat: "Olhar", hint: "Reconhecer o que já está bom, mesmo num dia difícil.", extra: "Três coisas boas por dia treinam esse olhar." },
+      { w: "PRESENCA", cat: "Atenção", hint: "Estar aqui, agora, em vez de ontem ou amanhã.", extra: "A respiração é a âncora dela." },
+      { w: "RESPIRAR", cat: "Corpo", hint: "Primeiro passo de quase todo manejo do Espaço.", extra: "Soltar o ar devagar acalma mais que puxar forte." },
+      { w: "GENTILEZA", cat: "Autocuidado", hint: "O tom de voz que usamos com quem amamos — e merecemos usar conosco.", extra: "Não é desculpa: é o que permite continuar tentando." },
+      { w: "DESCANSO", cat: "Autocuidado", hint: "Não é prêmio por produzir; é necessidade do corpo e da mente.", extra: "Às vezes, não fazer nada também é prática." },
+      { w: "CORAGEM", cat: "Ação", hint: "Agir mesmo com medo, em doses pequenas.", extra: "Ela cresce com exposição gradual, não com salto no escuro." },
+      { w: "PACIENCIA", cat: "Tempo", hint: "Esperar o processo sem se cobrar o resultado de hoje.", extra: "Mudança de hábito se mede em semanas, não em horas." },
+      { w: "CONFIANCA", cat: "Relações", hint: "Constrói-se em gestos pequenos e repetidos.", extra: "Começa por cumprir o que você promete a si." },
+      { w: "SERENIDADE", cat: "Mente", hint: "Calma por dentro mesmo quando fora está agitado.", extra: "Parece com uma montanha: o clima muda, ela fica." },
+      { w: "ACOLHIMENTO", cat: "Relações", hint: "Receber o que sente sem brigar com a emoção.", extra: "Emoções são visitas; a casa é sua." },
+      { w: "EQUILIBRIO", cat: "Vida", hint: "Nem tudo ou nada: o meio-termo realista.", extra: "Vale para trabalho, descanso e até para a dieta." },
+      { w: "AUTOCUIDADO", cat: "Autocuidado", hint: "Cuidar de si de propósito, um gesto concreto por vez.", extra: "Pode ser água, sono, limite ou um banho sem pressa." },
+      { w: "DIARIO", cat: "Escrita", hint: "Página onde a cabeça esvazia e se organiza.", extra: "Escrever a frase cruel tira metade da força dela." },
+      { w: "LOTUS", cat: "Símbolo do Espaço", hint: "Flor que abre na água calma — símbolo do Espaço Vithal.", extra: "Ela floresce mesmo com a raiz na lama." },
+      { w: "SILENCIO", cat: "Mente", hint: "Intervalo entre um som e outro, onde a gente se escuta.", extra: "Contar os sons ao redor ajuda a encontrá-lo." },
+      { w: "LIMITE", cat: "Relações", hint: "Dito em voz alta, protege mais que só pensado.", extra: "Um “não” ou um “depois” também é cuidado." }
+    ];
+    var wordState = null, lastWordIdx = -1;
+    function newWordGame(){
+      var idx;
+      do { idx = Math.floor(Math.random() * WORD_BANK.length); } while (idx === lastWordIdx && WORD_BANK.length > 1);
+      lastWordIdx = idx;
+      var item = WORD_BANK[idx];
+      wordState = { item: item, guessed: {}, wrong: 0, maxWrong: 7, over: false, counted: false, extraShown: false };
+      $("word-cat").textContent = "Tema · " + item.cat;
+      $("word-hint").textContent = item.hint;
+      $("word-status").textContent = "";
+      $("word-done").hidden = true;
+      $("word-extra-hint").disabled = false;
+      renderWordGame();
+    }
+    function renderWordGame(){
+      var st = wordState; if (!st) return;
+      var blanks = $("word-blanks"); blanks.innerHTML = "";
+      var revealed = 0;
+      st.item.w.split("").forEach(function(ch){
+        var span = document.createElement("span");
+        if (st.guessed[ch]) { span.textContent = ch; revealed++; }
+        else if (st.over) { span.textContent = ch; span.className = "miss-reveal"; }
+        else span.textContent = "·";
+        blanks.appendChild(span);
+      });
+      var petalsRow = $("word-petals"); petalsRow.innerHTML = "";
+      for (var i = 0; i < st.maxWrong; i++) {
+        petalsRow.innerHTML += "<svg viewBox='0 0 100 100' class='" + (i < st.maxWrong - st.wrong ? "" : "off") + "' aria-hidden='true'><use href='#lotus'></use></svg>";
+      }
+      var wrongLetters = Object.keys(st.guessed).filter(function(l){ return st.item.w.indexOf(l) === -1; });
+      $("word-wrong").textContent = wrongLetters.length ? "Letras que não estavam: " + wrongLetters.join(" · ") : "";
+      $("word-progress").textContent = revealed + " de " + st.item.w.length + " letras · " + (st.maxWrong - st.wrong) + " pétalas";
+      var kbd = $("word-kbd"); kbd.innerHTML = "";
+      "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(function(letter){
+        var btn = document.createElement("button");
+        btn.type = "button"; btn.textContent = letter;
+        btn.setAttribute("aria-label", "Letra " + letter);
+        if (st.guessed[letter]) {
+          btn.disabled = true;
+          btn.className = st.item.w.indexOf(letter) !== -1 ? "hit" : "miss";
+        }
+        if (st.over) btn.disabled = true;
+        btn.addEventListener("click", function(){ guessLetter(letter); });
+        kbd.appendChild(btn);
+      });
+    }
+    function guessLetter(letter){
+      var st = wordState;
+      if (!st || st.over || st.guessed[letter]) return;
+      st.guessed[letter] = true;
+      var hit = st.item.w.indexOf(letter) !== -1;
+      if (!hit) st.wrong++;
+      var won = st.item.w.split("").every(function(ch){ return st.guessed[ch]; });
+      if (won || st.wrong >= st.maxWrong) {
+        st.over = true;
+        if (!st.counted) { st.counted = true; recordGame("palavra", won); }
+        $("word-done-title").textContent = won ? "Você acertou: " + st.item.w : "A palavra era " + st.item.w;
+        $("word-done-text").textContent = won
+          ? "Com " + (st.maxWrong - st.wrong) + (st.maxWrong - st.wrong === 1 ? " pétala sobrando" : " pétalas sobrando") + ". " + st.item.extra
+          : "As pétalas caíram desta vez — acontece. " + st.item.extra + " Quer tentar outra?";
+        $("word-done").hidden = false;
+        if (won) petals();
+      } else {
+        $("word-status").textContent = hit ? "Tem " + letter + " na palavra." : "Não tem " + letter + " — uma pétala caiu, sem drama.";
+      }
+      renderWordGame();
+    }
+    $("word-extra-hint").addEventListener("click", function(){
+      if (!wordState || wordState.extraShown) return;
+      wordState.extraShown = true;
+      $("word-hint").textContent = wordState.item.hint + " " + wordState.item.extra;
+      this.disabled = true;
+    });
+    $("word-new").addEventListener("click", newWordGame);
+    $("word-again").addEventListener("click", newWordGame);
+    document.addEventListener("keydown", function(e){
+      if (current !== "passatempo" || currentGame !== "palavra" || !wordState || wordState.over) return;
+      var tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      var letter = stripAccents(e.key);
+      if (/^[A-Z]$/.test(letter)) guessLetter(letter);
+    });
+
+    /* ---------- jogo da memória ---------- */
+    var MEM_PAIRS = [
+      { id: "lotus", word: "Lótus", icon: "<svg viewBox='0 0 100 100' aria-hidden='true'><use href='#lotus'></use></svg>" },
+      { id: "respirar", word: "Respirar", icon: "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' aria-hidden='true'><path d='M3 8h9a3 3 0 1 0-3-3'/><path d='M2 12h13a3 3 0 1 1-3 3'/><path d='M3 16h6'/></svg>" },
+      { id: "gratidao", word: "Gratidão", icon: "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 20.5S3.5 15.4 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 5.8-8.5 10.9-8.5 10.9Z'/></svg>" },
+      { id: "sol", word: "Sol da manhã", icon: "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' aria-hidden='true'><circle cx='12' cy='12' r='4'/><path d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/></svg>" },
+      { id: "lua", word: "Descanso", icon: "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z'/></svg>" },
+      { id: "agua", word: "Água", icon: "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3c3.5 4.2 6 7.6 6 10.5a6 6 0 1 1-12 0C6 10.6 8.5 7.2 12 3Z'/></svg>" },
+      { id: "folha", word: "Natureza", icon: "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 19C5 10 11 4 20 4c0 9-6 15-15 15Z'/><path d='M5 19c3-6 7-10 12-12'/></svg>" },
+      { id: "estrela", word: "Sonhos 2027", icon: "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3l2.5 5.6L20.5 9.5l-4.4 4 1.2 6L12 16.5 6.7 19.5l1.2-6-4.4-4 6-.9Z'/></svg>" }
+    ];
+    var memState = null;
+    function newMemory(){
+      var cards = [];
+      MEM_PAIRS.forEach(function(pair){
+        cards.push({ pair: pair.id, kind: "icon", pairData: pair });
+        cards.push({ pair: pair.id, kind: "word", pairData: pair });
+      });
+      shuffleArr(cards);
+      memState = { cards: cards, open: [], matched: {}, moves: 0, pairs: 0, lock: false, startedAt: Date.now(), counted: false };
+      $("mem-done").hidden = true;
+      $("mem-status").textContent = "Toque numa carta para virar.";
+      renderMemory();
+    }
+    function renderMemory(){
+      var st = memState; if (!st) return;
+      $("mem-progress").textContent = st.pairs + " de " + MEM_PAIRS.length + " pares · " + st.moves + (st.moves === 1 ? " tentativa" : " tentativas");
+      var grid = $("mem-grid"); grid.innerHTML = "";
+      st.cards.forEach(function(card, idx){
+        var isOpen = st.open.indexOf(idx) !== -1 || st.matched[card.pair];
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "mem-card" + (isOpen ? " open" : "") + (st.matched[card.pair] ? " matched" : "");
+        btn.disabled = !!st.matched[card.pair];
+        btn.setAttribute("aria-label", isOpen
+          ? (card.kind === "icon" ? "Símbolo de " + card.pairData.word : "Palavra " + card.pairData.word)
+          : "Carta virada " + (idx + 1));
+        btn.innerHTML = "<span class='mem-inner'>" +
+          "<span class='mem-face mem-back'><svg viewBox='0 0 100 100' aria-hidden='true'><use href='#lotus'></use></svg></span>" +
+          "<span class='mem-face mem-front'>" + (card.kind === "icon" ? card.pairData.icon : "<span class='w'>" + esc(card.pairData.word) + "</span>") + "</span>" +
+          "</span>";
+        btn.addEventListener("click", function(){ flipMemory(idx); });
+        grid.appendChild(btn);
+      });
+    }
+    function flipMemory(idx){
+      var st = memState;
+      if (!st || st.lock || st.open.indexOf(idx) !== -1 || st.matched[st.cards[idx].pair]) return;
+      st.open.push(idx);
+      renderMemory();
+      if (st.open.length < 2) return;
+      st.moves++;
+      var a = st.cards[st.open[0]], b = st.cards[st.open[1]];
+      if (a.pair === b.pair) {
+        st.matched[a.pair] = true;
+        st.pairs++;
+        st.open = [];
+        $("mem-status").textContent = "Par encontrado: " + a.pairData.word + ".";
+        if (st.pairs === MEM_PAIRS.length) {
+          var secs = Math.max(1, Math.round((Date.now() - st.startedAt) / 1000));
+          $("mem-done-text").textContent = "Você combinou símbolo e palavra em " + st.moves + " tentativas e " +
+            (secs >= 60 ? Math.floor(secs / 60) + " min " + (secs % 60) + " s" : secs + " segundos") + ". Memória aquecida, mente mais leve.";
+          $("mem-done").hidden = false;
+          if (!st.counted) { st.counted = true; recordGame("memoria", true); }
+          petals();
+        }
+        renderMemory();
+      } else {
+        st.lock = true;
+        $("mem-status").textContent = "Essas duas não combinam — observe e tente de novo.";
+        renderMemory();
+        setTimeout(function(){
+          if (memState !== st) return;
+          st.open = []; st.lock = false;
+          renderMemory();
+        }, 950);
+      }
+    }
+    $("mem-new").addEventListener("click", newMemory);
+    $("mem-again").addEventListener("click", newMemory);
+
+    /* ---------- xadrez (você de brancas, contra o computador) ---------- */
+    var CH_GLYPH = { K: "♚", Q: "♛", R: "♜", B: "♝", N: "♞", P: "♟" };
+    var CH_NAME = { K: "rei", Q: "dama", R: "torre", B: "bispo", N: "cavalo", P: "peão" };
+    var CH_LETTER = { K: "R", Q: "D", R: "T", B: "B", N: "C", P: "" };
+    var CH_VALUE = { P: 100, N: 320, B: 330, R: 500, Q: 900, K: 0 };
+    var chessState = null, chessSel = -1, chessLevel = "leve", chessThinking = false;
+    function chColor(p){ return p === p.toUpperCase() ? "w" : "b"; }
+    function chType(p){ return p.toUpperCase(); }
+    function chSqName(i){ return "abcdefgh"[i % 8] + (8 - Math.floor(i / 8)); }
+    function chInitial(){
+      var back = ["r", "n", "b", "q", "k", "b", "n", "r"];
+      var b = new Array(64).fill("");
+      for (var c = 0; c < 8; c++) {
+        b[c] = back[c]; b[8 + c] = "p"; b[48 + c] = "P"; b[56 + c] = back[c].toUpperCase();
+      }
+      return { b: b, turn: "w", castle: { K: true, Q: true, k: true, q: true }, ep: -1, half: 0 };
+    }
+    function chClone(st){
+      return { b: st.b.slice(), turn: st.turn, castle: { K: st.castle.K, Q: st.castle.Q, k: st.castle.k, q: st.castle.q }, ep: st.ep, half: st.half };
+    }
+    function chAttacked(b, idx, by){
+      var r = Math.floor(idx / 8), c = idx % 8, i, rr, cc;
+      var pawnRow = by === "w" ? r + 1 : r - 1;
+      if (pawnRow >= 0 && pawnRow < 8) {
+        [-1, 1].forEach(function(dc){
+          var pc = c + dc;
+          if (pc >= 0 && pc < 8 && b[pawnRow * 8 + pc] === (by === "w" ? "P" : "p")) i = true;
+        });
+        if (i) return true;
+      }
+      var knights = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+      for (i = 0; i < knights.length; i++) {
+        rr = r + knights[i][0]; cc = c + knights[i][1];
+        if (rr >= 0 && rr < 8 && cc >= 0 && cc < 8 && b[rr * 8 + cc] === (by === "w" ? "N" : "n")) return true;
+      }
+      for (var dr = -1; dr <= 1; dr++) for (var dc2 = -1; dc2 <= 1; dc2++) {
+        if (!dr && !dc2) continue;
+        rr = r + dr; cc = c + dc2;
+        if (rr >= 0 && rr < 8 && cc >= 0 && cc < 8 && b[rr * 8 + cc] === (by === "w" ? "K" : "k")) return true;
+      }
+      var dirs = [[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[-1,1],[1,-1],[1,1]];
+      for (i = 0; i < dirs.length; i++) {
+        rr = r; cc = c;
+        while (true) {
+          rr += dirs[i][0]; cc += dirs[i][1];
+          if (rr < 0 || rr > 7 || cc < 0 || cc > 7) break;
+          var p = b[rr * 8 + cc];
+          if (!p) continue;
+          if (chColor(p) === by) {
+            var t = chType(p), diag = dirs[i][0] !== 0 && dirs[i][1] !== 0;
+            if (t === "Q" || (diag && t === "B") || (!diag && t === "R")) return true;
+          }
+          break;
+        }
+      }
+      return false;
+    }
+    function chKingIdx(b, color){ return b.indexOf(color === "w" ? "K" : "k"); }
+    function chInCheck(st, color){ return chAttacked(st.b, chKingIdx(st.b, color), color === "w" ? "b" : "w"); }
+    function chPseudo(st){
+      var moves = [], b = st.b, turn = st.turn;
+      function push(from, to, extra){
+        var m = { from: from, to: to, piece: b[from], captured: b[to] || "", promo: false, castle: "", epCapture: false, dbl: false };
+        if (extra) for (var k in extra) m[k] = extra[k];
+        moves.push(m);
+      }
+      for (var i = 0; i < 64; i++) {
+        var p = b[i];
+        if (!p || chColor(p) !== turn) continue;
+        var r = Math.floor(i / 8), c = i % 8, t = chType(p);
+        if (t === "P") {
+          var dir = turn === "w" ? -1 : 1, startRow = turn === "w" ? 6 : 1, promoRow = turn === "w" ? 0 : 7;
+          var one = i + dir * 8;
+          if (one >= 0 && one < 64 && !b[one]) {
+            push(i, one, { promo: Math.floor(one / 8) === promoRow });
+            var two = i + dir * 16;
+            if (r === startRow && !b[two]) push(i, two, { dbl: true });
+          }
+          [-1, 1].forEach(function(dc){
+            var cc = c + dc, rr = r + dir;
+            if (cc < 0 || cc > 7 || rr < 0 || rr > 7) return;
+            var to = rr * 8 + cc;
+            if (b[to] && chColor(b[to]) !== turn) push(i, to, { promo: rr === promoRow });
+            else if (to === st.ep) push(i, to, { epCapture: true, captured: turn === "w" ? "p" : "P" });
+          });
+        } else if (t === "N" || t === "K") {
+          var offs = t === "N" ? [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]
+                               : [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+          offs.forEach(function(o){
+            var rr = r + o[0], cc = c + o[1];
+            if (rr < 0 || rr > 7 || cc < 0 || cc > 7) return;
+            var to = rr * 8 + cc;
+            if (!b[to] || chColor(b[to]) !== turn) push(i, to);
+          });
+          if (t === "K") {
+            var home = turn === "w" ? 60 : 4, enemy = turn === "w" ? "b" : "w";
+            var rights = turn === "w" ? ["K", "Q"] : ["k", "q"];
+            if (i === home && !chAttacked(b, home, enemy)) {
+              if (st.castle[rights[0]] && !b[home + 1] && !b[home + 2] &&
+                  b[home + 3] === (turn === "w" ? "R" : "r") &&
+                  !chAttacked(b, home + 1, enemy) && !chAttacked(b, home + 2, enemy)) {
+                push(i, home + 2, { castle: rights[0] });
+              }
+              if (st.castle[rights[1]] && !b[home - 1] && !b[home - 2] && !b[home - 3] &&
+                  b[home - 4] === (turn === "w" ? "R" : "r") &&
+                  !chAttacked(b, home - 1, enemy) && !chAttacked(b, home - 2, enemy)) {
+                push(i, home - 2, { castle: rights[1] });
+              }
+            }
+          }
+        } else {
+          var dirs = t === "B" ? [[-1,-1],[-1,1],[1,-1],[1,1]]
+                   : t === "R" ? [[-1,0],[1,0],[0,-1],[0,1]]
+                   : [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+          dirs.forEach(function(d){
+            var rr = r, cc = c;
+            while (true) {
+              rr += d[0]; cc += d[1];
+              if (rr < 0 || rr > 7 || cc < 0 || cc > 7) break;
+              var to = rr * 8 + cc;
+              if (!b[to]) push(i, to);
+              else { if (chColor(b[to]) !== turn) push(i, to); break; }
+            }
+          });
+        }
+      }
+      return moves;
+    }
+    function chApply(st, m){
+      var ns = chClone(st), b = ns.b;
+      b[m.from] = "";
+      if (m.epCapture) b[m.to + (st.turn === "w" ? 8 : -8)] = "";
+      b[m.to] = m.promo ? (st.turn === "w" ? "Q" : "q") : m.piece;
+      if (m.castle === "K") { b[61] = b[63]; b[63] = ""; }
+      if (m.castle === "Q") { b[59] = b[56]; b[56] = ""; }
+      if (m.castle === "k") { b[5] = b[7]; b[7] = ""; }
+      if (m.castle === "q") { b[3] = b[0]; b[0] = ""; }
+      if (m.piece === "K") { ns.castle.K = false; ns.castle.Q = false; }
+      if (m.piece === "k") { ns.castle.k = false; ns.castle.q = false; }
+      if (m.from === 63 || m.to === 63) ns.castle.K = false;
+      if (m.from === 56 || m.to === 56) ns.castle.Q = false;
+      if (m.from === 7 || m.to === 7) ns.castle.k = false;
+      if (m.from === 0 || m.to === 0) ns.castle.q = false;
+      ns.ep = m.dbl ? (m.from + m.to) / 2 : -1;
+      ns.half = (chType(m.piece) === "P" || m.captured) ? 0 : st.half + 1;
+      ns.turn = st.turn === "w" ? "b" : "w";
+      return ns;
+    }
+    function chLegal(st){
+      return chPseudo(st).filter(function(m){
+        var ns = chApply(st, m);
+        return !chInCheck(ns, st.turn);
+      });
+    }
+    function chEval(st){
+      var score = 0;
+      for (var i = 0; i < 64; i++) {
+        var p = st.b[i]; if (!p) continue;
+        var t = chType(p), r = Math.floor(i / 8), c = i % 8, v = CH_VALUE[t];
+        if (t === "P") v += (chColor(p) === "w" ? 6 - r : r - 1) * 6;
+        if (t === "N" || t === "B") v += (3.5 - Math.abs(3.5 - c)) * 4 + (3.5 - Math.abs(3.5 - r)) * 4;
+        if (t === "K") v += (Math.abs(3.5 - c)) * 3;
+        score += chColor(p) === "w" ? v : -v;
+      }
+      return score;
+    }
+    function chSearch(st, depth, alpha, beta){
+      var moves = chLegal(st);
+      if (moves.length === 0) {
+        if (chInCheck(st, st.turn)) return st.turn === "w" ? -100000 - depth : 100000 + depth;
+        return 0;
+      }
+      if (depth === 0 || st.half >= 100) return chEval(st);
+      moves.sort(function(a, b2){ return (CH_VALUE[chType(b2.captured || "P")] || 0) - (CH_VALUE[chType(a.captured || "P")] || 0); });
+      var i, val;
+      if (st.turn === "w") {
+        val = -Infinity;
+        for (i = 0; i < moves.length; i++) {
+          val = Math.max(val, chSearch(chApply(st, moves[i]), depth - 1, alpha, beta));
+          alpha = Math.max(alpha, val);
+          if (beta <= alpha) break;
+        }
+        return val;
+      }
+      val = Infinity;
+      for (i = 0; i < moves.length; i++) {
+        val = Math.min(val, chSearch(chApply(st, moves[i]), depth - 1, alpha, beta));
+        beta = Math.min(beta, val);
+        if (beta <= alpha) break;
+      }
+      return val;
+    }
+    function chAiMove(st){
+      var moves = chLegal(st);
+      if (!moves.length) return null;
+      var depth = chessLevel === "amigavel" ? 2 : 1;
+      var scored = moves.map(function(m){
+        return { m: m, s: chSearch(chApply(st, m), depth - 1, -Infinity, Infinity) };
+      });
+      scored.sort(function(a, b){ return a.s - b.s; }); /* pretas minimizam */
+      var best = scored[0].s;
+      if (best < -90000) return scored[0].m;
+      if (chessLevel === "leve" && Math.random() < 0.12) {
+        return scored[Math.floor(Math.random() * scored.length)].m;
+      }
+      var window_ = chessLevel === "amigavel" ? 45 : 170;
+      var pool = scored.filter(function(x){ return x.s <= best + window_; });
+      return pool[Math.floor(Math.random() * pool.length)].m;
+    }
+    function chNotation(st, m, ns){
+      if (m.castle === "K" || m.castle === "k") var base = "O-O";
+      else if (m.castle === "Q" || m.castle === "q") base = "O-O-O";
+      else {
+        var t = chType(m.piece);
+        base = CH_LETTER[t];
+        if (t === "P" && m.captured) base += "abcdefgh"[m.from % 8];
+        if (m.captured) base += "x";
+        base += chSqName(m.to);
+        if (m.promo) base += "=D";
+      }
+      var oppMoves = chLegal(ns).length;
+      if (chInCheck(ns, ns.turn)) base += oppMoves === 0 ? "#" : "+";
+      return base;
+    }
+    function newChess(){
+      chessState = { st: chInitial(), history: [], notations: [], over: false, counted: false, last: null };
+      chessSel = -1; chessThinking = false;
+      $("chess-done").hidden = true;
+      renderChess();
+    }
+    function chessCaptured(){
+      var start = { P: 8, N: 2, B: 2, R: 2, Q: 1 };
+      var nowW = {}, nowB = {};
+      chessState.st.b.forEach(function(p){
+        if (!p) return;
+        var t = chType(p); if (t === "K") return;
+        if (chColor(p) === "w") nowW[t] = (nowW[t] || 0) + 1; else nowB[t] = (nowB[t] || 0) + 1;
+      });
+      function missing(now, color){
+        var out = "";
+        ["Q", "R", "B", "N", "P"].forEach(function(t){
+          var lost = Math.max(0, start[t] - (now[t] || 0));
+          for (var i = 0; i < lost; i++) out += "<span class='pc " + color + "'>" + CH_GLYPH[t] + "</span>";
+        });
+        return out || "<span class='muted small'>nenhuma por enquanto</span>";
+      }
+      $("chess-cap-by-black").innerHTML = missing(nowW, "w");
+      $("chess-cap-by-white").innerHTML = missing(nowB, "b");
+    }
+    function renderChess(){
+      if (!chessState) return;
+      var st = chessState.st;
+      var legal = chessState.over ? [] : chLegal(st);
+      var targets = {};
+      if (chessSel !== -1) legal.forEach(function(m){ if (m.from === chessSel) targets[m.to] = m; });
+      var board = $("chess-board"); board.innerHTML = "";
+      var checkIdx = chInCheck(st, st.turn) ? chKingIdx(st.b, st.turn) : -1;
+      for (var i = 0; i < 64; i++) {
+        (function(idx){
+          var r = Math.floor(idx / 8), c = idx % 8, p = st.b[idx];
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sq " + ((r + c) % 2 === 0 ? "light" : "dark");
+          if (idx === chessSel) btn.className += " sel";
+          if (chessState.last && (idx === chessState.last.from || idx === chessState.last.to)) btn.className += " last";
+          if (idx === checkIdx) btn.className += " check";
+          btn.setAttribute("aria-label", chSqName(idx) + (p ? ", " + CH_NAME[chType(p)] + (chColor(p) === "w" ? " branco" : " preto") : ", casa vazia"));
+          var html = "";
+          if (c === 0) html += "<span class='coord rank'>" + (8 - r) + "</span>";
+          if (r === 7) html += "<span class='coord file'>" + "abcdefgh"[c] + "</span>";
+          if (p) html += "<span class='pc " + chColor(p) + "'>" + CH_GLYPH[chType(p)] + "</span>";
+          if (targets[idx]) html += targets[idx].captured ? "<span class='ringm'></span>" : "<span class='dotm'></span>";
+          btn.innerHTML = html;
+          btn.addEventListener("click", function(){ onChessSquare(idx); });
+          board.appendChild(btn);
+        })(i);
+      }
+      chessCaptured();
+      var movesEl = $("chess-moves");
+      if (!chessState.notations.length) {
+        movesEl.innerHTML = "<p class='muted small' style='margin:0'>Nenhum lance ainda — as brancas começam.</p>";
+      } else {
+        var items = "";
+        for (var j = 0; j < chessState.notations.length; j += 2) {
+          items += "<li>" + esc(chessState.notations[j]) + (chessState.notations[j + 1] ? " &nbsp;·&nbsp; " + esc(chessState.notations[j + 1]) : "") + "</li>";
+        }
+        movesEl.innerHTML = "<ol>" + items + "</ol>";
+        movesEl.scrollTop = movesEl.scrollHeight;
+      }
+      if (!chessState.over) {
+        $("chess-status").textContent = chessThinking ? "Computador pensando…"
+          : st.turn === "w" ? (chInCheck(st, "w") ? "Xeque! Sua vez de se defender" : "Sua vez (brancas)")
+          : "Vez do computador";
+      }
+    }
+    function chessFinish(title, text, won){
+      chessState.over = true;
+      $("chess-status").textContent = title;
+      $("chess-done-title").textContent = title;
+      $("chess-done-text").textContent = text;
+      $("chess-done").hidden = false;
+      if (!chessState.counted) { chessState.counted = true; recordGame("xadrez", won); }
+      if (won) petals();
+      renderChess();
+      $("chess-status").textContent = title;
+    }
+    function chessAfterMove(){
+      var st = chessState.st;
+      var legal = chLegal(st);
+      if (legal.length === 0) {
+        if (chInCheck(st, st.turn)) {
+          if (st.turn === "b") chessFinish("Xeque-mate — você venceu", "Que partida bonita. Respire, comemore e, se quiser, jogue outra.", true);
+          else chessFinish("Xeque-mate do computador", "Desta vez ele levou. Desfaça o último lance para tentar outro caminho, ou comece uma partida nova — sem cobrança.", false);
+        } else {
+          chessFinish("Empate por afogamento", "Sem lances legais e sem xeque: a partida termina empatada, como manda a regra.", false);
+        }
+        return true;
+      }
+      if (st.half >= 100) { chessFinish("Empate", "Cinquenta lances sem captura nem movimento de peão: empate pelas regras.", false); return true; }
+      return false;
+    }
+    function chessPlay(m){
+      var st = chessState.st;
+      chessState.history.push(chClone(st));
+      var ns = chApply(st, m);
+      chessState.notations.push(chNotation(st, m, ns));
+      chessState.st = ns;
+      chessState.last = m;
+      chessSel = -1;
+      renderChess();
+      return chessAfterMove();
+    }
+    function onChessSquare(idx){
+      if (!chessState || chessState.over || chessThinking || chessState.st.turn !== "w") return;
+      var st = chessState.st, p = st.b[idx];
+      if (chessSel !== -1) {
+        var move = chLegal(st).filter(function(m){ return m.from === chessSel && m.to === idx; })[0];
+        if (move) {
+          var finished = chessPlay(move);
+          if (!finished) {
+            chessThinking = true; renderChess();
+            setTimeout(function(){
+              chessThinking = false;
+              if (!chessState || chessState.over) { renderChess(); return; }
+              var ai = chAiMove(chessState.st);
+              if (ai) chessPlay(ai); else renderChess();
+            }, 480);
+          }
+          return;
+        }
+      }
+      chessSel = (p && chColor(p) === "w" && idx !== chessSel) ? idx : -1;
+      renderChess();
+    }
+    $("chess-undo").addEventListener("click", function(){
+      if (!chessState || chessThinking || !chessState.history.length) return;
+      var pops = chessState.notations.length % 2 === 0 ? 2 : 1;
+      pops = Math.min(pops, chessState.history.length);
+      for (var i = 0; i < pops; i++) {
+        chessState.st = chessState.history.pop();
+        chessState.notations.pop();
+      }
+      chessState.over = false; chessState.counted = false; chessState.last = null;
+      chessSel = -1;
+      $("chess-done").hidden = true;
+      renderChess();
+    });
+    $("chess-new").addEventListener("click", newChess);
+    $("chess-again").addEventListener("click", newChess);
+    document.querySelectorAll("#chess-level [data-level]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        chessLevel = btn.getAttribute("data-level");
+        document.querySelectorAll("#chess-level [data-level]").forEach(function(b){ b.classList.toggle("sel", b === btn); });
+        showToast(chessLevel === "leve" ? "Computador no ritmo leve" : "Computador um pouco mais esperto");
+      });
+    });
+    renderGameStats();
 
     /* ================= início ================= */
     selectPattern("box");
