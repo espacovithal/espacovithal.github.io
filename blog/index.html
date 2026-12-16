@@ -35,6 +35,26 @@ h2.sec{font-size:clamp(24px,4.5vw,32px);font-weight:500;margin:0 0 6px}
 .chip{border:1.5px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 16px;cursor:pointer;font-size:14.5px}
 .chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .search{width:100%;padding:12px 16px;border-radius:12px;border:1.5px solid var(--border);background:var(--surface);color:var(--text)}
+/* Pesquisa de assunto/tema */
+.searchbox{position:relative;max-width:640px}
+.searchbox .search{padding:15px 52px 15px 50px;border-radius:999px;border:2px solid var(--border);font-size:16.5px;box-shadow:0 6px 22px rgba(20,60,62,.08)}
+.searchbox .search:focus{outline:3px solid var(--aqua);outline-offset:2px;border-color:var(--accent)}
+.searchbox .search::-webkit-search-cancel-button{display:none}
+.search-ic{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--accent);pointer-events:none}
+.search-clear{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:40px;height:40px;min-height:40px;border:0;border-radius:50%;background:var(--soft);color:var(--accent);font-size:19px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center}
+.search-clear.on{display:flex}
+.search-label{display:block;font-weight:700;margin:0 0 10px;font-size:16.5px}
+.search-status{color:var(--dim);font-size:14.5px;margin:12px 0 0;min-height:22px}
+.search-status b{color:var(--accent)}
+.hero-search{max-width:560px;margin:28px auto 0;text-align:left}
+.hero-search .search-label{text-align:center;color:var(--text)}
+.hero-search .searchbox{max-width:none}
+.hero-search-row{display:flex;gap:10px}
+.hero-search-row .searchbox{flex:1;min-width:0}
+.hero-search .btn{flex:0 0 auto}
+.search-empty{background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius);padding:28px 24px;text-align:center;margin-top:18px}
+.search-empty p{color:var(--dim);margin:0 auto 16px;max-width:480px}
+@media(max-width:560px){.hero-search-row{flex-direction:column}.hero-search .btn{justify-content:center}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:18px}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;text-align:left;cursor:pointer;color:var(--text);width:100%}
 .card:hover{border-color:var(--aqua)}
@@ -148,6 +168,17 @@ article .refs p{font-size:14.5px;color:var(--dim);word-break:break-word}
 <p>O Espaço Vithal nasceu dessa pergunta simples. Aqui você encontra a biblioteca de estudos do movimento: a teoria, a história, os autores e as referências de cada técnica — em linguagem acolhedora, sem promessa de cura.</p>
 <a class="btn btn-whats" href="https://chat.whatsapp.com/KL5ipYoupQrGQCY9oR30ZH" target="_blank" rel="noopener">💬 Entrar na comunidade no WhatsApp</a>
 <a class="btn btn-ghost" href="#biblioteca">Explorar os estudos</a>
+<form class="hero-search" id="heroSearchForm" role="search">
+<label class="search-label" for="qHero">🔎 Pesquisar um assunto ou tema</label>
+<div class="hero-search-row">
+<div class="searchbox">
+<svg class="search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+<input class="search" id="qHero" type="search" placeholder="Ex.: ansiedade, gratidão, respiração, Beck…" aria-label="Pesquisar um assunto ou tema no blog" autocomplete="off">
+<button class="search-clear" id="qHeroClear" type="button" aria-label="Limpar a pesquisa">✕</button>
+</div>
+<button class="btn btn-main" type="submit">Buscar</button>
+</div>
+</form>
 <div class="share share-hero" id="shareHero"></div>
 </header>
 
@@ -277,11 +308,20 @@ article .refs p{font-size:14.5px;color:var(--dim);word-break:break-word}
 <section id="biblioteca">
 <h2 class="sec">Biblioteca de estudos</h2>
 <p class="sub">Uma técnica por artigo: como ela nasceu, quem a desenvolveu, o que os estudos mostram — e os limites da evidência, com referências formais e links para as fontes.</p>
-<div class="share-inline"><p><strong>Gostou da biblioteca?</strong><br>Envie os estudos para quem está cuidando da mente — cada matéria também tem seu próprio botão de compartilhar.</p><div id="shareBiblioteca"></div></div>
-<input class="search" id="q" type="search" placeholder="Buscar por técnica, autor, tema…" aria-label="Buscar nos estudos">
-<div class="chips" id="chips"></div>
+<label class="search-label" for="q">🔎 Pesquisar um assunto ou tema</label>
+<div class="searchbox">
+<svg class="search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+<input class="search" id="q" type="search" placeholder="Buscar por técnica, autor, tema… ex.: meditação, ansiedade, gratidão" aria-label="Pesquisar um assunto ou tema nos estudos" autocomplete="off">
+<button class="search-clear" id="qClear" type="button" aria-label="Limpar a pesquisa">✕</button>
+</div>
+<p class="search-status" id="searchStatus" role="status" aria-live="polite"></p>
+<div class="chips" id="chips" aria-label="Filtrar por categoria"></div>
 <div class="grid" id="grid"></div>
-<p class="note hidden" id="empty">Nenhum estudo encontrado para essa busca. Tente outra palavra — ou pergunte na comunidade. 💬</p>
+<div class="search-empty hidden" id="empty">
+<p id="emptyMsg">Nenhuma matéria encontrada para essa pesquisa. 🌱 Tente outra palavra — por exemplo <strong>meditação</strong>, <strong>ansiedade</strong>, <strong>gratidão</strong> ou o nome de um autor — ou pergunte na comunidade, que a gente ajuda a encontrar. 💬</p>
+<button class="btn btn-main" id="emptyClear" type="button">Limpar a pesquisa e ver todos os estudos</button>
+</div>
+<div class="share-inline"><p><strong>Gostou da biblioteca?</strong><br>Envie os estudos para quem está cuidando da mente — cada matéria também tem seu próprio botão de compartilhar.</p><div id="shareBiblioteca"></div></div>
 </section>
 
 <section id="redes">
@@ -455,17 +495,59 @@ cats.forEach(function(c){var b=document.createElement("button");b.className="chi
  b.setAttribute("aria-pressed",c===active?"true":"false");
  b.onclick=function(){active=c;[].forEach.call(chipsEl.children,function(x){x.setAttribute("aria-pressed",x.textContent===c?"true":"false")});render()};
  chipsEl.appendChild(b)});
-document.getElementById("q").addEventListener("input",function(e){query=e.target.value.toLowerCase();render()});
+/* ---------- Pesquisa de assunto/tema (topo + biblioteca, sincronizados) ---------- */
+function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+var qInput=document.getElementById("q"),qHeroInput=document.getElementById("qHero");
+var qClear=document.getElementById("qClear"),qHeroClear=document.getElementById("qHeroClear");
+function setQuery(value,source){
+ query=value;
+ if(source!==qInput)qInput.value=value;
+ if(source!==qHeroInput)qHeroInput.value=value;
+ qClear.classList.toggle("on",!!value);
+ qHeroClear.classList.toggle("on",!!value);
+ render();}
+[qInput,qHeroInput].forEach(function(inp){
+ inp.addEventListener("input",function(){setQuery(inp.value,inp)});
+ inp.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&inp.value){setQuery("",inp);}});});
+qClear.onclick=function(){setQuery("",qClear);qInput.focus()};
+qHeroClear.onclick=function(){setQuery("",qHeroClear);qHeroInput.focus()};
+document.getElementById("emptyClear").onclick=function(){
+ setQuery("",null);
+ document.getElementById("biblioteca").scrollIntoView();};
+document.getElementById("heroSearchForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ setQuery(qHeroInput.value,qHeroInput);
+ document.getElementById("biblioteca").scrollIntoView();});
 function render(){
- var list=studies.filter(function(p){
-  return (active==="Todas"||p.category===active)&&
-   (!query||(p.title+" "+p.excerpt+" "+p.category+" "+p.body).toLowerCase().indexOf(query)>-1)});
+ var tokens=norm(query).split(/\s+/).filter(Boolean);
+ var searching=tokens.length>0;
+ var source=searching?POSTS:studies;
+ var list=source.filter(function(p){
+  if(active!=="Todas"&&p.category!==active)return false;
+  if(!searching)return true;
+  var hay=norm(p.title+" "+p.excerpt+" "+p.category+" "+p.body);
+  return tokens.every(function(t){return hay.indexOf(t)>-1})});
  grid.innerHTML=list.map(function(p){
-  return '<article class="card"><button class="card-main" data-slug="'+p.slug+'" aria-label="Ler o estudo: '+esc(p.title)+'"><span class="cat">'+esc(p.category)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.excerpt)+'</p><span class="read">Ler o estudo →</span></button><div class="share-slot" data-slug="'+p.slug+'"></div></article>'}).join("");
+  var verb=p.kind==="estudo"?"Ler o estudo":"Ler a matéria";
+  return '<article class="card"><button class="card-main" data-slug="'+p.slug+'" aria-label="'+verb+': '+esc(p.title)+'"><span class="cat">'+esc(p.category)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.excerpt)+'</p><span class="read">'+verb+' →</span></button><div class="share-slot" data-slug="'+p.slug+'"></div></article>'}).join("");
  document.getElementById("empty").classList.toggle("hidden",list.length>0);
+ if(list.length===0&&searching){
+  document.getElementById("emptyMsg").innerHTML=
+   'Nenhuma matéria encontrada para “<strong>'+esc(query.trim())+'</strong>”. 🌱 '+
+   'Tente outra palavra — por exemplo <strong>meditação</strong>, <strong>ansiedade</strong>, <strong>gratidão</strong> ou o nome de um autor — ou pergunte na comunidade, que a gente ajuda a encontrar. 💬';}
+ var status=document.getElementById("searchStatus");
+ if(searching){
+  status.innerHTML=list.length===1
+   ?'1 matéria encontrada para “<b>'+esc(query.trim())+'</b>”.'
+   :list.length+' matérias encontradas para “<b>'+esc(query.trim())+'</b>”.';
+ }else if(active!=="Todas"){
+  status.innerHTML=list.length+(list.length===1?' estudo':' estudos')+' em <b>'+esc(active)+'</b>.';
+ }else{
+  status.textContent="Pesquise por título, categoria, autor ou qualquer palavra do texto — a lista filtra enquanto você digita.";}
  [].forEach.call(grid.querySelectorAll(".card-main"),function(c){c.onclick=function(){openPost(c.dataset.slug)}});
  [].forEach.call(grid.querySelectorAll(".share-slot"),function(slot){
-  var post=studies.filter(function(x){return x.slug===slot.dataset.slug})[0];
+  var post=POSTS.filter(function(x){return x.slug===slot.dataset.slug})[0];
   if(post)shareBlock(slot,postShare(post),"Compartilhar esta matéria");})}
 function openPost(slug){
  var p=POSTS.filter(function(x){return x.slug===slug})[0];if(!p)return;
