@@ -555,12 +555,28 @@
       .chess-wrap{ max-width:540px; margin:.6rem auto; }
       .chess-board{ display:grid; grid-template-columns:repeat(8,1fr); border:3px solid var(--primary); border-radius:14px; overflow:hidden; box-shadow:var(--shadow); }
       .sq{ position:relative; aspect-ratio:1; border:0; padding:0; min-height:0; font-size:clamp(1.55rem,8.2vw,2.5rem); line-height:1; display:flex; align-items:center; justify-content:center; }
-      .sq.light{ background:#EAF6F3; }
-      .sq.dark{ background:#7FBFC2; }
-      @media (prefers-color-scheme: dark){ .sq.light{ background:#C9ECEC; } .sq.dark{ background:#3E7C82; } }
+      .sq.light{ background:#EFF8F5; }
+      .sq.dark{ background:#5FA8AD; }
+      @media (prefers-color-scheme: dark){ .sq.light{ background:#D8F0F0; } .sq.dark{ background:#357078; } }
       .sq .pc{ pointer-events:none; }
-      .sq .pc.w{ color:#FFFFFF; text-shadow:0 1px 2px rgba(11,46,51,.85), 0 0 3px rgba(11,46,51,.7); }
-      .sq .pc.b{ color:#10333A; text-shadow:0 1px 1px rgba(255,255,255,.45); }
+      /* brancas: glifos vazados, brancos com contorno escuro forte */
+      .sq .pc.w{
+        color:#FFFFFF; -webkit-text-stroke:1px #0B2E33;
+        text-shadow:0 1px 2px rgba(11,46,51,.85), 0 0 3px rgba(11,46,51,.7);
+      }
+      /* pretas: glifos cheios, quase pretos, com leve halo claro */
+      .sq .pc.b{
+        color:#0D1114; -webkit-text-stroke:.6px #0D1114;
+        text-shadow:0 1px 0 rgba(255,255,255,.6), 0 0 4px rgba(255,255,255,.4);
+      }
+      .chess-side{ display:flex; align-items:center; gap:.45rem; flex-wrap:wrap; margin:.6rem 0 .1rem; font-size:.94rem; }
+      .side-pc{
+        width:30px; height:30px; border-radius:50%; flex:0 0 30px;
+        display:inline-flex; align-items:center; justify-content:center;
+        font-size:1.3rem; line-height:1; border:1.5px solid var(--primary);
+      }
+      .side-pc.b{ background:#0D1114; color:#FFFFFF; }
+      .side-pc.w{ background:#FFFFFF; color:#0B2E33; }
       .sq.sel{ box-shadow:inset 0 0 0 4px var(--accent); }
       .sq.last{ box-shadow:inset 0 0 0 100px rgba(244,196,141,.55); }
       .sq.sel.last{ box-shadow:inset 0 0 0 4px var(--accent), inset 0 0 0 100px rgba(244,196,141,.55); }
@@ -571,11 +587,27 @@
       .sq .coord.file{ right:3px; bottom:2px; }
       .sq .coord.rank{ left:3px; top:2px; }
       .captured{ min-height:1.9rem; font-size:1.35rem; line-height:1.4; letter-spacing:.08em; }
-      .captured .pc.w{ color:#FFFFFF; text-shadow:0 1px 2px rgba(11,46,51,.85), 0 0 3px rgba(11,46,51,.7); }
-      .captured .pc.b{ color:var(--ink); }
+      .captured .pc.w{ color:#FFFFFF; -webkit-text-stroke:.9px #0B2E33; text-shadow:0 1px 2px rgba(11,46,51,.8), 0 0 3px rgba(11,46,51,.65); }
+      .captured .pc.b{ color:#0D1114; }
       .moves-list{ max-height:9.5rem; overflow:auto; background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:.6rem .9rem; font-size:.94rem; }
       .moves-list ol{ margin:0; padding-left:1.5rem; }
       .moves-list li{ padding:.12rem 0; }
+
+      /* ---------- compartilhar em cada seção ---------- */
+      .section-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:.8rem; }
+      .section-head h1{ min-width:0; }
+      .section-share{
+        display:inline-flex; align-items:center; gap:.4rem; flex:0 0 auto;
+        min-height:44px; padding:.45rem .8rem; border-radius:999px;
+        border:1.5px solid var(--line); background:var(--surface); color:var(--primary);
+        font-weight:700; font-size:.88rem; box-shadow:var(--shadow);
+      }
+      .section-share svg{ width:18px; height:18px; flex:0 0 18px; }
+      .section-share:hover{ border-color:var(--primary); background:var(--primary-soft); }
+      .section-share:active{ transform:scale(.975); }
+      @media (prefers-color-scheme: dark){ .section-share{ color:var(--aqua); } }
+      @media (max-width:480px){ .section-share{ padding:.42rem .65rem; font-size:.82rem; } }
+      .welcome-share-row{ display:flex; justify-content:center; margin:.2rem 0 .9rem; }
 
       /* ---------- compartilhar o app ---------- */
       .share-card .btn{ position:relative; }
@@ -649,6 +681,7 @@
           <h1>Espaço Vithal</h1>
           <p class="sub">Autoconhecimento, meditação e regulação emocional para o dia a dia.</p>
           <p>Um cantinho diário para cuidar da mente: meditação guiada, registro de pensamentos com TCC, diário e protocolos para momentos difíceis — no seu ritmo, em poucos minutos por dia.</p>
+          <div class="welcome-share-row"><button class="section-share" data-share-app type="button" aria-label="Compartilhar o Espaço Vithal" title="Compartilhar o Espaço Vithal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg><span>Compartilhar</span></button></div>
           <div class="namebox">
             <label class="flabel" for="w-name">Como posso te chamar? <span class="muted">(opcional)</span></label>
             <input type="text" id="w-name" placeholder="Seu nome ou apelido" autocomplete="off" maxlength="40" />
@@ -723,7 +756,7 @@
 
           <!-- ===== HOJE ===== -->
           <section id="view-hoje" class="view">
-            <h1 id="hoje-greeting">Olá</h1>
+            <div class="section-head"><h1 id="hoje-greeting">Olá</h1><button class="section-share" data-share-app data-share-section="Hoje" type="button" aria-label="Compartilhar o Espaço Vithal — seção Hoje" title="Compartilhar o Espaço Vithal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg><span>Compartilhar</span></button></div>
             <p class="muted" id="hoje-sub"></p>
             <div class="statrow">
               <span class="statchip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3-2 4.5-2 7a4.5 4.5 0 0 0 9 0c0-1.8-.8-3-1.8-4.2C16.4 7.3 15.5 8 14.5 8c.3-2-.7-4-2.5-5Z"/><path d="M7.6 10.6A6 6 0 1 0 18 15"/></svg><span id="hoje-streak">Comece hoje sua sequência</span></span>
@@ -822,7 +855,7 @@
 
           <!-- ===== MEDITAR ===== -->
           <section id="view-meditar" class="view">
-            <h1>Meditar</h1>
+            <div class="section-head"><h1>Meditar</h1><button class="section-share" data-share-app data-share-section="Meditar" type="button" aria-label="Compartilhar o Espaço Vithal — seção Meditar" title="Compartilhar o Espaço Vithal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg><span>Compartilhar</span></button></div>
             <p class="muted">Escolha como respirar e por quanto tempo. Ao acabar, toca um sininho e a prática é <strong>salva automaticamente</strong> no seu progresso — inclusive se você encerrar antes.</p>
 
             <div class="card">
@@ -884,7 +917,7 @@
 
           <!-- ===== TCC ===== -->
           <section id="view-tcc" class="view">
-            <h1>TCC — Registro de pensamentos</h1>
+            <div class="section-head"><h1>TCC — Registro de pensamentos</h1><button class="section-share" data-share-app data-share-section="TCC" type="button" aria-label="Compartilhar o Espaço Vithal — seção TCC" title="Compartilhar o Espaço Vithal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg><span>Compartilhar</span></button></div>
             <p class="muted">Um pensamento difícil de cada vez, em 5 passinhos guiados. A TCC ensina a observar o pensamento automático, testar suas evidências e construir uma leitura mais equilibrada. Pode pular o que não fizer sentido — e o rascunho fica salvo neste aparelho enquanto você escreve.</p>
 
             <div class="card" id="wiz-card">
@@ -984,7 +1017,7 @@
 
           <!-- ===== TÉCNICAS ===== -->
           <section id="view-tecnicas" class="view">
-            <h1>Técnicas de TCC</h1>
+            <div class="section-head"><h1>Técnicas de TCC</h1><button class="section-share" data-share-app data-share-section="Técnicas" type="button" aria-label="Compartilhar o Espaço Vithal — seção Técnicas" title="Compartilhar o Espaço Vithal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg><span>Compartilhar</span></button></div>
             <p class="muted">Fichas práticas para transformar insight em ação — e medir o resultado.</p>
 
             <div class="card">
@@ -1038,7 +1071,7 @@
 
           <!-- ===== DIÁRIO ===== -->
           <section id="view-diario" class="view">
-            <h1>Diário</h1>
+            <div class="section-head"><h1>Diário</h1><button class="section-share" data-share-app data-share-section="Diário" type="button" aria-label="Compartilhar o Espaço Vithal — seção Diário" title="Compartilhar o Espaço Vithal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg><span>Compartilhar</span></button></div>
             <p class="muted">Escreva livremente. Ninguém lê além de você — tudo fica neste aparelho.</p>
             <div class="card">
               <label class="flabel" for="di-title">Título <span class="muted">(opcional)</span></label>
@@ -1059,14 +1092,14 @@
 
           <!-- ===== MANEJOS ===== -->
           <section id="view-manejos" class="view">
-            <h1>Manejos</h1>
+            <div class="section-head"><h1>Manejos</h1><button class="section-share" data-share-app data-share-section="Manejos" type="button" aria-label="Compartilhar o Espaço Vithal — seção Manejos" title="Compartilhar o Espaço Vithal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg><span>Compartilhar</span></button></div>
             <p class="muted">Protocolos passo a passo para os momentos mais comuns. Escolha o que combina com o que você está vivendo agora.</p>
             <div id="manejos-list"></div>
           </section>
 
           <!-- ===== SOS ===== -->
           <section id="view-sos" class="view">
-            <h1>SOS — Regulação rápida</h1>
+            <div class="section-head"><h1>SOS — Regulação rápida</h1><button class="section-share" data-share-app data-share-section="SOS" type="button" aria-label="Compartilhar o Espaço Vithal — seção SOS" title="Compartilhar o Espaço Vithal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg><span>Compartilhar</span></button></div>
             <p class="muted">Ferramentas curtas para atravessar um momento difícil. Vá devagar, um passo de cada vez.</p>
 
             <div class="card">
@@ -1101,7 +1134,7 @@
 
           <!-- ===== PROGRESSO ===== -->
           <section id="view-progresso" class="view">
-            <h1>Meu progresso</h1>
+            <div class="section-head"><h1>Meu progresso</h1><button class="section-share" data-share-app data-share-section="Meu progresso" type="button" aria-label="Compartilhar o Espaço Vithal — seção Meu progresso" title="Compartilhar o Espaço Vithal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg><span>Compartilhar</span></button></div>
             <p class="muted">Seu desempenho, medido a partir do que você registra aqui — só neste aparelho.</p>
             <div class="stats" style="margin-bottom:1rem">
               <div class="stat"><div class="num" id="pg-streak">0</div><div class="lab">dias seguidos praticando</div></div>
@@ -1125,7 +1158,7 @@
 
           <!-- ===== COMO USAR ===== -->
           <section id="view-como-usar" class="view">
-            <h1>Como usar este espaço</h1>
+            <div class="section-head"><h1>Como usar este espaço</h1><button class="section-share" data-share-app data-share-section="Como usar" type="button" aria-label="Compartilhar o Espaço Vithal — seção Como usar" title="Compartilhar o Espaço Vithal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg><span>Compartilhar</span></button></div>
             <div class="card">
               <ol class="steps-num">
                 <li><strong>Hoje</strong> — meditação e pergunta do dia, dica de TCC e seu check-in emocional diário.</li>
@@ -1163,7 +1196,7 @@
 
           <!-- ===== FEEDBACK ===== -->
           <section id="view-feedback" class="view">
-            <h1>Feedback</h1>
+            <div class="section-head"><h1>Feedback</h1><button class="section-share" data-share-app data-share-section="Feedback" type="button" aria-label="Compartilhar o Espaço Vithal — seção Feedback" title="Compartilhar o Espaço Vithal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg><span>Compartilhar</span></button></div>
             <p class="muted">Sua opinião ajuda a melhorar este espaço. Para ela <strong>chegar à autora</strong>, envie pelo WhatsApp — é o botão verde aqui embaixo. Salvar no aplicativo guarda o texto <strong>só neste aparelho</strong> e não chega até ela.</p>
             <div class="card">
               <label class="flabel" style="margin-top:0">Como está sendo sua experiência?</label>
@@ -1196,7 +1229,7 @@
 
           <!-- ===== PRIVACIDADE ===== -->
           <section id="view-privacidade" class="view">
-            <h1>Privacidade</h1>
+            <div class="section-head"><h1>Privacidade</h1><button class="section-share" data-share-app data-share-section="Privacidade" type="button" aria-label="Compartilhar o Espaço Vithal — seção Privacidade" title="Compartilhar o Espaço Vithal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg><span>Compartilhar</span></button></div>
             <div class="card">
               <h2>Onde ficam os seus dados</h2>
               <p>Tudo o que você escreve neste espaço — check-ins, diário, registros de pensamentos, técnicas, progresso, seus encerramentos, seu placar do Momento Passatempo e o Mural dos Sonhos 2027, <strong>inclusive as fotos que você adiciona ao mural</strong> (comprimidas para caber) — fica salvo <strong>somente no armazenamento local do navegador, no seu próprio aparelho</strong>. As fotos não são enviadas para lugar nenhum; a imagem gerada do mural é criada no seu aparelho, para você baixar e imprimir se quiser.</p>
@@ -1226,7 +1259,7 @@
 
           <!-- ===== MURAL DOS SONHOS 2027 ===== -->
           <section id="view-mural" class="view">
-            <h1>Mural dos Sonhos 2027</h1>
+            <div class="section-head"><h1>Mural dos Sonhos 2027</h1><button class="section-share" data-share-app data-share-section="Mural dos Sonhos 2027" type="button" aria-label="Compartilhar o Espaço Vithal — seção Mural dos Sonhos 2027" title="Compartilhar o Espaço Vithal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg><span>Compartilhar</span></button></div>
             <p class="muted">O que você quer realizar em 2027? Junte fotos do seu aparelho e palavras suas, monte o mural do seu jeito e, quando ele estiver com a sua cara, gere a imagem para imprimir e deixar à vista. Tudo fica <strong>só neste aparelho</strong>.</p>
 
             <div class="card">
@@ -1299,7 +1332,7 @@
 
           <!-- ===== ENCERRAMENTOS ===== -->
           <section id="view-encerramentos" class="view">
-            <h1>Encerramentos</h1>
+            <div class="section-head"><h1>Encerramentos</h1><button class="section-share" data-share-app data-share-section="Encerramentos" type="button" aria-label="Compartilhar o Espaço Vithal — seção Encerramentos" title="Compartilhar o Espaço Vithal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg><span>Compartilhar</span></button></div>
             <p class="muted">Um espaço guiado para concluir o que está pendente antes do novo ciclo — inclusive aquela conversa difícil. A ideia não é resolver a vida inteira: é <strong>não carregar para 2027 o que já pode ser resolvido agora</strong>, e escolher de propósito o que fica para depois.</p>
 
             <div class="card">
@@ -1394,7 +1427,7 @@
 
           <!-- ===== MOMENTO PASSATEMPO ===== -->
           <section id="view-passatempo" class="view">
-            <h1>Momento Passatempo</h1>
+            <div class="section-head"><h1>Momento Passatempo</h1><button class="section-share" data-share-app data-share-section="Momento Passatempo" type="button" aria-label="Compartilhar o Espaço Vithal — seção Momento Passatempo" title="Compartilhar o Espaço Vithal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg><span>Compartilhar</span></button></div>
             <p class="muted">Uma pausa leve para a mente, sem pressa e sem cobrança: palavras, memória e um tabuleiro para respirar entre uma prática e outra. É só passatempo — jogue pelo prazer de jogar.</p>
             <div class="statrow" id="game-stats" aria-live="polite"></div>
 
@@ -1413,7 +1446,7 @@
               </button>
               <button class="game-pick" type="button" data-game="xadrez">
                 <span class="tic" aria-hidden="true">♞</span>
-                Xadrez<span class="sub">Uma partida tranquila contra o computador</span>
+                Xadrez<span class="sub">Você de brancas (começa), computador de pretas</span>
               </button>
             </div>
 
@@ -1501,9 +1534,9 @@
                 <div>
                   <span class="tag">Xadrez</span>
                   <h2>Uma partida tranquila</h2>
-                  <p class="muted small" style="margin-bottom:0">Você joga com as <strong>brancas</strong>. Toque numa peça para ver para onde ela pode ir e toque na casa de destino. O peão que chega ao fim vira dama automaticamente. Sem relógio, sem pressa.</p>
+                  <p class="muted small" style="margin-bottom:0">As <strong>pretas</strong> ficam do outro lado do tabuleiro (computador) e as <strong>brancas</strong>, do seu lado. Como manda a regra, <strong>as brancas sempre começam</strong> — o primeiro lance é seu. Toque numa peça branca para ver para onde ela pode ir e toque na casa de destino. O peão que chega ao fim vira dama automaticamente. Sem relógio, sem pressa.</p>
                 </div>
-                <span class="game-status" id="chess-status" aria-live="polite">Sua vez</span>
+                <span class="game-status" id="chess-status" aria-live="polite">Sua vez — brancas começam</span>
               </div>
               <label class="flabel" for="chess-level">Ritmo do computador</label>
               <div class="chiprow" id="chess-level" role="group" aria-label="Nível do computador">
@@ -1511,10 +1544,12 @@
                 <button class="chip" type="button" data-level="amigavel">Amigável · um pouco mais esperto</button>
               </div>
               <div class="chess-wrap">
-                <p class="small muted" style="margin:.4rem 0 0">Peças suas capturadas pelo computador</p>
+                <p class="chess-side"><span class="side-pc b" aria-hidden="true">♚</span><strong>Pretas</strong><span class="muted">— computador, do outro lado</span></p>
+                <p class="small muted" style="margin:.25rem 0 0">Peças brancas suas capturadas pelo computador</p>
                 <div class="captured" id="chess-cap-by-black" aria-label="Peças brancas capturadas"></div>
                 <div class="chess-board" id="chess-board" role="group" aria-label="Tabuleiro de xadrez"></div>
-                <p class="small muted" style="margin:.5rem 0 0">Peças do computador que você capturou</p>
+                <p class="chess-side"><span class="side-pc w" aria-hidden="true">♔</span><strong>Brancas</strong><span class="muted">— você, deste lado · brancas sempre começam</span></p>
+                <p class="small muted" style="margin:.25rem 0 0">Peças pretas do computador que você capturou</p>
                 <div class="captured" id="chess-cap-by-white" aria-label="Peças pretas capturadas"></div>
               </div>
               <div class="btnrow" style="justify-content:center">
@@ -1535,7 +1570,7 @@
 
           <!-- ===== MAIS ===== -->
           <section id="view-mais" class="view">
-            <h1>Mais</h1>
+            <div class="section-head"><h1>Mais</h1><button class="section-share" data-share-app data-share-section="Mais" type="button" aria-label="Compartilhar o Espaço Vithal — seção Mais" title="Compartilhar o Espaço Vithal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg><span>Compartilhar</span></button></div>
             <div class="maisgrid">
               <button data-share-app type="button">Compartilhar o Espaço Vithal<span class="sub">Convide alguém para respirar com você</span></button>
               <button data-nav="passatempo" type="button">Momento Passatempo<span class="sub">Cruzadas, palavra, memória e xadrez</span></button>
@@ -4067,7 +4102,11 @@
     $("mem-again").addEventListener("click", newMemory);
 
     /* ---------- xadrez (você de brancas, contra o computador) ---------- */
-    var CH_GLYPH = { K: "♚", Q: "♛", R: "♜", B: "♝", N: "♞", P: "♟" };
+    /* brancas usam os glifos vazados (♔♕♖♗♘♙) e as pretas, os cheios (♚♛♜♝♞♟):
+       assim os dois lados se distinguem de imediato em qualquer casa */
+    var CH_GLYPH_W = { K: "♔", Q: "♕", R: "♖", B: "♗", N: "♘", P: "♙" };
+    var CH_GLYPH_B = { K: "♚", Q: "♛", R: "♜", B: "♝", N: "♞", P: "♟" };
+    function chGlyph(p){ return (chColor(p) === "w" ? CH_GLYPH_W : CH_GLYPH_B)[chType(p)]; }
     var CH_NAME = { K: "rei", Q: "dama", R: "torre", B: "bispo", N: "cavalo", P: "peão" };
     var CH_LETTER = { K: "R", Q: "D", R: "T", B: "B", N: "C", P: "" };
     var CH_VALUE = { P: 100, N: 320, B: 330, R: 500, Q: 900, K: 0 };
@@ -4308,7 +4347,7 @@
         var out = "";
         ["Q", "R", "B", "N", "P"].forEach(function(t){
           var lost = Math.max(0, start[t] - (now[t] || 0));
-          for (var i = 0; i < lost; i++) out += "<span class='pc " + color + "'>" + CH_GLYPH[t] + "</span>";
+          for (var i = 0; i < lost; i++) out += "<span class='pc " + color + "'>" + (color === "w" ? CH_GLYPH_W : CH_GLYPH_B)[t] + "</span>";
         });
         return out || "<span class='muted small'>nenhuma por enquanto</span>";
       }
@@ -4336,7 +4375,7 @@
           var html = "";
           if (c === 0) html += "<span class='coord rank'>" + (8 - r) + "</span>";
           if (r === 7) html += "<span class='coord file'>" + "abcdefgh"[c] + "</span>";
-          if (p) html += "<span class='pc " + chColor(p) + "'>" + CH_GLYPH[chType(p)] + "</span>";
+          if (p) html += "<span class='pc " + chColor(p) + "'>" + chGlyph(p) + "</span>";
           if (targets[idx]) html += targets[idx].captured ? "<span class='ringm'></span>" : "<span class='dotm'></span>";
           btn.innerHTML = html;
           btn.addEventListener("click", function(){ onChessSquare(idx); });
@@ -4356,9 +4395,10 @@
         movesEl.scrollTop = movesEl.scrollHeight;
       }
       if (!chessState.over) {
-        $("chess-status").textContent = chessThinking ? "Computador pensando…"
-          : st.turn === "w" ? (chInCheck(st, "w") ? "Xeque! Sua vez de se defender" : "Sua vez (brancas)")
-          : "Vez do computador";
+        $("chess-status").textContent = chessThinking ? "Computador pensando… (pretas)"
+          : st.turn === "w" ? (chInCheck(st, "w") ? "Xeque! Sua vez de se defender (brancas)"
+              : chessState.notations.length === 0 ? "Sua vez — brancas começam" : "Sua vez (brancas)")
+          : "Vez do computador (pretas)";
       }
     }
     function chessFinish(title, text, won){
@@ -4449,6 +4489,33 @@
     var SHARE_TITLE = "Espaço Vithal — um cantinho pra respirar";
     var SHARE_TEXT = "E se a sua mente tivesse um cantinho pra respirar todos os dias? Conheça o Espaço Vithal: meditação guiada, TCC passo a passo, diário, Mural dos Sonhos e até um Momento Passatempo — grátis, sem conta, direto no seu aparelho. Da lama nasce o lótus.";
     var shareBlob = null, shareFile = null, shareImgPromise = null, shareLastFocus = null;
+    /* texto do convite por seção: o ícone de compartilhar de cada seção menciona
+       aquela parte do Espaço, sempre com o mesmo link e a imagem do lótus */
+    var SHARE_SECTIONS = {
+      "Hoje": "comece o dia com meditação, pergunta de reflexão e check-in emocional",
+      "Meditar": "respirações guiadas e meditação com timer para acalmar a mente",
+      "TCC": "registro de pensamentos passo a passo para olhar a mente com mais clareza",
+      "Técnicas": "experimentos e planos práticos de TCC para transformar insight em ação",
+      "Diário": "um diário só seu, salvo no próprio aparelho",
+      "Manejos": "protocolos passo a passo para ansiedade, ruminação, insônia e outros momentos",
+      "SOS": "ferramentas rápidas de regulação para atravessar um momento difícil",
+      "Meu progresso": "sequência de dias, minutos de meditação e o gráfico do seu humor",
+      "Como usar": "um guia simples de cada área do Espaço",
+      "Feedback": "um espaço para contar como está sendo a experiência",
+      "Privacidade": "tudo salvo só no aparelho, sem conta e sem rastreamento",
+      "Mural dos Sonhos 2027": "monte seu mural de sonhos com fotos e palavras para o novo ciclo",
+      "Encerramentos": "conclua o que está pendente e abra o novo ciclo mais leve",
+      "Momento Passatempo": "palavras cruzadas, jogo da memória e xadrez para uma pausa leve",
+      "Mais": "meditação, TCC, diário, mural dos sonhos e Momento Passatempo num só cantinho"
+    };
+    var currentShareText = SHARE_TEXT;
+    function shareTextFor(section){
+      if (section && SHARE_SECTIONS[section]) {
+        return "E se a sua mente tivesse um cantinho pra respirar todos os dias? Conheça o Espaço Vithal — na seção " +
+          section + ", " + SHARE_SECTIONS[section] + ". Grátis, sem conta, direto no seu aparelho. Da lama nasce o lótus.";
+      }
+      return SHARE_TEXT;
+    }
 
     /* imagem do convite: lótus em Aqua Splash e dourado dentro da mandala,
        desenhada no próprio aparelho (pré-gerada para o toque compartilhar na hora) */
@@ -4519,18 +4586,18 @@
     }
 
     function nativeShareApp(){
-      var data = { title: SHARE_TITLE, text: SHARE_TEXT + "\n\n" + APP_URL, url: APP_URL };
+      var data = { title: SHARE_TITLE, text: currentShareText + "\n\n" + APP_URL, url: APP_URL };
       if (shareFile && navigator.canShare && navigator.canShare({ files: [shareFile] })) data.files = [shareFile];
       return navigator.share(data);
     }
     function openSharePanel(){
       var enc = encodeURIComponent;
-      $("share-text-preview").textContent = SHARE_TEXT;
-      $("share-wa").href = "https://wa.me/?text=" + enc(SHARE_TEXT + "\n\n" + APP_URL);
+      $("share-text-preview").textContent = currentShareText;
+      $("share-wa").href = "https://wa.me/?text=" + enc(currentShareText + "\n\n" + APP_URL);
       $("share-fb").href = "https://www.facebook.com/sharer/sharer.php?u=" + enc(APP_URL);
-      $("share-x").href = "https://twitter.com/intent/tweet?text=" + enc(SHARE_TEXT) + "&url=" + enc(APP_URL);
-      $("share-tg").href = "https://t.me/share/url?url=" + enc(APP_URL) + "&text=" + enc(SHARE_TEXT);
-      $("share-mail").href = "mailto:?subject=" + enc(SHARE_TITLE) + "&body=" + enc(SHARE_TEXT + "\n\n" + APP_URL);
+      $("share-x").href = "https://twitter.com/intent/tweet?text=" + enc(currentShareText) + "&url=" + enc(APP_URL);
+      $("share-tg").href = "https://t.me/share/url?url=" + enc(APP_URL) + "&text=" + enc(currentShareText);
+      $("share-mail").href = "mailto:?subject=" + enc(SHARE_TITLE) + "&body=" + enc(currentShareText + "\n\n" + APP_URL);
       $("share-native").hidden = !navigator.share;
       $("share-copy-label").textContent = "Copiar link";
       $("share-overlay").hidden = false;
@@ -4543,7 +4610,8 @@
       document.body.style.overflow = "";
       if (shareLastFocus && shareLastFocus.focus) shareLastFocus.focus();
     }
-    function shareApp(){
+    function shareApp(section){
+      currentShareText = shareTextFor(section);
       if (navigator.share) {
         try {
           nativeShareApp().then(function(){
@@ -4558,7 +4626,7 @@
     }
     document.addEventListener("click", function(e){
       var t = e.target.closest("[data-share-app]");
-      if (t) { shareLastFocus = t; shareApp(); }
+      if (t) { shareLastFocus = t; shareApp(t.getAttribute("data-share-section")); }
     });
     $("share-close").addEventListener("click", closeSharePanel);
     $("share-overlay").addEventListener("click", function(e){
