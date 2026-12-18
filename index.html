@@ -592,6 +592,17 @@
       .moves-list{ max-height:9.5rem; overflow:auto; background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:.6rem .9rem; font-size:.94rem; }
       .moves-list ol{ margin:0; padding-left:1.5rem; }
       .moves-list li{ padding:.12rem 0; }
+      /* avaliação da posição (nível profissional): barra brancas x pretas */
+      .eval-wrap{ margin:.7rem 0 .1rem; }
+      .eval-bar{ display:flex; height:14px; border-radius:999px; overflow:hidden; border:1.5px solid var(--primary); background:#0D1114; }
+      .eval-white{ background:#FFFFFF; height:100%; transition:width .5s ease; }
+      .eval-black{ background:#0D1114; height:100%; flex:1; }
+      .eval-label{ display:flex; justify-content:space-between; gap:.6rem; flex-wrap:wrap; margin-top:.3rem; font-size:.88rem; }
+      .eval-label strong{ color:var(--primary); }
+      @media (prefers-color-scheme: dark){ .eval-label strong{ color:var(--aqua); } }
+      @media (prefers-reduced-motion: reduce){ .eval-white{ transition:none; } }
+      .promo-row{ display:flex; align-items:center; justify-content:center; gap:.5rem; flex-wrap:wrap; margin:.7rem 0 .1rem; }
+      .promo-row .chip{ font-size:1.05rem; }
 
       /* ---------- compartilhar em cada seção ---------- */
       .section-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:.8rem; }
@@ -703,7 +714,7 @@
             <li><strong>Diário</strong> — escreva livremente; suas páginas ficam guardadas aqui.</li>
             <li><strong>Manejos e SOS</strong> — protocolos passo a passo para ansiedade, ruminação, insônia, procrastinação e momentos difíceis.</li>
             <li><strong>Fim de ano</strong> — monte seu Mural dos Sonhos 2027 com fotos e palavras, e faça seus Encerramentos para abrir o novo ciclo mais leve.</li>
-            <li><strong>Momento Passatempo</strong> — palavras cruzadas, acerte a palavra, jogo da memória e xadrez contra o computador, para uma pausa leve.</li>
+            <li><strong>Momento Passatempo</strong> — palavras cruzadas, acerte a palavra, jogo da memória e xadrez contra o computador — com nível profissional, para partidas de batalha de verdade.</li>
             <li><strong>Progresso</strong> — sua sequência de dias, minutos de meditação e o gráfico do seu humor.</li>
           </ol>
         </div>
@@ -792,7 +803,7 @@
               <svg class="lotus-bg" aria-hidden="true"><use href="#lotus"></use></svg>
               <span class="tag">Momento Passatempo</span>
               <h2>Uma pausa leve para a mente</h2>
-              <p>Palavras cruzadas, acerte a palavra, jogo da memória e uma partida tranquila de xadrez contra o computador — para respirar entre uma prática e outra, sem pressa e sem cobrança.</p>
+              <p>Palavras cruzadas, acerte a palavra, jogo da memória e xadrez contra o computador em nível profissional, partida de batalha mesmo — para respirar entre uma prática e outra.</p>
               <div class="btnrow" style="position:relative">
                 <button class="btn" data-nav="passatempo" type="button">Abrir os jogos</button>
               </div>
@@ -1170,7 +1181,7 @@
                 <li><strong>SOS</strong> — aterramento 5-4-3-2-1 e saídas rápidas para momentos difíceis.</li>
                 <li><strong>Mural dos Sonhos 2027</strong> — junte fotos e palavras do que você quer realizar, gere a imagem do mural e imprima para deixar à vista.</li>
                 <li><strong>Encerramentos</strong> — liste o que está pendente, prepare a conversa difícil e feche o ciclo com um ritual simples antes do novo ano.</li>
-                <li><strong>Momento Passatempo</strong> — pausa lúdica com palavras cruzadas de bem-estar, acerte a palavra com dicas, jogo da memória de símbolos e xadrez contra o computador em ritmo leve. Seu placar de pausas fica só neste aparelho.</li>
+                <li><strong>Momento Passatempo</strong> — pausa lúdica com palavras cruzadas de bem-estar, acerte a palavra com dicas, jogo da memória de símbolos e xadrez contra o computador, do ritmo leve ao nível profissional de batalha. Seu placar de pausas fica só neste aparelho.</li>
                 <li><strong>Progresso</strong> — sequência de dias, minutos meditados e o gráfico do seu humor.</li>
               </ol>
               <p class="muted" style="margin-bottom:0">Tudo salva automaticamente neste aparelho enquanto você usa. Este espaço é um apoio de autoconhecimento e não substitui psicoterapia ou acompanhamento médico.</p>
@@ -1446,7 +1457,7 @@
               </button>
               <button class="game-pick" type="button" data-game="xadrez">
                 <span class="tic" aria-hidden="true">♞</span>
-                Xadrez<span class="sub">Você de brancas (começa), computador de pretas</span>
+                Xadrez<span class="sub">Partida de batalha · você de brancas (começa), computador de pretas em nível profissional</span>
               </button>
             </div>
 
@@ -1533,15 +1544,23 @@
               <div class="game-head">
                 <div>
                   <span class="tag">Xadrez</span>
-                  <h2>Uma partida tranquila</h2>
-                  <p class="muted small" style="margin-bottom:0">As <strong>pretas</strong> ficam do outro lado do tabuleiro (computador) e as <strong>brancas</strong>, do seu lado. Como manda a regra, <strong>as brancas sempre começam</strong> — o primeiro lance é seu. Toque numa peça branca para ver para onde ela pode ir e toque na casa de destino. O peão que chega ao fim vira dama automaticamente. Sem relógio, sem pressa.</p>
+                  <h2>Partida de batalha</h2>
+                  <p class="muted small" style="margin-bottom:0">As <strong>pretas</strong> ficam do outro lado do tabuleiro (computador) e as <strong>brancas</strong>, do seu lado. Como manda a regra, <strong>as brancas sempre começam</strong> — o primeiro lance é seu. No <strong>nível profissional</strong>, o computador joga para valer: conhece aberturas clássicas, calcula vários lances à frente, arma táticas, defende o rei e explora cada fraqueza — é batalha de verdade, sem entregar peça. Toque numa peça branca para ver para onde ela pode ir e toque na casa de destino. O peão que chega ao fim promove — você escolhe a peça. Sem relógio: o tempo de pensar é todo seu.</p>
                 </div>
                 <span class="game-status" id="chess-status" aria-live="polite">Sua vez — brancas começam</span>
               </div>
-              <label class="flabel" for="chess-level">Ritmo do computador</label>
+              <label class="flabel" for="chess-level">Nível do computador</label>
               <div class="chiprow" id="chess-level" role="group" aria-label="Nível do computador">
-                <button class="chip sel" type="button" data-level="leve">Leve · para relaxar</button>
+                <button class="chip" type="button" data-level="leve">Leve · para relaxar</button>
                 <button class="chip" type="button" data-level="amigavel">Amigável · um pouco mais esperto</button>
+                <button class="chip sel" type="button" data-level="profissional">Profissional · batalha de verdade</button>
+              </div>
+              <div class="eval-wrap" id="chess-eval" hidden>
+                <div class="eval-bar" role="img" aria-label="Barra de avaliação da posição: branco é a vantagem das brancas, preto a das pretas">
+                  <div class="eval-white" id="chess-eval-white" style="width:50%"></div>
+                  <div class="eval-black"></div>
+                </div>
+                <p class="eval-label" style="margin-bottom:0"><strong id="chess-eval-text">Posição equilibrada</strong><span class="muted" id="chess-eval-depth"></span></p>
               </div>
               <div class="chess-wrap">
                 <p class="chess-side"><span class="side-pc b" aria-hidden="true">♚</span><strong>Pretas</strong><span class="muted">— computador, do outro lado</span></p>
@@ -1551,6 +1570,13 @@
                 <p class="chess-side"><span class="side-pc w" aria-hidden="true">♔</span><strong>Brancas</strong><span class="muted">— você, deste lado · brancas sempre começam</span></p>
                 <p class="small muted" style="margin:.25rem 0 0">Peças pretas do computador que você capturou</p>
                 <div class="captured" id="chess-cap-by-white" aria-label="Peças pretas capturadas"></div>
+              </div>
+              <div class="promo-row" id="chess-promo" hidden>
+                <strong>Promover o peão a:</strong>
+                <button class="chip" type="button" data-promo="Q">♕ Dama</button>
+                <button class="chip" type="button" data-promo="R">♖ Torre</button>
+                <button class="chip" type="button" data-promo="B">♗ Bispo</button>
+                <button class="chip" type="button" data-promo="N">♘ Cavalo</button>
               </div>
               <div class="btnrow" style="justify-content:center">
                 <button class="btn secondary" id="chess-undo" type="button">Desfazer lance</button>
@@ -4110,7 +4136,7 @@
     var CH_NAME = { K: "rei", Q: "dama", R: "torre", B: "bispo", N: "cavalo", P: "peão" };
     var CH_LETTER = { K: "R", Q: "D", R: "T", B: "B", N: "C", P: "" };
     var CH_VALUE = { P: 100, N: 320, B: 330, R: 500, Q: 900, K: 0 };
-    var chessState = null, chessSel = -1, chessLevel = "leve", chessThinking = false;
+    var chessState = null, chessSel = -1, chessLevel = "profissional", chessThinking = false, chessGen = 0, chessPromoPending = null;
     function chColor(p){ return p === p.toUpperCase() ? "w" : "b"; }
     function chType(p){ return p.toUpperCase(); }
     function chSqName(i){ return "abcdefgh"[i % 8] + (8 - Math.floor(i / 8)); }
@@ -4125,36 +4151,39 @@
     function chClone(st){
       return { b: st.b.slice(), turn: st.turn, castle: { K: st.castle.K, Q: st.castle.Q, k: st.castle.k, q: st.castle.q }, ep: st.ep, half: st.half };
     }
+    var CH_KNIGHT_OFFS = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+    var CH_KING_OFFS = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+    var CH_DIAG = [[-1,-1],[-1,1],[1,-1],[1,1]];
+    var CH_STRAIGHT = [[-1,0],[1,0],[0,-1],[0,1]];
+    var CH_ALL_DIRS = CH_DIAG.concat(CH_STRAIGHT);
     function chAttacked(b, idx, by){
       var r = Math.floor(idx / 8), c = idx % 8, i, rr, cc;
       var pawnRow = by === "w" ? r + 1 : r - 1;
       if (pawnRow >= 0 && pawnRow < 8) {
-        [-1, 1].forEach(function(dc){
-          var pc = c + dc;
-          if (pc >= 0 && pc < 8 && b[pawnRow * 8 + pc] === (by === "w" ? "P" : "p")) i = true;
-        });
-        if (i) return true;
+        var pawn = by === "w" ? "P" : "p";
+        if (c > 0 && b[pawnRow * 8 + c - 1] === pawn) return true;
+        if (c < 7 && b[pawnRow * 8 + c + 1] === pawn) return true;
       }
-      var knights = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
-      for (i = 0; i < knights.length; i++) {
-        rr = r + knights[i][0]; cc = c + knights[i][1];
-        if (rr >= 0 && rr < 8 && cc >= 0 && cc < 8 && b[rr * 8 + cc] === (by === "w" ? "N" : "n")) return true;
+      var knight = by === "w" ? "N" : "n";
+      for (i = 0; i < 8; i++) {
+        rr = r + CH_KNIGHT_OFFS[i][0]; cc = c + CH_KNIGHT_OFFS[i][1];
+        if (rr >= 0 && rr < 8 && cc >= 0 && cc < 8 && b[rr * 8 + cc] === knight) return true;
       }
-      for (var dr = -1; dr <= 1; dr++) for (var dc2 = -1; dc2 <= 1; dc2++) {
-        if (!dr && !dc2) continue;
-        rr = r + dr; cc = c + dc2;
-        if (rr >= 0 && rr < 8 && cc >= 0 && cc < 8 && b[rr * 8 + cc] === (by === "w" ? "K" : "k")) return true;
+      var king = by === "w" ? "K" : "k";
+      for (i = 0; i < 8; i++) {
+        rr = r + CH_KING_OFFS[i][0]; cc = c + CH_KING_OFFS[i][1];
+        if (rr >= 0 && rr < 8 && cc >= 0 && cc < 8 && b[rr * 8 + cc] === king) return true;
       }
-      var dirs = [[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[-1,1],[1,-1],[1,1]];
-      for (i = 0; i < dirs.length; i++) {
+      for (i = 0; i < 8; i++) {
+        var dr = CH_ALL_DIRS[i][0], dc = CH_ALL_DIRS[i][1];
         rr = r; cc = c;
         while (true) {
-          rr += dirs[i][0]; cc += dirs[i][1];
+          rr += dr; cc += dc;
           if (rr < 0 || rr > 7 || cc < 0 || cc > 7) break;
-          var p = b[rr * 8 + cc];
-          if (!p) continue;
-          if (chColor(p) === by) {
-            var t = chType(p), diag = dirs[i][0] !== 0 && dirs[i][1] !== 0;
+          var pc = b[rr * 8 + cc];
+          if (!pc) continue;
+          if (chColor(pc) === by) {
+            var t = chType(pc), diag = dr !== 0 && dc !== 0;
             if (t === "Q" || (diag && t === "B") || (!diag && t === "R")) return true;
           }
           break;
@@ -4166,39 +4195,52 @@
     function chInCheck(st, color){ return chAttacked(st.b, chKingIdx(st.b, color), color === "w" ? "b" : "w"); }
     function chPseudo(st){
       var moves = [], b = st.b, turn = st.turn;
-      function push(from, to, extra){
-        var m = { from: from, to: to, piece: b[from], captured: b[to] || "", promo: false, castle: "", epCapture: false, dbl: false };
-        if (extra) for (var k in extra) m[k] = extra[k];
-        moves.push(m);
-      }
       for (var i = 0; i < 64; i++) {
         var p = b[i];
         if (!p || chColor(p) !== turn) continue;
-        var r = Math.floor(i / 8), c = i % 8, t = chType(p);
+        var r = Math.floor(i / 8), c = i % 8, t = chType(p), j, rr, cc, to;
         if (t === "P") {
           var dir = turn === "w" ? -1 : 1, startRow = turn === "w" ? 6 : 1, promoRow = turn === "w" ? 0 : 7;
           var one = i + dir * 8;
           if (one >= 0 && one < 64 && !b[one]) {
-            push(i, one, { promo: Math.floor(one / 8) === promoRow });
+            if (Math.floor(one / 8) === promoRow) {
+              ["Q", "R", "B", "N"].forEach(function(pr){
+                moves.push({ from: i, to: one, piece: p, captured: "", promo: pr, castle: "", epCapture: false, dbl: false });
+              });
+            } else {
+              moves.push({ from: i, to: one, piece: p, captured: "", promo: false, castle: "", epCapture: false, dbl: false });
+            }
             var two = i + dir * 16;
-            if (r === startRow && !b[two]) push(i, two, { dbl: true });
+            if (r === startRow && !b[two]) {
+              moves.push({ from: i, to: two, piece: p, captured: "", promo: false, castle: "", epCapture: false, dbl: true });
+            }
           }
-          [-1, 1].forEach(function(dc){
-            var cc = c + dc, rr = r + dir;
-            if (cc < 0 || cc > 7 || rr < 0 || rr > 7) return;
-            var to = rr * 8 + cc;
-            if (b[to] && chColor(b[to]) !== turn) push(i, to, { promo: rr === promoRow });
-            else if (to === st.ep) push(i, to, { epCapture: true, captured: turn === "w" ? "p" : "P" });
-          });
+          for (j = -1; j <= 1; j += 2) {
+            cc = c + j; rr = r + dir;
+            if (cc < 0 || cc > 7 || rr < 0 || rr > 7) continue;
+            to = rr * 8 + cc;
+            if (b[to] && chColor(b[to]) !== turn) {
+              if (rr === promoRow) {
+                ["Q", "R", "B", "N"].forEach(function(pr){
+                  moves.push({ from: i, to: to, piece: p, captured: b[to], promo: pr, castle: "", epCapture: false, dbl: false });
+                });
+              } else {
+                moves.push({ from: i, to: to, piece: p, captured: b[to], promo: false, castle: "", epCapture: false, dbl: false });
+              }
+            } else if (to === st.ep) {
+              moves.push({ from: i, to: to, piece: p, captured: turn === "w" ? "p" : "P", promo: false, castle: "", epCapture: true, dbl: false });
+            }
+          }
         } else if (t === "N" || t === "K") {
-          var offs = t === "N" ? [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]
-                               : [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
-          offs.forEach(function(o){
-            var rr = r + o[0], cc = c + o[1];
-            if (rr < 0 || rr > 7 || cc < 0 || cc > 7) return;
-            var to = rr * 8 + cc;
-            if (!b[to] || chColor(b[to]) !== turn) push(i, to);
-          });
+          var offs = t === "N" ? CH_KNIGHT_OFFS : CH_KING_OFFS;
+          for (j = 0; j < 8; j++) {
+            rr = r + offs[j][0]; cc = c + offs[j][1];
+            if (rr < 0 || rr > 7 || cc < 0 || cc > 7) continue;
+            to = rr * 8 + cc;
+            if (!b[to] || chColor(b[to]) !== turn) {
+              moves.push({ from: i, to: to, piece: p, captured: b[to] || "", promo: false, castle: "", epCapture: false, dbl: false });
+            }
+          }
           if (t === "K") {
             var home = turn === "w" ? 60 : 4, enemy = turn === "w" ? "b" : "w";
             var rights = turn === "w" ? ["K", "Q"] : ["k", "q"];
@@ -4206,29 +4248,33 @@
               if (st.castle[rights[0]] && !b[home + 1] && !b[home + 2] &&
                   b[home + 3] === (turn === "w" ? "R" : "r") &&
                   !chAttacked(b, home + 1, enemy) && !chAttacked(b, home + 2, enemy)) {
-                push(i, home + 2, { castle: rights[0] });
+                moves.push({ from: i, to: home + 2, piece: p, captured: "", promo: false, castle: rights[0], epCapture: false, dbl: false });
               }
               if (st.castle[rights[1]] && !b[home - 1] && !b[home - 2] && !b[home - 3] &&
                   b[home - 4] === (turn === "w" ? "R" : "r") &&
                   !chAttacked(b, home - 1, enemy) && !chAttacked(b, home - 2, enemy)) {
-                push(i, home - 2, { castle: rights[1] });
+                moves.push({ from: i, to: home - 2, piece: p, captured: "", promo: false, castle: rights[1], epCapture: false, dbl: false });
               }
             }
           }
         } else {
-          var dirs = t === "B" ? [[-1,-1],[-1,1],[1,-1],[1,1]]
-                   : t === "R" ? [[-1,0],[1,0],[0,-1],[0,1]]
-                   : [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
-          dirs.forEach(function(d){
-            var rr = r, cc = c;
+          var dirs = t === "B" ? CH_DIAG : t === "R" ? CH_STRAIGHT : CH_ALL_DIRS;
+          for (j = 0; j < dirs.length; j++) {
+            rr = r; cc = c;
             while (true) {
-              rr += d[0]; cc += d[1];
+              rr += dirs[j][0]; cc += dirs[j][1];
               if (rr < 0 || rr > 7 || cc < 0 || cc > 7) break;
-              var to = rr * 8 + cc;
-              if (!b[to]) push(i, to);
-              else { if (chColor(b[to]) !== turn) push(i, to); break; }
+              to = rr * 8 + cc;
+              if (!b[to]) {
+                moves.push({ from: i, to: to, piece: p, captured: "", promo: false, castle: "", epCapture: false, dbl: false });
+              } else {
+                if (chColor(b[to]) !== turn) {
+                  moves.push({ from: i, to: to, piece: p, captured: b[to], promo: false, castle: "", epCapture: false, dbl: false });
+                }
+                break;
+              }
             }
-          });
+          }
         }
       }
       return moves;
@@ -4237,7 +4283,7 @@
       var ns = chClone(st), b = ns.b;
       b[m.from] = "";
       if (m.epCapture) b[m.to + (st.turn === "w" ? 8 : -8)] = "";
-      b[m.to] = m.promo ? (st.turn === "w" ? "Q" : "q") : m.piece;
+      b[m.to] = m.promo ? (st.turn === "w" ? m.promo : m.promo.toLowerCase()) : m.piece;
       if (m.castle === "K") { b[61] = b[63]; b[63] = ""; }
       if (m.castle === "Q") { b[59] = b[56]; b[56] = ""; }
       if (m.castle === "k") { b[5] = b[7]; b[7] = ""; }
@@ -4253,66 +4299,484 @@
       ns.turn = st.turn === "w" ? "b" : "w";
       return ns;
     }
+    /* Lances legais com análise de xeque e cravadas: só os lances do rei
+       (e capturas en passant) precisam testar casas atacadas; os demais são
+       filtrados pela linha da cravada e pelas casas que resolvem o xeque. */
     function chLegal(st){
-      return chPseudo(st).filter(function(m){
-        var ns = chApply(st, m);
-        return !chInCheck(ns, st.turn);
-      });
-    }
-    function chEval(st){
-      var score = 0;
-      for (var i = 0; i < 64; i++) {
-        var p = st.b[i]; if (!p) continue;
-        var t = chType(p), r = Math.floor(i / 8), c = i % 8, v = CH_VALUE[t];
-        if (t === "P") v += (chColor(p) === "w" ? 6 - r : r - 1) * 6;
-        if (t === "N" || t === "B") v += (3.5 - Math.abs(3.5 - c)) * 4 + (3.5 - Math.abs(3.5 - r)) * 4;
-        if (t === "K") v += (Math.abs(3.5 - c)) * 3;
-        score += chColor(p) === "w" ? v : -v;
-      }
-      return score;
-    }
-    function chSearch(st, depth, alpha, beta){
-      var moves = chLegal(st);
-      if (moves.length === 0) {
-        if (chInCheck(st, st.turn)) return st.turn === "w" ? -100000 - depth : 100000 + depth;
-        return 0;
-      }
-      if (depth === 0 || st.half >= 100) return chEval(st);
-      moves.sort(function(a, b2){ return (CH_VALUE[chType(b2.captured || "P")] || 0) - (CH_VALUE[chType(a.captured || "P")] || 0); });
-      var i, val;
-      if (st.turn === "w") {
-        val = -Infinity;
-        for (i = 0; i < moves.length; i++) {
-          val = Math.max(val, chSearch(chApply(st, moves[i]), depth - 1, alpha, beta));
-          alpha = Math.max(alpha, val);
-          if (beta <= alpha) break;
+      var pseudo = chPseudo(st), b = st.b, turn = st.turn;
+      var enemy = turn === "w" ? "b" : "w";
+      var kingIdx = chKingIdx(b, turn);
+      var kr = Math.floor(kingIdx / 8), kc = kingIdx % 8;
+      var checkers = [], pins = {}, i, j;
+      for (i = 0; i < 8; i++) {
+        var dr = CH_ALL_DIRS[i][0], dc = CH_ALL_DIRS[i][1];
+        var rr = kr, cc = kc, firstOwn = -1;
+        while (true) {
+          rr += dr; cc += dc;
+          if (rr < 0 || rr > 7 || cc < 0 || cc > 7) break;
+          var sq = rr * 8 + cc, pc = b[sq];
+          if (!pc) continue;
+          if (chColor(pc) === turn) {
+            if (firstOwn === -1) { firstOwn = sq; continue; }
+            break;
+          }
+          var t = chType(pc), diag = dr !== 0 && dc !== 0;
+          if (t === "Q" || (diag && t === "B") || (!diag && t === "R")) {
+            if (firstOwn === -1) checkers.push({ idx: sq, dr: dr, dc: dc, sliding: true });
+            else pins[firstOwn] = [dr, dc];
+          }
+          break;
         }
-        return val;
       }
-      val = Infinity;
-      for (i = 0; i < moves.length; i++) {
-        val = Math.min(val, chSearch(chApply(st, moves[i]), depth - 1, alpha, beta));
-        beta = Math.min(beta, val);
-        if (beta <= alpha) break;
+      var enemyKnight = turn === "w" ? "n" : "N";
+      for (i = 0; i < 8; i++) {
+        var nr = kr + CH_KNIGHT_OFFS[i][0], nc = kc + CH_KNIGHT_OFFS[i][1];
+        if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && b[nr * 8 + nc] === enemyKnight) {
+          checkers.push({ idx: nr * 8 + nc, sliding: false });
+        }
       }
-      return val;
+      var pawnRow = turn === "w" ? kr - 1 : kr + 1;
+      var enemyPawn = turn === "w" ? "p" : "P";
+      if (pawnRow >= 0 && pawnRow < 8) {
+        if (kc > 0 && b[pawnRow * 8 + kc - 1] === enemyPawn) checkers.push({ idx: pawnRow * 8 + kc - 1, sliding: false });
+        if (kc < 7 && b[pawnRow * 8 + kc + 1] === enemyPawn) checkers.push({ idx: pawnRow * 8 + kc + 1, sliding: false });
+      }
+      var blockSet = null;
+      if (checkers.length === 1) {
+        blockSet = {};
+        blockSet[checkers[0].idx] = true;
+        if (checkers[0].sliding) {
+          var br = kr + checkers[0].dr, bc = kc + checkers[0].dc;
+          while (br * 8 + bc !== checkers[0].idx) {
+            blockSet[br * 8 + bc] = true;
+            br += checkers[0].dr; bc += checkers[0].dc;
+          }
+        }
+      }
+      var legal = [];
+      for (i = 0; i < pseudo.length; i++) {
+        var m = pseudo[i];
+        if (chType(m.piece) === "K" || m.epCapture) {
+          var captured = b[m.to], epIdx = -1, epPiece = "";
+          b[m.from] = "";
+          if (m.epCapture) { epIdx = m.to + (turn === "w" ? 8 : -8); epPiece = b[epIdx]; b[epIdx] = ""; }
+          b[m.to] = m.promo ? (turn === "w" ? m.promo : m.promo.toLowerCase()) : m.piece;
+          var kIdx = chType(m.piece) === "K" ? m.to : kingIdx;
+          if (!chAttacked(b, kIdx, enemy)) legal.push(m);
+          b[m.from] = m.piece; b[m.to] = captured;
+          if (epIdx >= 0) b[epIdx] = epPiece;
+          continue;
+        }
+        if (checkers.length >= 2) continue; /* xeque duplo: só o rei se move */
+        if (blockSet && !blockSet[m.to]) continue;
+        var pin = pins[m.from];
+        if (pin) {
+          var vr = Math.floor(m.to / 8) - Math.floor(m.from / 8);
+          var vc = (m.to % 8) - (m.from % 8);
+          if (vr * pin[1] - vc * pin[0] !== 0) continue; /* fora da linha da cravada */
+        }
+        legal.push(m);
+      }
+      return legal;
     }
+    /* ----- motor profissional -----
+       Avaliação posicional (material, tabelas peça-casa, mobilidade, estrutura
+       de peões, segurança do rei, torres em colunas abertas, par de bispos,
+       peões passados) + busca negamax alfa-beta com ordenação de lances
+       (MVV-LVA, killers, histórico), tabela de transposição, poda de lance
+       nulo, redução de lances tardios e busca de quiescência nas capturas.
+       No nível profissional a busca aprofunda iterativamente dentro de um
+       orçamento de tempo, em fatias via setTimeout, para não travar a tela. */
+    var CH_PST = {
+      P: [0,0,0,0,0,0,0,0, 50,50,50,50,50,50,50,50, 10,10,20,30,30,20,10,10, 5,5,10,25,25,10,5,5,
+          0,0,0,20,20,0,0,0, 5,-5,-10,0,0,-10,-5,5, 5,10,10,-20,-20,10,10,5, 0,0,0,0,0,0,0,0],
+      N: [-50,-40,-30,-30,-30,-30,-40,-50, -40,-20,0,0,0,0,-20,-40, -30,0,10,15,15,10,0,-30,
+          -30,5,15,20,20,15,5,-30, -30,0,15,20,20,15,0,-30, -30,5,10,15,15,10,5,-30,
+          -40,-20,0,5,5,0,-20,-40, -50,-40,-30,-30,-30,-30,-40,-50],
+      B: [-20,-10,-10,-10,-10,-10,-10,-20, -10,0,0,0,0,0,0,-10, -10,0,5,10,10,5,0,-10,
+          -10,5,5,10,10,5,5,-10, -10,0,10,10,10,10,0,-10, -10,10,10,10,10,10,10,-10,
+          -10,5,0,0,0,0,5,-10, -20,-10,-10,-10,-10,-10,-10,-20],
+      R: [0,0,0,0,0,0,0,0, 5,10,10,10,10,10,10,5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5,
+          -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, 0,0,0,5,5,0,0,0],
+      Q: [-20,-10,-10,-5,-5,-10,-10,-20, -10,0,0,0,0,0,0,-10, -10,0,5,5,5,5,0,-10,
+          -5,0,5,5,5,5,0,-5, 0,0,5,5,5,5,0,-5, -10,5,5,5,5,5,0,-10,
+          -10,0,5,0,0,0,0,-10, -20,-10,-10,-5,-5,-10,-10,-20],
+      K: [-30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30,
+          -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30,
+          -20,-30,-30,-40,-40,-30,-30,-20, -10,-20,-20,-20,-20,-20,-20,-10,
+          20,20,0,0,0,0,20,20, 20,30,10,0,0,10,30,20],
+      KE: [-50,-40,-30,-20,-20,-30,-40,-50, -30,-20,-10,0,0,-10,-20,-30,
+           -30,-10,20,30,30,20,-10,-30, -30,-10,30,40,40,30,-10,-30,
+           -30,-10,30,40,40,30,-10,-30, -30,-10,20,30,30,20,-10,-30,
+           -30,-30,0,0,0,0,-30,-30, -50,-30,-30,-30,-30,-30,-30,-50]
+    };
+    var CH_MATE = 100000;
+    function chMobilityCount(b, idx, color, t){
+      var r = Math.floor(idx / 8), c = idx % 8, count = 0, i, rr, cc, p;
+      if (t === "N") {
+        var offs = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+        for (i = 0; i < 8; i++) {
+          rr = r + offs[i][0]; cc = c + offs[i][1];
+          if (rr < 0 || rr > 7 || cc < 0 || cc > 7) continue;
+          p = b[rr * 8 + cc];
+          if (!p || chColor(p) !== color) count++;
+        }
+        return count;
+      }
+      var dirs = t === "B" ? [[-1,-1],[-1,1],[1,-1],[1,1]]
+               : t === "R" ? [[-1,0],[1,0],[0,-1],[0,1]]
+               : [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+      for (i = 0; i < dirs.length; i++) {
+        rr = r; cc = c;
+        while (true) {
+          rr += dirs[i][0]; cc += dirs[i][1];
+          if (rr < 0 || rr > 7 || cc < 0 || cc > 7) break;
+          p = b[rr * 8 + cc];
+          if (!p) { count++; continue; }
+          if (chColor(p) !== color) count++;
+          break;
+        }
+      }
+      return count;
+    }
+    /* avaliação em centipeões, do ponto de vista das brancas */
+    function chEval(st){
+      var b = st.b, score = 0, phase = 0, i, p, t, color, r, c;
+      var pawnFiles = { w: [0,0,0,0,0,0,0,0], b: [0,0,0,0,0,0,0,0] };
+      var pawns = { w: [], b: [] }, bishops = { w: 0, b: 0 }, kings = { w: -1, b: -1 };
+      var rooks = { w: [], b: [] }, kingScore = { w: 0, b: 0 };
+      for (i = 0; i < 64; i++) {
+        p = b[i]; if (!p) continue;
+        t = chType(p); color = chColor(p); r = Math.floor(i / 8); c = i % 8;
+        var mirror = color === "w" ? i : (7 - r) * 8 + c;
+        if (t === "P") {
+          pawnFiles[color][c]++; pawns[color].push(i);
+          score += (color === "w" ? 1 : -1) * (CH_VALUE.P + CH_PST.P[mirror]);
+        } else if (t === "K") {
+          kings[color] = i;
+          kingScore[color] = mirror; /* PST do rei entra depois, com a fase */
+        } else {
+          phase += t === "Q" ? 4 : t === "R" ? 2 : 1;
+          if (t === "B") bishops[color]++;
+          if (t === "R") rooks[color].push(i);
+          var v = CH_VALUE[t] + CH_PST[t][mirror];
+          if (t === "N") v += chMobilityCount(b, i, color, t) * 4;
+          else if (t === "B") v += chMobilityCount(b, i, color, t) * 5;
+          else if (t === "R") v += chMobilityCount(b, i, color, t) * 2;
+          score += color === "w" ? v : -v;
+        }
+      }
+      var mg = Math.min(phase, 24) / 24; /* 1 = meio-jogo, 0 = final */
+      score += CH_PST.K[kingScore.w] * mg + CH_PST.KE[kingScore.w] * (1 - mg);
+      score -= CH_PST.K[kingScore.b] * mg + CH_PST.KE[kingScore.b] * (1 - mg);
+      if (bishops.w >= 2) score += 30;
+      if (bishops.b >= 2) score -= 30;
+      /* estrutura de peões: dobrados, isolados e passados */
+      ["w", "b"].forEach(function(color){
+        var sign = color === "w" ? 1 : -1, enemy = color === "w" ? "b" : "w";
+        for (var f = 0; f < 8; f++) {
+          var n = pawnFiles[color][f];
+          if (!n) continue;
+          if (n > 1) score -= sign * 14 * (n - 1);
+          var left = f > 0 ? pawnFiles[color][f - 1] : 0;
+          var right = f < 7 ? pawnFiles[color][f + 1] : 0;
+          if (!left && !right) score -= sign * 12 * n;
+        }
+        pawns[color].forEach(function(idx){
+          var pr = Math.floor(idx / 8), pc = idx % 8, passed = true;
+          for (var j = 0; j < pawns[enemy].length; j++) {
+            var er = Math.floor(pawns[enemy][j] / 8), ec = pawns[enemy][j] % 8;
+            if (Math.abs(ec - pc) <= 1 && (color === "w" ? er < pr : er > pr)) { passed = false; break; }
+          }
+          if (passed) {
+            var adv = color === "w" ? 6 - pr : pr - 1; /* 0..5 rumo à promoção */
+            var bonus = [0, 6, 14, 28, 55, 110][Math.max(0, Math.min(5, adv))];
+            score += sign * bonus * (1.6 - 0.6 * mg); /* passado vale mais no final */
+          }
+        });
+        /* torres em coluna aberta / semiaberta */
+        rooks[color].forEach(function(idx){
+          var f2 = idx % 8;
+          if (!pawnFiles[color][f2]) score += sign * (pawnFiles[enemy][f2] ? 12 : 24);
+        });
+        /* segurança do rei no meio-jogo: escudo de peões à frente */
+        var ki = kings[color];
+        if (ki >= 0 && mg > 0.25) {
+          var kr = Math.floor(ki / 8), kc = ki % 8, shield = 0;
+          var front = color === "w" ? kr - 1 : kr + 1;
+          if (front >= 0 && front < 8) {
+            for (var dc = -1; dc <= 1; dc++) {
+              var sc = kc + dc;
+              if (sc >= 0 && sc < 8 && b[front * 8 + sc] === (color === "w" ? "P" : "p")) shield++;
+            }
+          }
+          score += sign * shield * 11 * mg;
+        }
+      });
+      return Math.round(score);
+    }
+    /* tabela de transposição (hash Zobrist determinístico) */
+    var CH_Z = (function(){
+      var seed = 0x9E3779B9;
+      function rnd(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; var x = Math.imul(seed ^ seed >>> 15, 1 | seed); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return (x ^ x >>> 14) >>> 0; }
+      var pieces = {}, table = { side: rnd(), castle: [rnd(), rnd(), rnd(), rnd()], ep: [] };
+      "PNBRQKpnbrqk".split("").forEach(function(pc){
+        pieces[pc] = [];
+        for (var i = 0; i < 64; i++) pieces[pc].push(rnd());
+      });
+      for (var f = 0; f < 8; f++) table.ep.push(rnd());
+      table.pieces = pieces;
+      return table;
+    })();
+    function chHash(st){
+      var h = 0, i, p;
+      for (i = 0; i < 64; i++) { p = st.b[i]; if (p) h ^= CH_Z.pieces[p][i]; }
+      if (st.turn === "b") h ^= CH_Z.side;
+      if (st.castle.K) h ^= CH_Z.castle[0];
+      if (st.castle.Q) h ^= CH_Z.castle[1];
+      if (st.castle.k) h ^= CH_Z.castle[2];
+      if (st.castle.q) h ^= CH_Z.castle[3];
+      if (st.ep >= 0) h ^= CH_Z.ep[st.ep % 8];
+      return h;
+    }
+    var chTT = new Map(), chKillers = [], chHistory = null;
+    var chNodes = 0, chDeadline = 0;
+    var CH_TIMEOUT = { timeout: true };
+    function chMoveKey(m){ return m.from * 64 + m.to; }
+    function chOrderMoves(st, moves, ttKey, ply){
+      var hist = chHistory ? chHistory[st.turn] : null;
+      moves.forEach(function(m){
+        var s = 0;
+        if (chMoveKey(m) === ttKey) s = 10000000;
+        else if (m.captured) s = 1000000 + CH_VALUE[chType(m.captured)] * 10 - CH_VALUE[chType(m.piece)] / 10;
+        else if (m.promo) s = 900000;
+        else {
+          var k = chKillers[ply];
+          if (k && chMoveKey(m) === k[0]) s = 800000;
+          else if (k && chMoveKey(m) === k[1]) s = 700000;
+          else if (hist) s = Math.min(hist[m.from * 64 + m.to], 600000);
+        }
+        if (m.promo) s += CH_VALUE[m.promo] * 10;
+        m._ord = s;
+      });
+      moves.sort(function(a, b2){ return b2._ord - a._ord; });
+      return moves;
+    }
+    function chQSearch(st, alpha, beta, ply){
+      chNodes++;
+      if ((chNodes & 2047) === 0 && Date.now() > chDeadline) throw CH_TIMEOUT;
+      var inCheck = chInCheck(st, st.turn);
+      var stand = 0;
+      if (!inCheck) {
+        stand = (st.turn === "w" ? 1 : -1) * chEval(st);
+        if (stand >= beta) return beta;
+        if (stand > alpha) alpha = stand;
+      }
+      var moves = chLegal(st);
+      if (!moves.length) return inCheck ? -CH_MATE + ply : 0;
+      if (!inCheck) moves = moves.filter(function(m){ return m.captured || m.promo; });
+      chOrderMoves(st, moves, -1, ply);
+      for (var i = 0; i < moves.length; i++) {
+        var score = -chQSearch(chApply(st, moves[i]), -beta, -alpha, ply + 1);
+        if (score >= beta) return beta;
+        if (score > alpha) alpha = score;
+      }
+      return alpha;
+    }
+    function chNegamax(st, depth, alpha, beta, ply){
+      chNodes++;
+      if ((chNodes & 2047) === 0 && Date.now() > chDeadline) throw CH_TIMEOUT;
+      if (ply > 0 && st.half >= 100) return 0;
+      if (depth <= 0) return chQSearch(st, alpha, beta, ply);
+      var alphaOrig = alpha, ttKey = -1, hash = 0, useTT = depth >= 2;
+      if (useTT) {
+        hash = chHash(st);
+        var ent = chTT.get(hash);
+        if (ent) {
+          ttKey = ent.key;
+          if (ent.depth >= depth && ply > 0) {
+            var es = ent.score;
+            if (es > CH_MATE - 1000) es -= ply; else if (es < -CH_MATE + 1000) es += ply;
+            if (ent.flag === 0) return es;
+            if (ent.flag === 1 && es >= beta) return es;
+            if (ent.flag === 2 && es <= alpha) return es;
+          }
+        }
+      }
+      var inCheck = chInCheck(st, st.turn);
+      /* poda de lance nulo: se até passar a vez mantém a vantagem, corta */
+      if (depth >= 3 && ply > 0 && !inCheck && beta < CH_MATE - 1000) {
+        var hasPiece = false;
+        for (var i = 0; i < 64; i++) {
+          var p = st.b[i];
+          if (p && chColor(p) === st.turn && "NBRQ".indexOf(chType(p)) >= 0) { hasPiece = true; break; }
+        }
+        if (hasPiece) {
+          var ns = chClone(st); ns.turn = st.turn === "w" ? "b" : "w"; ns.ep = -1;
+          var nullScore = -chNegamax(ns, depth - 3, -beta, -beta + 1, ply + 1);
+          if (nullScore >= beta) return beta;
+        }
+      }
+      var moves = chLegal(st);
+      if (!moves.length) return inCheck ? -CH_MATE + ply : 0;
+      chOrderMoves(st, moves, ttKey, ply);
+      var best = -Infinity, bestKey = chMoveKey(moves[0]);
+      for (var mi = 0; mi < moves.length; mi++) {
+        var m = moves[mi], score;
+        var child = chApply(st, m);
+        if (mi === 0) {
+          score = -chNegamax(child, depth - 1, -beta, -alpha, ply + 1);
+        } else {
+          var reduce = (depth >= 3 && mi >= 3 && !m.captured && !m.promo && !inCheck) ? 1 : 0;
+          score = -chNegamax(child, depth - 1 - reduce, -alpha - 1, -alpha, ply + 1);
+          if (score > alpha && (reduce || score < beta)) {
+            score = -chNegamax(child, depth - 1, -beta, -alpha, ply + 1);
+          }
+        }
+        if (score > best) { best = score; bestKey = chMoveKey(m); }
+        if (score > alpha) alpha = score;
+        if (alpha >= beta) {
+          if (!m.captured) {
+            var k = chKillers[ply] || (chKillers[ply] = [-1, -1]);
+            if (k[0] !== chMoveKey(m)) { k[1] = k[0]; k[0] = chMoveKey(m); }
+            if (chHistory) chHistory[st.turn][m.from * 64 + m.to] += depth * depth;
+          }
+          break;
+        }
+      }
+      if (useTT) {
+        var flag = best <= alphaOrig ? 2 : best >= beta ? 1 : 0;
+        var store = best;
+        if (store > CH_MATE - 1000) store += ply; else if (store < -CH_MATE + 1000) store -= ply;
+        if (chTT.size > 300000) chTT.clear();
+        chTT.set(hash, { depth: depth, flag: flag, score: store, key: bestKey });
+      }
+      return best;
+    }
+    function chResetSearch(){
+      chKillers = [];
+      chHistory = { w: new Array(4096).fill(0), b: new Array(4096).fill(0) };
+      chNodes = 0;
+    }
+    /* livro de aberturas clássicas (linhas jogadas pelas pretas) */
+    var CH_BOOK_LINES = [
+      ["e2e4","c7c5","g1f3","d7d6","d2d4","c5d4","f3d4","g8f6","b1c3","a7a6","c1e3","e7e6"],
+      ["e2e4","c7c5","c2c3","g8f6","e4e5","f6d5","d2d4","c5d4"],
+      ["e2e4","e7e5","g1f3","b8c6","f1b5","a7a6","b5a4","g8f6","e1g1","f8e7","f1e1","b7b5"],
+      ["e2e4","e7e5","g1f3","b8c6","f1c4","f8c5","c2c3","g8f6","d2d3","a7a6"],
+      ["e2e4","c7c6","d2d4","d7d5","b1c3","d5e4","c3e4","c8f5","e4g3","f5g6"],
+      ["e2e4","e7e6","d2d4","d7d5","b1c3","g8f6","e4e5","f6d7"],
+      ["e2e4","d7d6","d2d4","g8f6","b1c3","g7g6","f2f4","f8g7"],
+      ["d2d4","g8f6","c2c4","e7e6","b1c3","f8b4","e2e3","e8g8","f1d3","d7d5"],
+      ["d2d4","g8f6","c2c4","g7g6","b1c3","f8g7","e2e4","d7d6","g1f3","e8g8"],
+      ["d2d4","d7d5","c2c4","e7e6","b1c3","g8f6","c1g5","f8e7"],
+      ["d2d4","d7d5","c2c4","c7c6","g1f3","g8f6","b1c3","d5c4"],
+      ["d2d4","f7f5","g2g3","g8f6","f1g2","e7e6"],
+      ["c2c4","e7e5","b1c3","g8f6","g1f3","b8c6","g2g3","d7d5"],
+      ["g1f3","d7d5","d2d4","g8f6","c2c4","e7e6","b1c3","c7c6"]
+    ];
+    var CH_BOOK = {};
+    CH_BOOK_LINES.forEach(function(line){
+      for (var i = 1; i < line.length; i += 2) {
+        var key = line.slice(0, i).join(" ");
+        (CH_BOOK[key] = CH_BOOK[key] || []).push(line[i]);
+      }
+    });
+    function chSqIdx(name){ return (8 - parseInt(name[1], 10)) * 8 + "abcdefgh".indexOf(name[0]); }
+    function chBookMove(st){
+      if (!chessState || !chessState.uci) return null;
+      var options = CH_BOOK[chessState.uci.join(" ")];
+      if (!options || !options.length) return null;
+      var legal = chLegal(st), candidates = [];
+      options.forEach(function(uci){
+        var from = chSqIdx(uci.slice(0, 2)), to = chSqIdx(uci.slice(2, 4));
+        legal.forEach(function(m){ if (m.from === from && m.to === to) candidates.push(m); });
+      });
+      if (!candidates.length) return null;
+      return candidates[Math.floor(Math.random() * candidates.length)];
+    }
+    /* níveis leve/amigável: busca curta com um respiro de aleatoriedade */
     function chAiMove(st){
       var moves = chLegal(st);
       if (!moves.length) return null;
       var depth = chessLevel === "amigavel" ? 2 : 1;
+      chResetSearch();
+      chDeadline = Date.now() + 4000;
       var scored = moves.map(function(m){
-        return { m: m, s: chSearch(chApply(st, m), depth - 1, -Infinity, Infinity) };
+        return { m: m, s: -chNegamax(chApply(st, m), depth - 1, -Infinity, Infinity, 1) };
       });
-      scored.sort(function(a, b){ return a.s - b.s; }); /* pretas minimizam */
+      scored.sort(function(a, b){ return b.s - a.s; }); /* pretas maximizam p/ si */
       var best = scored[0].s;
-      if (best < -90000) return scored[0].m;
+      if (best > CH_MATE - 1000) return scored[0].m;
       if (chessLevel === "leve" && Math.random() < 0.12) {
         return scored[Math.floor(Math.random() * scored.length)].m;
       }
       var window_ = chessLevel === "amigavel" ? 45 : 170;
-      var pool = scored.filter(function(x){ return x.s <= best + window_; });
+      var pool = scored.filter(function(x){ return x.s >= best - window_; });
       return pool[Math.floor(Math.random() * pool.length)].m;
+    }
+    /* nível profissional: aprofundamento iterativo com orçamento de tempo,
+       processando os lances da raiz em fatias para a tela continuar viva */
+    function chAiMoveAsync(st, done){
+      if (chessLevel !== "profissional") {
+        setTimeout(function(){ done(chAiMove(st), null); }, 60);
+        return;
+      }
+      var book = chBookMove(st);
+      if (book) {
+        setTimeout(function(){ done(book, { depth: 0, book: true }); }, 420);
+        return;
+      }
+      var rootMoves = chLegal(st);
+      if (!rootMoves.length) { done(null, null); return; }
+      chResetSearch();
+      chOrderMoves(st, rootMoves, -1, 0);
+      var start = Date.now(), budget = 1500;
+      chDeadline = start + budget;
+      var bestMove = rootMoves[0], bestScore = -Infinity, reachedDepth = 0;
+      var depth = 2;
+      function finish(){ done(bestMove, { depth: reachedDepth, score: bestScore }); }
+      function iterate(){
+        if (depth > 7 || Date.now() - start > budget * 0.92) { finish(); return; }
+        var iterStart = Date.now();
+        var alpha = -Infinity, iterBest = null, iterBestScore = -Infinity, idx = 0;
+        var scores = {};
+        function chunk(){
+          var chunkStart = Date.now();
+          try {
+            while (idx < rootMoves.length) {
+              var m = rootMoves[idx++];
+              var child = chApply(st, m), score;
+              if (iterBest === null) {
+                score = -chNegamax(child, depth - 1, -Infinity, Infinity, 1);
+              } else {
+                score = -chNegamax(child, depth - 1, -alpha - 1, -alpha, 1);
+                if (score > alpha) score = -chNegamax(child, depth - 1, -Infinity, -alpha, 1);
+              }
+              scores[chMoveKey(m)] = score;
+              if (score > iterBestScore) { iterBestScore = score; iterBest = m; }
+              if (score > alpha) alpha = score;
+              if (idx < rootMoves.length && Date.now() - chunkStart > 24) {
+                setTimeout(chunk, 0);
+                return;
+              }
+            }
+          } catch (e) {
+            if (e === CH_TIMEOUT) { finish(); return; }
+            throw e;
+          }
+          bestMove = iterBest; bestScore = iterBestScore; reachedDepth = depth;
+          rootMoves.sort(function(a, b2){ return (scores[chMoveKey(b2)] || -Infinity) - (scores[chMoveKey(a)] || -Infinity); });
+          var iterTime = Date.now() - iterStart, elapsed = Date.now() - start;
+          depth++;
+          if (bestScore > CH_MATE - 1000) { finish(); return; }
+          /* só aprofunda se couber no orçamento (próxima camada ~3x a anterior) */
+          if (depth > 4 && elapsed + iterTime * 3 > budget) { finish(); return; }
+          setTimeout(iterate, 0);
+        }
+        chunk();
+      }
+      iterate();
     }
     function chNotation(st, m, ns){
       if (m.castle === "K" || m.castle === "k") var base = "O-O";
@@ -4320,39 +4784,70 @@
       else {
         var t = chType(m.piece);
         base = CH_LETTER[t];
+        if (t !== "P" && t !== "K") {
+          var rivals = chLegal(st).filter(function(x){
+            return x.to === m.to && x.from !== m.from && chType(x.piece) === t;
+          });
+          if (rivals.length) {
+            var sameFile = rivals.some(function(x){ return x.from % 8 === m.from % 8; });
+            var sameRank = rivals.some(function(x){ return Math.floor(x.from / 8) === Math.floor(m.from / 8); });
+            if (!sameFile) base += "abcdefgh"[m.from % 8];
+            else if (!sameRank) base += (8 - Math.floor(m.from / 8));
+            else base += chSqName(m.from);
+          }
+        }
         if (t === "P" && m.captured) base += "abcdefgh"[m.from % 8];
         if (m.captured) base += "x";
         base += chSqName(m.to);
-        if (m.promo) base += "=D";
+        if (m.promo) base += "=" + CH_LETTER[m.promo];
       }
       var oppMoves = chLegal(ns).length;
       if (chInCheck(ns, ns.turn)) base += oppMoves === 0 ? "#" : "+";
       return base;
     }
+    function chPosKey(st){
+      return st.b.join(",") + "|" + st.turn + "|" +
+        (st.castle.K ? "K" : "") + (st.castle.Q ? "Q" : "") +
+        (st.castle.k ? "k" : "") + (st.castle.q ? "q" : "") + "|" + st.ep;
+    }
+    function chInsufficientMaterial(st){
+      var minors = [];
+      for (var i = 0; i < 64; i++) {
+        var p = st.b[i]; if (!p) continue;
+        var t = chType(p);
+        if (t === "P" || t === "R" || t === "Q") return false;
+        if (t === "B" || t === "N") minors.push({ t: t, color: chColor(p), sq: (Math.floor(i / 8) + i % 8) % 2 });
+      }
+      if (minors.length <= 1) return true;
+      if (minors.length === 2 && minors[0].t === "B" && minors[1].t === "B" &&
+          minors[0].color !== minors[1].color && minors[0].sq === minors[1].sq) return true;
+      return false;
+    }
     function newChess(){
-      chessState = { st: chInitial(), history: [], notations: [], over: false, counted: false, last: null };
-      chessSel = -1; chessThinking = false;
+      chessGen++; chDeadline = 0; /* cancela qualquer pensamento em curso */
+      var init = chInitial();
+      chessState = { st: init, history: [], notations: [], uci: [], posKeys: [chPosKey(init)],
+                     captureStack: [], over: false, counted: false, last: null, engineInfo: null };
+      chessSel = -1; chessThinking = false; chessPromoPending = null;
+      $("chess-promo").hidden = true;
       $("chess-done").hidden = true;
       renderChess();
     }
     function chessCaptured(){
-      var start = { P: 8, N: 2, B: 2, R: 2, Q: 1 };
-      var nowW = {}, nowB = {};
-      chessState.st.b.forEach(function(p){
-        if (!p) return;
-        var t = chType(p); if (t === "K") return;
-        if (chColor(p) === "w") nowW[t] = (nowW[t] || 0) + 1; else nowB[t] = (nowB[t] || 0) + 1;
+      var byWhite = [], byBlack = [];
+      (chessState.captureStack || []).forEach(function(cap, idx){
+        if (!cap) return;
+        if (idx % 2 === 0) byWhite.push(cap); else byBlack.push(cap);
       });
-      function missing(now, color){
-        var out = "";
-        ["Q", "R", "B", "N", "P"].forEach(function(t){
-          var lost = Math.max(0, start[t] - (now[t] || 0));
-          for (var i = 0; i < lost; i++) out += "<span class='pc " + color + "'>" + (color === "w" ? CH_GLYPH_W : CH_GLYPH_B)[t] + "</span>";
-        });
-        return out || "<span class='muted small'>nenhuma por enquanto</span>";
+      function render(list, color){
+        if (!list.length) return "<span class='muted small'>nenhuma por enquanto</span>";
+        return list.slice().sort(function(x, y){ return CH_VALUE[chType(y)] - CH_VALUE[chType(x)]; })
+          .map(function(cap){
+            return "<span class='pc " + color + "'>" + (color === "w" ? CH_GLYPH_W : CH_GLYPH_B)[chType(cap)] + "</span>";
+          }).join("");
       }
-      $("chess-cap-by-black").innerHTML = missing(nowW, "w");
-      $("chess-cap-by-white").innerHTML = missing(nowB, "b");
+      $("chess-cap-by-black").innerHTML = render(byBlack, "w");
+      $("chess-cap-by-white").innerHTML = render(byWhite, "b");
     }
     function renderChess(){
       if (!chessState) return;
@@ -4383,6 +4878,27 @@
         })(i);
       }
       chessCaptured();
+      var evalWrap = $("chess-eval");
+      if (evalWrap) {
+        var showEval = chessLevel === "profissional";
+        evalWrap.hidden = !showEval;
+        if (showEval) {
+          var cp = chEval(st);
+          var pct = 50 + 50 * (2 / (1 + Math.exp(-cp / 320)) - 1);
+          pct = Math.max(2, Math.min(98, pct));
+          $("chess-eval-white").style.width = pct.toFixed(1) + "%";
+          var pawns = (Math.abs(cp) / 100).toFixed(1).replace(".", ",");
+          $("chess-eval-text").textContent = chessState.over ? "Partida encerrada"
+            : Math.abs(cp) < 35 ? "Posição equilibrada"
+            : cp > 0 ? "Vantagem das brancas · +" + pawns
+            : "Vantagem das pretas · +" + pawns;
+          var info = chessState.engineInfo;
+          $("chess-eval-depth").textContent = chessThinking ? "o computador está calculando…"
+            : info && info.book ? "abertura clássica do livro"
+            : info && info.depth ? "motor calculou " + info.depth + " lances à frente"
+            : "";
+        }
+      }
       var movesEl = $("chess-moves");
       if (!chessState.notations.length) {
         movesEl.innerHTML = "<p class='muted small' style='margin:0'>Nenhum lance ainda — as brancas começam.</p>";
@@ -4395,7 +4911,8 @@
         movesEl.scrollTop = movesEl.scrollHeight;
       }
       if (!chessState.over) {
-        $("chess-status").textContent = chessThinking ? "Computador pensando… (pretas)"
+        $("chess-status").textContent = chessThinking
+          ? (chessLevel === "profissional" ? "Computador pensando… (pretas) · nível profissional" : "Computador pensando… (pretas)")
           : st.turn === "w" ? (chInCheck(st, "w") ? "Xeque! Sua vez de se defender (brancas)"
               : chessState.notations.length === 0 ? "Sua vez — brancas começam" : "Sua vez (brancas)")
           : "Vez do computador (pretas)";
@@ -4425,6 +4942,10 @@
         return true;
       }
       if (st.half >= 100) { chessFinish("Empate", "Cinquenta lances sem captura nem movimento de peão: empate pelas regras.", false); return true; }
+      if (chInsufficientMaterial(st)) { chessFinish("Empate", "Material insuficiente para dar xeque-mate: empate pelas regras.", false); return true; }
+      var key = chPosKey(st), repeats = 0;
+      chessState.posKeys.forEach(function(k){ if (k === key) repeats++; });
+      if (repeats >= 3) { chessFinish("Empate por repetição", "A mesma posição apareceu três vezes: empate pelas regras.", false); return true; }
       return false;
     }
     function chessPlay(m){
@@ -4432,42 +4953,73 @@
       chessState.history.push(chClone(st));
       var ns = chApply(st, m);
       chessState.notations.push(chNotation(st, m, ns));
+      chessState.uci.push(chSqName(m.from) + chSqName(m.to) + (m.promo ? m.promo.toLowerCase() : ""));
+      chessState.captureStack.push(m.captured || "");
+      chessState.posKeys.push(chPosKey(ns));
       chessState.st = ns;
       chessState.last = m;
       chessSel = -1;
       renderChess();
       return chessAfterMove();
     }
+    function chessPlayAndReply(move){
+      var finished = chessPlay(move);
+      if (!finished) {
+        chessThinking = true; renderChess();
+        var gen = chessGen, stateRef = chessState;
+        setTimeout(function(){
+          chAiMoveAsync(stateRef.st, function(ai, info){
+            if (gen !== chessGen || chessState !== stateRef) return; /* partida trocou/desfez */
+            chessThinking = false;
+            if (!chessState || chessState.over) { renderChess(); return; }
+            chessState.engineInfo = info;
+            if (ai) chessPlay(ai); else renderChess();
+          });
+        }, chessLevel === "profissional" ? 120 : 480);
+      }
+    }
     function onChessSquare(idx){
       if (!chessState || chessState.over || chessThinking || chessState.st.turn !== "w") return;
+      if (chessPromoPending) { chessPromoPending = null; $("chess-promo").hidden = true; }
       var st = chessState.st, p = st.b[idx];
       if (chessSel !== -1) {
-        var move = chLegal(st).filter(function(m){ return m.from === chessSel && m.to === idx; })[0];
-        if (move) {
-          var finished = chessPlay(move);
-          if (!finished) {
-            chessThinking = true; renderChess();
-            setTimeout(function(){
-              chessThinking = false;
-              if (!chessState || chessState.over) { renderChess(); return; }
-              var ai = chAiMove(chessState.st);
-              if (ai) chessPlay(ai); else renderChess();
-            }, 480);
-          }
+        var options = chLegal(st).filter(function(m){ return m.from === chessSel && m.to === idx; });
+        if (options.length > 1) { /* promoção: escolher a peça */
+          chessPromoPending = options;
+          $("chess-promo").hidden = false;
+          renderChess();
           return;
         }
+        if (options.length === 1) { chessPlayAndReply(options[0]); return; }
       }
       chessSel = (p && chColor(p) === "w" && idx !== chessSel) ? idx : -1;
       renderChess();
     }
+    document.querySelectorAll("#chess-promo [data-promo]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        if (!chessPromoPending) return;
+        var choice = btn.getAttribute("data-promo");
+        var move = chessPromoPending.filter(function(m){ return m.promo === choice; })[0];
+        chessPromoPending = null;
+        $("chess-promo").hidden = true;
+        if (move) chessPlayAndReply(move);
+      });
+    });
     $("chess-undo").addEventListener("click", function(){
-      if (!chessState || chessThinking || !chessState.history.length) return;
+      if (!chessState || !chessState.history.length) return;
+      chessGen++; chDeadline = 0; chessThinking = false; /* interrompe o cálculo */
       var pops = chessState.notations.length % 2 === 0 ? 2 : 1;
       pops = Math.min(pops, chessState.history.length);
       for (var i = 0; i < pops; i++) {
         chessState.st = chessState.history.pop();
         chessState.notations.pop();
+        chessState.uci.pop();
+        chessState.posKeys.pop();
+        chessState.captureStack.pop();
       }
+      chessState.engineInfo = null;
+      chessPromoPending = null;
+      $("chess-promo").hidden = true;
       chessState.over = false; chessState.counted = false; chessState.last = null;
       chessSel = -1;
       $("chess-done").hidden = true;
@@ -4479,7 +5031,10 @@
       btn.addEventListener("click", function(){
         chessLevel = btn.getAttribute("data-level");
         document.querySelectorAll("#chess-level [data-level]").forEach(function(b){ b.classList.toggle("sel", b === btn); });
-        showToast(chessLevel === "leve" ? "Computador no ritmo leve" : "Computador um pouco mais esperto");
+        showToast(chessLevel === "leve" ? "Computador no ritmo leve"
+          : chessLevel === "amigavel" ? "Computador um pouco mais esperto"
+          : "Nível profissional: batalha de verdade");
+        if (chessState) renderChess();
       });
     });
     renderGameStats();
