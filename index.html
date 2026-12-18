@@ -577,6 +577,47 @@
       .moves-list ol{ margin:0; padding-left:1.5rem; }
       .moves-list li{ padding:.12rem 0; }
 
+      /* ---------- compartilhar o app ---------- */
+      .share-card .btn{ position:relative; }
+      .share-overlay{
+        position:fixed; inset:0; z-index:65; display:flex; align-items:flex-end; justify-content:center;
+        background:rgba(7,30,34,.55); padding:0;
+      }
+      .share-sheet{
+        position:relative; width:100%; max-width:560px; max-height:92vh; overflow:auto;
+        background:var(--surface); color:var(--ink); border:1px solid var(--line);
+        border-radius:22px 22px 0 0; box-shadow:0 -12px 40px rgba(7,30,34,.35);
+        padding:1.25rem 1.2rem calc(1.2rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        animation:viewIn .28s ease both;
+      }
+      @media (min-width:640px){
+        .share-overlay{ align-items:center; padding:1.2rem; }
+        .share-sheet{ border-radius:22px; padding-bottom:1.25rem; }
+      }
+      .share-close{
+        position:absolute; top:.55rem; right:.55rem; background:transparent; border:0; color:var(--muted);
+        font-size:1.5rem; line-height:1; min-width:44px; min-height:44px; border-radius:12px;
+      }
+      .share-close:hover{ background:var(--primary-soft); color:var(--primary); }
+      .share-preview{
+        display:block; width:min(250px,72vw); aspect-ratio:1; object-fit:cover; margin:.4rem auto .9rem;
+        border-radius:16px; border:1px solid var(--line); box-shadow:var(--shadow);
+      }
+      .share-opts{ display:grid; grid-template-columns:1fr 1fr; gap:.6rem; margin-top:.8rem; }
+      .share-opts a, .share-opts button{
+        display:flex; align-items:center; gap:.55rem; min-height:52px; padding:.6rem .8rem;
+        background:var(--bg); border:1.5px solid var(--line); border-radius:13px;
+        color:var(--ink); font-weight:700; text-decoration:none; text-align:left; font-size:.97rem;
+      }
+      .share-opts a:hover, .share-opts button:hover{ border-color:var(--primary); background:var(--primary-soft); }
+      .share-opts .sdot{ flex:0 0 14px; width:14px; height:14px; border-radius:50%; border:1px solid rgba(11,46,51,.25); }
+      .share-opts .wide{ grid-column:1/-1; }
+      .share-url{
+        margin:.9rem 0 0; text-align:center; font-weight:700; color:var(--primary);
+        overflow-wrap:anywhere; user-select:all;
+      }
+      @media (prefers-color-scheme: dark){ .share-url{ color:var(--aqua); } }
+
       @media (prefers-reduced-motion: reduce){
         *{ transition:none !important; animation:none !important; }
       }
@@ -668,6 +709,8 @@
         <button class="navbtn" data-nav="como-usar" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.5V14"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg>Como usar</button>
         <button class="navbtn" data-nav="feedback" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 5.8-8.5 10.9-8.5 10.9Z"/></svg>Feedback</button>
         <button class="navbtn" data-nav="privacidade" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Privacidade</button>
+        <p class="group-label">Convide alguém</p>
+        <button class="navbtn" data-share-app type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg>Compartilhar o Espaço Vithal</button>
         <p class="side-credit">Espaço Vithal<br />autoconhecimento, meditação e regulação emocional</p>
       </aside>
 
@@ -702,6 +745,15 @@
               <button class="tile" data-nav="tcc" type="button"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg></span>Registrar pensamento<span class="sub">TCC passo a passo</span></button>
               <button class="tile" data-nav="diario" type="button"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Escrever no diário<span class="sub">Sua página de hoje</span></button>
               <button class="tile sos-tile" data-nav="sos" type="button"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m5.6 5.6 3 3M15.4 15.4l3 3M18.4 5.6l-3 3M8.6 15.4l-3 3"/></svg></span>Estou mal agora<span class="sub">SOS: regulação rápida</span></button>
+            </div>
+            <div class="game-card share-card">
+              <svg class="lotus-bg" aria-hidden="true"><use href="#lotus"></use></svg>
+              <span class="tag">Convide alguém</span>
+              <h2>Compartilhar o Espaço Vithal</h2>
+              <p>Conhece alguém que precisa de um cantinho pra respirar todos os dias? Envie o Espaço Vithal — grátis, sem conta, direto no aparelho da pessoa, com uma imagem do lótus junto.</p>
+              <div class="btnrow" style="position:relative">
+                <button class="btn" data-share-app type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg>Compartilhar o app</button>
+              </div>
             </div>
             <div class="game-card">
               <svg class="lotus-bg" aria-hidden="true"><use href="#lotus"></use></svg>
@@ -1485,6 +1537,7 @@
           <section id="view-mais" class="view">
             <h1>Mais</h1>
             <div class="maisgrid">
+              <button data-share-app type="button">Compartilhar o Espaço Vithal<span class="sub">Convide alguém para respirar com você</span></button>
               <button data-nav="passatempo" type="button">Momento Passatempo<span class="sub">Cruzadas, palavra, memória e xadrez</span></button>
               <button data-nav="mural" type="button">Mural dos Sonhos 2027<span class="sub">Fotos e palavras do seu próximo ano</span></button>
               <button data-nav="encerramentos" type="button">Encerramentos<span class="sub">Conclua o pendente e abra o novo ciclo</span></button>
@@ -1514,6 +1567,28 @@
       <button data-nav="sos" type="button" class="sosb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m5.6 5.6 3 3M15.4 15.4l3 3M18.4 5.6l-3 3M8.6 15.4l-3 3"/></svg><span>SOS</span></button>
       <button data-nav="mais" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg><span>Mais</span></button>
     </nav>
+
+    <!-- painel de compartilhamento do app -->
+    <div class="share-overlay" id="share-overlay" hidden>
+      <div class="share-sheet" role="dialog" aria-modal="true" aria-labelledby="share-title">
+        <button class="share-close" id="share-close" type="button" aria-label="Fechar o painel de compartilhamento">×</button>
+        <span class="tag">Convide alguém</span>
+        <h2 id="share-title">Compartilhar o Espaço Vithal</h2>
+        <p class="muted small" id="share-text-preview"></p>
+        <img class="share-preview" id="share-preview" alt="Imagem do convite do Espaço Vithal: o lótus em Aqua Splash e dourado dentro de uma mandala" hidden />
+        <button class="btn block" id="share-native" type="button" hidden>Compartilhar pelo aparelho, com a imagem</button>
+        <div class="share-opts">
+          <a id="share-wa" href="#" target="_blank" rel="noopener"><span class="sdot" style="background:#25D366" aria-hidden="true"></span>WhatsApp</a>
+          <a id="share-fb" href="#" target="_blank" rel="noopener"><span class="sdot" style="background:#1877F2" aria-hidden="true"></span>Facebook</a>
+          <a id="share-x" href="#" target="_blank" rel="noopener"><span class="sdot" style="background:#111111" aria-hidden="true"></span>X</a>
+          <a id="share-tg" href="#" target="_blank" rel="noopener"><span class="sdot" style="background:#229ED9" aria-hidden="true"></span>Telegram</a>
+          <a id="share-mail" href="#"><span class="sdot" style="background:var(--accent)" aria-hidden="true"></span>E-mail</a>
+          <button id="share-copy" type="button"><span class="sdot" style="background:var(--primary)" aria-hidden="true"></span><span id="share-copy-label">Copiar link</span></button>
+          <button class="wide" id="share-download" type="button"><span class="sdot" style="background:#C9A227" aria-hidden="true"></span>Baixar a imagem do convite</button>
+        </div>
+        <p class="share-url">https://espacovithal.github.io</p>
+      </div>
+    </div>
 
     <script>
     "use strict";
@@ -4368,6 +4443,167 @@
       });
     });
     renderGameStats();
+
+    /* ================= compartilhar o app ================= */
+    var APP_URL = "https://espacovithal.github.io";
+    var SHARE_TITLE = "Espaço Vithal — um cantinho pra respirar";
+    var SHARE_TEXT = "E se a sua mente tivesse um cantinho pra respirar todos os dias? Conheça o Espaço Vithal: meditação guiada, TCC passo a passo, diário, Mural dos Sonhos e até um Momento Passatempo — grátis, sem conta, direto no seu aparelho. Da lama nasce o lótus.";
+    var shareBlob = null, shareFile = null, shareImgPromise = null, shareLastFocus = null;
+
+    /* imagem do convite: lótus em Aqua Splash e dourado dentro da mandala,
+       desenhada no próprio aparelho (pré-gerada para o toque compartilhar na hora) */
+    function buildShareImage(){
+      if (shareBlob) return Promise.resolve(shareBlob);
+      if (shareImgPromise) return shareImgPromise;
+      var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+      shareImgPromise = fontsReady.then(function(){
+        var W = 1080, H = 1080;
+        var canvas = document.createElement("canvas");
+        canvas.width = W; canvas.height = H;
+        var ctx = canvas.getContext("2d");
+        var grad = ctx.createLinearGradient(0, 0, W * 0.4, H);
+        grad.addColorStop(0, "#DFF5F5"); grad.addColorStop(0.55, "#85CED1"); grad.addColorStop(1, "#4FA8AD");
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+        function blob(x, y, r, color){
+          var g = ctx.createRadialGradient(x, y, 0, x, y, r);
+          g.addColorStop(0, color); g.addColorStop(1, "rgba(255,255,255,0)");
+          ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2);
+        }
+        blob(W * 0.92, -40, 520, "rgba(255,255,255,.85)");
+        blob(-60, H * 1.02, 480, "rgba(201,162,39,.30)");
+        blob(W * 0.5, H * 1.1, 420, "rgba(255,255,255,.55)");
+        /* mandala */
+        var cx = W / 2, cy = 385;
+        ctx.save();
+        ctx.strokeStyle = "rgba(201,162,39,.75)"; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(cx, cy, 292, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = "rgba(18,98,107,.4)"; ctx.lineWidth = 3; ctx.setLineDash([4, 12]);
+        ctx.beginPath(); ctx.arc(cx, cy, 262, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.strokeStyle = "rgba(201,162,39,.55)"; ctx.lineWidth = 3;
+        for (var i = 0; i < 24; i++) {
+          ctx.save();
+          ctx.translate(cx, cy); ctx.rotate((i / 24) * Math.PI * 2);
+          ctx.beginPath(); ctx.ellipse(0, -228, 26, 52, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+        }
+        ctx.strokeStyle = "rgba(18,98,107,.35)";
+        ctx.beginPath(); ctx.arc(cx, cy, 168, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+        drawLotus(ctx, cx, 458, 178, 1);
+        ctx.fillStyle = "#0B2E33";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.font = "700 94px Lora, Georgia, serif";
+        ctx.fillText("Espaço Vithal", cx, 748);
+        ctx.font = "italic 500 40px Lora, Georgia, serif";
+        ctx.fillText("autoconhecimento · meditação · regulação emocional", cx, 820);
+        ctx.fillStyle = "#C9A227";
+        ctx.fillRect(cx - 70, 858, 140, 5);
+        ctx.fillStyle = "#0B2E33";
+        ctx.font = "600 42px 'Public Sans', sans-serif";
+        var qLines = wrapLines(ctx, "“E se a sua mente tivesse um cantinho pra respirar todos os dias?”", 880);
+        qLines.forEach(function(l, li){ ctx.fillText(l, cx, 916 + li * 54); });
+        ctx.font = "700 38px 'Public Sans', sans-serif";
+        ctx.fillText("espacovithal.github.io", cx, 916 + qLines.length * 54 + 26);
+        return new Promise(function(resolve, reject){
+          canvas.toBlob(function(b){ b ? resolve(b) : reject(new Error("png")); }, "image/png");
+        });
+      }).then(function(b){
+        shareBlob = b;
+        try { shareFile = new File([b], "espaco-vithal-convite.png", { type: "image/png" }); } catch (e) { shareFile = null; }
+        var img = $("share-preview");
+        if (img) { img.src = URL.createObjectURL(b); img.hidden = false; }
+        return b;
+      }).catch(function(e){ shareImgPromise = null; throw e; });
+      return shareImgPromise;
+    }
+
+    function nativeShareApp(){
+      var data = { title: SHARE_TITLE, text: SHARE_TEXT + "\n\n" + APP_URL, url: APP_URL };
+      if (shareFile && navigator.canShare && navigator.canShare({ files: [shareFile] })) data.files = [shareFile];
+      return navigator.share(data);
+    }
+    function openSharePanel(){
+      var enc = encodeURIComponent;
+      $("share-text-preview").textContent = SHARE_TEXT;
+      $("share-wa").href = "https://wa.me/?text=" + enc(SHARE_TEXT + "\n\n" + APP_URL);
+      $("share-fb").href = "https://www.facebook.com/sharer/sharer.php?u=" + enc(APP_URL);
+      $("share-x").href = "https://twitter.com/intent/tweet?text=" + enc(SHARE_TEXT) + "&url=" + enc(APP_URL);
+      $("share-tg").href = "https://t.me/share/url?url=" + enc(APP_URL) + "&text=" + enc(SHARE_TEXT);
+      $("share-mail").href = "mailto:?subject=" + enc(SHARE_TITLE) + "&body=" + enc(SHARE_TEXT + "\n\n" + APP_URL);
+      $("share-native").hidden = !navigator.share;
+      $("share-copy-label").textContent = "Copiar link";
+      $("share-overlay").hidden = false;
+      document.body.style.overflow = "hidden";
+      buildShareImage().catch(function(){});
+      $("share-close").focus();
+    }
+    function closeSharePanel(){
+      $("share-overlay").hidden = true;
+      document.body.style.overflow = "";
+      if (shareLastFocus && shareLastFocus.focus) shareLastFocus.focus();
+    }
+    function shareApp(){
+      if (navigator.share) {
+        try {
+          nativeShareApp().then(function(){
+            showToast("Obrigada por compartilhar o Espaço Vithal");
+          }).catch(function(err){
+            if (!err || err.name !== "AbortError") openSharePanel();
+          });
+          return;
+        } catch (e) { /* cai para o painel abaixo */ }
+      }
+      openSharePanel();
+    }
+    document.addEventListener("click", function(e){
+      var t = e.target.closest("[data-share-app]");
+      if (t) { shareLastFocus = t; shareApp(); }
+    });
+    $("share-close").addEventListener("click", closeSharePanel);
+    $("share-overlay").addEventListener("click", function(e){
+      if (e.target === this) closeSharePanel();
+    });
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape" && !$("share-overlay").hidden) closeSharePanel();
+    });
+    $("share-native").addEventListener("click", function(){
+      buildShareImage().catch(function(){}).then(function(){
+        if (!navigator.share) return;
+        nativeShareApp().then(function(){
+          closeSharePanel();
+          showToast("Obrigada por compartilhar o Espaço Vithal");
+        }).catch(function(){});
+      });
+    });
+    $("share-copy").addEventListener("click", function(){
+      function done(){
+        $("share-copy-label").textContent = "Link copiado ✓";
+        showToast("Link copiado: " + APP_URL);
+        setTimeout(function(){ $("share-copy-label").textContent = "Copiar link"; }, 3200);
+      }
+      function fallback(){
+        var ta = document.createElement("textarea");
+        ta.value = APP_URL; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta); done();
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(APP_URL).then(done, fallback);
+      else fallback();
+    });
+    $("share-download").addEventListener("click", function(){
+      buildShareImage().then(function(b){
+        downloadBlob("espaco-vithal-convite.png", b);
+        showToast("Imagem do convite baixada — poste onde quiser, com o link junto");
+      }).catch(function(){
+        showToast("Não consegui gerar a imagem agora — o link continua aqui para copiar");
+      });
+    });
+    /* pré-gera a imagem em segundo plano: o toque em compartilhar abre a folha
+       do aparelho na hora, já com o arquivo anexado */
+    if (window.requestIdleCallback) requestIdleCallback(function(){ buildShareImage().catch(function(){}); }, { timeout: 4000 });
+    else setTimeout(function(){ buildShareImage().catch(function(){}); }, 1500);
 
     /* ================= início ================= */
     selectPattern("box");
